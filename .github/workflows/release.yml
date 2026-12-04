@@ -117,20 +117,26 @@ jobs:
           # step open too and gives a reliable exit code (3010 = success
           # + reboot pending). Flag history, PROVEN by elimination (see
           # docs/HANDOVER.md): --quiet --norestart --nocache --log failed
-          # with exit 87 (run 47415063853); minimal --quiet --norestart
-          # failed with exit 1 (run 47417352816); minimal + ONLY --log
-          # failed with exit 87 again in ~4 s (run 47419159378) — so
-          # **--log is the invalid flag** for this vs_installer build.
-          # --nocache is still unproven; do not re-add it. The installer
-          # DOES write its own log to %TEMP% as dd_installer_*.log
-          # (note: dd_installer, NOT dd_setup) — the step dumps its tail
-          # on failure, which is how the exit-1 cause will be found.
+          # with exit 87 (run 47415063853); minimal + ONLY --log failed
+          # with exit 87 again in ~4 s (run 47419159378) — so **--log is
+          # the invalid flag** for this vs_installer build. --nocache is
+          # still unproven; do not re-add it. ROOT CAUSE of the exit-1
+          # failures (runs 47417352816, 47420804099), from the
+          # dd_installer log: Start-Process -ArgumentList with an ARRAY
+          # does NOT quote the install path, so the installer received
+          # `--installPath C:\Program` (truncated at the first space) and
+          # died with "An installed product matching the following
+          # parameters cannot be found". Fix: pass ONE argument STRING
+          # with the path explicitly double-quoted (below). The installer
+          # writes its own log to %TEMP% as dd_installer_*.log — the step
+          # dumps its tail on failure.
           $installer = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe'
           if (-not (Test-Path $installer)) { Write-Error "VS Installer not found at $installer"; exit 1 }
           $installPath = 'C:\Program Files\Microsoft Visual Studio\18\Enterprise'
           function Install-VSComponent($id, $required) {
             Write-Host "Installing $id ..."
-            $p = Start-Process -FilePath $installer -ArgumentList @('modify', '--installPath', $installPath, '--add', $id, '--quiet', '--norestart') -Wait -PassThru
+            $arguments = "modify --installPath `"$installPath`" --add $id --quiet --norestart"
+            $p = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
             Write-Host "vs_installer exit code for $id : $($p.ExitCode)"
             if ($p.ExitCode -notin @(0, 3010)) {
               Write-Host "--- newest dd_installer log tail ---"
