@@ -4,7 +4,7 @@
 // learning and operations app for Windows, Linux and Android.
 // No network calls, no tracking, no phone-home, no kill-switch.
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'branding.dart';
 import 'academy.dart';
 import 'data_loader.dart';
@@ -534,17 +534,23 @@ class _QuizPageState extends State<QuizPage> {
           children: [
             Text(_pick(q, widget.fa, 'q_en', 'q_fa'),
                 style: Theme.of(context).textTheme.titleMedium),
-            for (var j = 0; j < opts.length; j++)
-              RadioListTile<int>(
-                title: Text(opts[j] as String,
-                    style: TextStyle(
-                        color: show && j == (q['answer'] as int)
-                            ? Colors.green
-                            : null)),
-                value: j,
-                groupValue: selected,
-                onChanged: (v) => setState(() => _answers[index] = v!),
+            RadioGroup<int>(
+              groupValue: selected,
+              onChanged: (v) => setState(() => _answers[index] = v!),
+              child: Column(
+                children: [
+                  for (var j = 0; j < opts.length; j++)
+                    RadioListTile<int>(
+                      title: Text(opts[j] as String,
+                          style: TextStyle(
+                              color: show && j == (q['answer'] as int)
+                                  ? Colors.green
+                                  : null)),
+                      value: j,
+                    ),
+                ],
               ),
+            ),
             if (show)
               Text(
                   '${widget.fa ? 'توضیح' : 'Explanation'}: ${_pick(q, widget.fa, 'explain_en', 'explain_fa')}',
@@ -568,7 +574,7 @@ class MorePage extends StatelessWidget {
     final terms = data.glossary['terms'] as List;
     return ListView(
       children: [
-        _sectionTitle(context, 'MITRE ATT&CK — ${data.mitre['version'] ?? ''}'),
+        _sectionTitle(context, 'MITRE ATT&CK — ${data.mitre['attck_version'] ?? ''}'),
         for (final t in tactics)
           ListTile(
             leading: const Icon(Icons.grid_view),

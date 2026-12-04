@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "ATT&CK v19 (2026-04-28)",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
@@ -204,5 +204,6 @@
     }
   ],
   "version_note_en": "Teach v19 first. Defense Evasion was retired in v19 and split into Stealth (TA0005) and Defense Impairment (TA0112); old T1562 content remaps to T1685. The old 14-tactic v18 is labelled history only.",
-  "version_note_fa": "اول نسخه‌ی ۱۹ را آموزش بده. «گریز از دفاع» در نسخه‌ی ۱۹ بازنشسته و به «پنهان‌کاری» (TA0005) و «تضعیف دفاع» (TA0112) تقسیم شد؛ محتوای قدیمی T1562 به T1685 نگاشت می‌شود. نسخه‌ی ۱۸ با ۱۴ تاکتیک فقط تاریخچه است."
+  "version_note_fa": "اول نسخه‌ی ۱۹ را آموزش بده. «گریز از دفاع» در نسخه‌ی ۱۹ بازنشسته و به «پنهان‌کاری» (TA0005) و «تضعیف دفاع» (TA0112) تقسیم شد؛ محتوای قدیمی T1562 به T1685 نگاشت می‌شود. نسخه‌ی ۱۸ با ۱۴ تاکتیک فقط تاریخچه است.",
+  "attck_version": "ATT&CK v19 (2026-04-28)"
 }

@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel Academy by VahidBoush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
@@ -237,6 +237,48 @@
       "title_fa": "تاکتیک‌های مایتر نسخه‌ی ۱۹",
       "body_en": "Recon, Resource Dev, Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, C2, Exfiltration, Impact.",
       "body_fa": "۱۵ تاکتیک نسخه‌ی ۱۹ — «گریز از دفاع» بازنشسته شد."
+    },
+    {
+      "title_en": "DNS records in 60 seconds",
+      "title_fa": "رکوردهای DNS در ۶۰ ثانیه",
+      "body_en": "A: IPv4 | AAAA: IPv6 | MX: mail server (+priority) | NS: name server | CNAME: alias | TXT: text (SPF) | PTR: IP→name | SOA: zone start | CAA: who may issue certs | SRV: service\nAttacks: DNS hijacking, Fast Flux (TTL ~60s), Double Fast Flux.",
+      "body_fa": "A: آی‌پی ۴ | AAAA: آی‌پی ۶ | MX: سرور ایمیل | NS: سرور نام | CNAME: نام مستعار | TXT: متن (SPF) | PTR: آی‌پی به نام | SOA: شروع ناحیه | CAA: صدور گواهی | SRV: سرویس\nحمله‌ها: هایجک DNS، فست فلاکس (TTL حدود ۶۰ ثانیه)."
+    },
+    {
+      "title_en": "Email: SPF / DKIM / DMARC",
+      "title_fa": "ایمیل: SPF / DKIM / DMARC",
+      "body_en": "SPF: which servers may send. -all=fail, ~all=softfail, ?all=neutral, +all=anyone (UNSAFE).\nDKIM: private-key signature, public key in <selector>._domainkey.\nDMARC: policy at _dmarc.domain — none / quarantine / reject (only reject blocks spoofing).\nBounce: 4xx soft (temporary), 5xx hard (permanent).",
+      "body_fa": "SPF: کدام سرورها مجاز به ارسال‌اند. ‎-all رد، ‎~all رد نرم، ‎+all همه مجاز (ناامن).\nDKIM: امضا با کلید خصوصی، کلید عمومی در ‎<selector>._domainkey.\nDMARC: سیاست در ‎_dmarc.domain — none / quarantine / reject (فقط reject جلوی جعل را می‌گیرد).\nبانس: 4xx موقت، 5xx دائم."
+    },
+    {
+      "title_en": "IDS vs IPS",
+      "title_fa": "IDS در برابر IPS",
+      "body_en": "IDS: beside the path, sees a copy of packets, only alerts, attack reaches the server.\nIPS: inline, inspects live packets, DROPS the attack, server stays safe — but can block legit traffic.\nOrgs run both: IDS for safe visibility, IPS for blocking.",
+      "body_fa": "IDS: کنار مسیر، کپی بسته‌ها را می‌بیند، فقط هشدار می‌دهد، حمله به سرور می‌رسد.\nIPS: وسط مسیر، بسته‌های زنده را بررسی می‌کند، حمله را Drop می‌کند، سرور سالم می‌ماند — ولی ممکن است ترافیک سالم را هم بلاک کند.\nسازمان‌ها هر دو را دارند: IDS برای دید امن، IPS برای مسدودسازی."
+    },
+    {
+      "title_en": "PowerShell abuse — event IDs",
+      "title_fa": "سوءاستفاده از پاورشل — شناسه‌های رویداد",
+      "body_en": "Windows: 4688 process created, 4103 module, 4104 script block logging (GOLD — shows the real script even if Base64).\nSysmon: 1 process, 3 network, 7 image load, 11 file, 13 registry, 19-21 WMI, 22 DNS.\nDefences: AMSI, EDR, WDAC/AppLocker, Constrained Language Mode, JEA, least privilege, SIEM.",
+      "body_fa": "ویندوز: 4688 ساخت فرایند، 4103 ماژول، 4104 لاگ اسکریپت (طلایی — متن واقعی اسکریپت را نشان می‌دهد حتی اگر Base64 باشد).\nSysmon: ۱ فرایند، ۳ شبکه، ۷ بارگذاری تصویر، ۱۱ فایل، ۱۳ رجیستری، ۱۹ تا ۲۱ WMI، ۲۲ DNS.\nدفاع: AMSI، EDR، WDAC/AppLocker، حالت زبان محدود، JEA، کمترین دسترسی، SIEM."
+    },
+    {
+      "title_en": "Kerberos attacks",
+      "title_fa": "حملات کربروس",
+      "body_en": "Kerberoasting: request TGS for a service account, crack offline.\nAS-REP Roasting: accounts without Kerberos pre-auth, take AS-REP, crack offline.\nGolden Ticket: forged TGT with stolen krbtgt hash. Silver Ticket: forged TGS.\nPass-the-Hash / Pass-the-Ticket, DCSync (fake DC replication).\nHunt: bulk ticket requests in Kerberos logs.",
+      "body_fa": "Kerberoasting: درخواست TGS برای حساب سرویس و شکستن آفلاین.\nAS-REP Roasting: حساب‌های بدون پیش‌احراز هویت، گرفتن AS-REP و شکستن آفلاین.\nGolden Ticket: بلیت TGT جعلی با هش krbtgt. Silver Ticket: بلیت TGS جعلی.\nPass-the-Hash / Pass-the-Ticket، DCSync (همانندسازی جعلی DC).\nشکار: درخواست انبوه بلیت در لاگ کربروس."
+    },
+    {
+      "title_en": "Threat hunting — 6 steps",
+      "title_fa": "شکار تهدید — ۶ مرحله",
+      "body_en": "1. Define the goal  2. Form a hypothesis  3. Collect data  4. Hunt  5. Analyse & validate  6. Respond & improve.\nWrite the hypothesis first ('attackers use X'), then pick data sources + queries + expected results.",
+      "body_fa": "۱. تعیین هدف ۲. فرضیه‌سازی ۳. جمع‌آوری داده ۴. شکار ۵. تحلیل و اعتبارسنجی ۶. پاسخ و بهبود.\nاول فرضیه را بنویسید («مهاجمان از X استفاده می‌کنند»)، بعد منبع داده + کوئری + نتیجه‌ی مورد انتظار."
+    },
+    {
+      "title_en": "Crypto essentials",
+      "title_fa": "ضروری‌های رمزنگاری",
+      "body_en": "Hash (one-way, no key): SHA-256 standard; MD5 & SHA-1 weak.\nSymmetric: AES; DES retired. Asymmetric: RSA, Diffie-Hellman key exchange.\nEncoding is NOT encryption: Base64 is reversible with no key — 'encoded' means obfuscated, not secured.\nCIA triad: Confidentiality, Integrity, Availability. AAA: Authentication, Authorization, Accounting.",
+      "body_fa": "هش (یک‌طرفه، بدون کلید): SHA-256 استاندارد؛ MD5 و SHA-1 ضعیف.\nمتقارن: AES؛ DES منسوخ. نامتقارن: RSA، تبادل کلید Diffie-Hellman.\nکدگذاری رمزنگاری نیست: Base64 بدون کلید برگشت‌پذیر است — «کدشده» یعنی مبهم، نه امن.\nسه‌گانه‌ی CIA: محرمانگی، یکپارچگی، دسترس‌پذیری. AAA: احراز هویت، مجوز، حسابرسی."
     }
   ],
   "soc100": [

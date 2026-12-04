@@ -23,7 +23,12 @@ p = open('pubspec.yaml').read()
 p = re.sub(r"^version: .*$", f"version: {version}+1", p, flags=re.M)
 open('pubspec.yaml','w').write(p)
 for f in glob.glob('assets/data/*.json'):
-    d = json.load(open(f)); d['version'] = version; d['build_id'] = build_id
+    d = json.load(open(f))
+    # Only overwrite app-style versions (1.2.3); never clobber semantic
+    # version strings such as mitre.json's attck_version or similar fields.
+    if re.match(r'^\d+\.\d+\.\d+$', str(d.get('version', ''))):
+        d['version'] = version
+    d['build_id'] = build_id
     json.dump(d, open(f,'w',encoding='utf-8'), ensure_ascii=False, indent=2)
 print("version bumped everywhere to", version)
 PY

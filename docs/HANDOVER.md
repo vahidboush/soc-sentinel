@@ -1,6 +1,12 @@
 <!-- SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved. — https://github.com/vahidboush/soc-sentinel -->
 # Handover — SOC Sentinel by VahidBoush
 
+## CI — v1.0.0 was RED, FIXED in v1.0.1 (CI green)
+- v1.0.0 CI failed at "Run flutter analyze" (exit 1) with ONLY info-level `deprecated_member_use` notices (12 total); `flutter test` never ran. `flutter analyze` exits 1 on ANY info-level issue — a piped `flutter analyze | tail` hides the real exit code; always check it unpiped.
+- Fixed for real in v1.0.1 (CI kept, nothing suppressed): (1) `package:flutter/material.dart` → `package:material_ui/material_ui.dart` — material_ui 1.12.0 IS the official Flutter package (pub.dev, github.com/flutter/packages/tree/main/packages/material_ui); `flutter pub add material_ui`, imports switched in lib/main.dart + lib/academy.dart. (2) Radio `groupValue`/`onChanged` → `RadioGroup<T>` ancestor (quiz in main.dart, case-study quiz + FP detective in academy.dart). (3) `ReorderableListView.onReorder` → `onReorderItem` (newIndex already adjusted — drop the manual `if (newI > oldI) newI--;`).
+- After the fix: `flutter analyze` exits 0, "No issues found!", `flutter test` 6/6. v1.0.1 also adds +2 rules (VEC-SSRF-001, VEC-API-001) +4 quiz questions; rules 18, coverage 18, quiz 34.
+- release.sh version bump must NEVER clobber non-semver version strings: it now only overwrites `version` when it matches `^\d+\.\d+\.\d+$` (mitre.json keeps `attck_version: "ATT&CK v19 (2026-04-28)"` as its own key; the data test checks it).
+
 ## State as of 2026-12-04 (v1.0.0 — built, release in progress)
 - Academy + cases + solutions shipped in-app (see docs/ACADEMY.md, docs/CASE-STUDIES.md, docs/SOLUTIONS.md). 20 data files. IDEAS.md holds 100 ideas (owner: Muse, parent agent).
 

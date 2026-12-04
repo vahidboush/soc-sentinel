@@ -30,7 +30,7 @@ flutter pub get && flutter analyze && flutter test
 ./scripts/release.sh <version>  # bumps version, tags, creates GitHub release
 ```
 
-- Gradle heap: `android/gradle.properties` is `-Xmx2G` — do NOT raise it on this VM.
+- `flutter analyze`: exits 1 on ANY info-level issue — always verify the REAL exit code (run without a pipe). Fix deprecations for real; never delete CI and never suppress a lint repo-wide to get green. (v1.0.0 CI was red on 12 info-only deprecations; fixed in v1.0.1 by migrating to `material_ui`, `RadioGroup`, `onReorderItem` — see docs/HANDOVER.md.)
 - Do not mark any branch complete while any part is untested or unfinished.
 - Versioning: small +0.01, medium +0.05/+0.10, milestones to round numbers, strictly increasing, never repeat. Update `lib/branding.dart` (version/buildId), `pubspec.yaml`, and every data file's `version`/`build_id` together — `scripts/release.sh` does this; verify with `flutter test`.
 

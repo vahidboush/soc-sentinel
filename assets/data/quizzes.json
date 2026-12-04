@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
@@ -577,6 +577,196 @@
       "answer": 0,
       "explain_en": "ISMS: managing information security.",
       "explain_fa": "سیستم مدیریت امنیت اطلاعات."
+    },
+    {
+      "q_en": "SSRF attacks target which cloud address?",
+      "q_fa": "SSRF کدام آدرس ابری را هدف می‌گیرد؟",
+      "options_en": [
+        "169.254.169.254",
+        "8.8.8.8",
+        "1.1.1.1",
+        "192.168.1.1"
+      ],
+      "options_fa": [
+        "169.254.169.254",
+        "8.8.8.8",
+        "1.1.1.1",
+        "192.168.1.1"
+      ],
+      "answer": 0,
+      "explain_en": "The cloud metadata endpoint 169.254.169.254 can leak credentials.",
+      "explain_fa": "متادیتای ابری 169.254.169.254 می‌تواند اعتبارنامه لو بدهد."
+    },
+    {
+      "q_en": "What does the 3-2-1 backup rule mean?",
+      "q_fa": "قانون بکاپ ۳-۲-۱ یعنی چه؟",
+      "options_en": [
+        "3 copies, 2 media, 1 offline/offsite",
+        "3 passwords, 2 users, 1 admin",
+        "3 servers, 2 clouds, 1 laptop",
+        "3 days, 2 weeks, 1 month"
+      ],
+      "options_fa": [
+        "۳ کپی، ۲ رسانه، ۱ آفلاین/خارج از محل",
+        "۳ رمز، ۲ کاربر، ۱ مدیر",
+        "۳ سرور، ۲ ابر، ۱ لپ‌تاپ",
+        "۳ روز، ۲ هفته، ۱ ماه"
+      ],
+      "answer": 0,
+      "explain_en": "3 copies, on 2 different media, 1 offsite/offline.",
+      "explain_fa": "۳ کپی، روی ۲ رسانه‌ی متفاوت، ۱ نسخه آفلاین/خارج از محل."
+    },
+    {
+      "q_en": "Which ATT&CK tactic was split in v19?",
+      "q_fa": "کدام تاکتیک در نسخه‌ی ۱۹ تقسیم شد؟",
+      "options_en": [
+        "Defense Evasion → Stealth + Defense Impairment",
+        "Reconnaissance",
+        "Initial Access",
+        "Impact"
+      ],
+      "options_fa": [
+        "گریز از دفاع → پنهان‌کاری + تضعیف دفاع",
+        "شناسایی",
+        "دسترسی اولیه",
+        "تاثیر"
+      ],
+      "answer": 0,
+      "explain_en": "Defense Evasion was retired in ATT&CK v19 and split into Stealth (TA0005) and Defense Impairment (TA0112).",
+      "explain_fa": "گریز از دفاع در نسخه‌ی ۱۹ بازنشسته و به پنهان‌کاری و تضعیف دفاع تقسیم شد."
+    },
+    {
+      "q_en": "NIST SP 800-61 Rev 3 was published in…",
+      "q_fa": "NIST SP 800-61 نسخه‌ی ۳ در چه سالی منتشر شد؟",
+      "options_en": [
+        "April 2025",
+        "2012",
+        "2020",
+        "2030"
+      ],
+      "options_fa": [
+        "آوریل ۲۰۲۵",
+        "۲۰۱۲",
+        "۲۰۲۰",
+        "۲۰۳۰"
+      ],
+      "answer": 0,
+      "explain_en": "Rev 3 came out in April 2025; Rev 2 was withdrawn 3 Apr 2025.",
+      "explain_fa": "نسخه‌ی ۳ در آوریل ۲۰۲۵ منتشر شد؛ نسخه‌ی ۲ در ۳ آوریل ۲۰۲۵ پس گرفته شد."
+    },
+    {
+      "q_en": "A domain has TTL 60 seconds, was registered this week, and changes IP every minute. What does this show?",
+      "q_fa": "دامنه‌ای با TTL برابر ۶۰ ثانیه، ثبت‌شده همین هفته، هر دقیقه IP عوض می‌کند. این چه چیزی را نشان می‌دهد؟",
+      "options_en": [
+        "Fast Flux",
+        "DNSSEC",
+        "DMARC reject",
+        "A normal CDN"
+      ],
+      "options_fa": [
+        "فست فلاکس",
+        "DNSSEC",
+        "DMARC reject",
+        "CDN عادی"
+      ],
+      "answer": 0,
+      "explain_en": "Fast Flux: rapid IP rotation behind one domain with a short TTL (~60s) hides the C2 server. Block the domain, not one IP.",
+      "explain_fa": "فست فلاکس: چرخش سریع IP پشت یک دامنه با TTL کوتاه (حدود ۶۰ ثانیه) سرور C2 را پنهان می‌کند. دامنه را ببندید، نه یک IP."
+    },
+    {
+      "q_en": "An email arrives with DMARC = reject and SPF = Fail. What does this mean?",
+      "q_fa": "ایمیلی با DMARC برابر reject رسیده که SPF آن Fail شده است. این یعنی چه؟",
+      "options_en": [
+        "Domain spoofing / likely phishing — quarantine it",
+        "A safe newsletter",
+        "A DNS outage",
+        "A TLS error"
+      ],
+      "options_fa": [
+        "جعل دامنه / احتمالا فیشینگ — قرنطینه‌اش کنید",
+        "یک خبرنامه‌ی امن",
+        "قطعی DNS",
+        "خطای TLS"
+      ],
+      "answer": 0,
+      "explain_en": "The mail came from a server not allowed to send for that domain, and the domain policy says reject it — spoofing, likely phishing.",
+      "explain_fa": "ایمیل از سروری آمده که مجاز به ارسال از طرف آن دامنه نیست و سیاست دامنه می‌گوید رد شود؛ جعل دامنه و به‌احتمال زیاد فیشینگ است."
+    },
+    {
+      "q_en": "Outlook.exe launches powershell.exe with -nop -w hidden -enc <Base64>. Which ATT&CK techniques?",
+      "q_fa": "‏Outlook.exe‏ پاورشل را با ‎-nop -w hidden -enc <Base64>‎ اجرا می‌کند. کدام تکنیک‌های ATT&CK؟",
+      "options_en": [
+        "T1059.001 PowerShell + T1027 Obfuscation",
+        "T1078 Valid Accounts only",
+        "T1566 Phishing only",
+        "T1021 Remote Services"
+      ],
+      "options_fa": [
+        "T1059.001 پاورشل + T1027 مبهم‌سازی",
+        "فقط T1078 حساب معتبر",
+        "فقط T1566 فیشینگ",
+        "T1021 سرویس راه دور"
+      ],
+      "answer": 0,
+      "explain_en": "Outlook as a PowerShell parent is abnormal, -nop/-w hidden hide it, -enc is Base64 — classic phishing/macro attack. Check Script Block Logging (4104) and the host's network connections.",
+      "explain_fa": "والد Outlook برای پاورشل غیرعادی است، ‎-nop/-w hidden‎ یعنی پنهان‌کاری و ‎-enc‎ یعنی دستور کدگذاری‌شده‌ی Base64 — حمله‌ی کلاسیک فیشینگ/ماکرو. لاگ اسکریپت (4104) و اتصال شبکه‌ی همان میزبان را بررسی کنید."
+    },
+    {
+      "q_en": "Kerberoasting targets which Kerberos ticket?",
+      "q_fa": "Kerberoasting کدام بلیت کربروس را هدف می‌گیرد؟",
+      "options_en": [
+        "TGS (service ticket)",
+        "TGT only",
+        "AS-REP only",
+        "DNS record"
+      ],
+      "options_fa": [
+        "TGS (بلیت سرویس)",
+        "فقط TGT",
+        "فقط AS-REP",
+        "رکورد DNS"
+      ],
+      "answer": 0,
+      "explain_en": "Kerberoasting requests a service ticket (TGS) for a service account and cracks it offline. AS-REP Roasting instead targets the AS-REP response of accounts without pre-authentication.",
+      "explain_fa": "Kerberoasting بلیت سرویس (TGS) را برای حساب سرویس درخواست می‌کند و آفلاین می‌شکند. AS-REP Roasting پاسخ AS-REP حساب‌های بدون پیش‌احراز هویت را هدف می‌گیرد."
+    },
+    {
+      "q_en": "Sysmon Event ID 13, TargetObject HKCU\\...\\Run\\Updater, Details: powershell -w hidden -enc ... — which technique?",
+      "q_fa": "Sysmon با Event ID 13، TargetObject در HKCU\\...\\Run\\Updater و Details: powershell -w hidden -enc — کدام تکنیک؟",
+      "options_en": [
+        "T1547.001 Run Keys (Persistence)",
+        "T1059.001 PowerShell only",
+        "T1021.006 WinRM",
+        "T1566 Phishing"
+      ],
+      "options_fa": [
+        "T1547.001 Run Keys (ماندگاری)",
+        "فقط T1059.001 پاورشل",
+        "T1021.006 WinRM",
+        "T1566 فیشینگ"
+      ],
+      "answer": 0,
+      "explain_en": "The attacker wrote a Run key so hidden, encoded PowerShell runs at every logon — persistence. Killing the current process is not enough: remove the registry value, hunt it on other hosts, find how the attacker got in.",
+      "explain_fa": "مهاجم در کلید Run رجیستری مقداری ساخته تا در هر ورود پاورشل مخفی و کدگذاری‌شده اجرا شود؛ یعنی ماندگاری. کشتن فرایند فعلی کافی نیست: مقدار رجیستری را حذف کنید، در بقیه‌ی میزبان‌ها هم بگردید و بفهمید مهاجم چطور وارد شده است."
+    },
+    {
+      "q_en": "Why is Windows Event ID 4104 called the golden source for PowerShell detection?",
+      "q_fa": "چرا Event ID 4104 را طلایی‌ترین منبع تشخیص پاورشل می‌دانند؟",
+      "options_en": [
+        "Script Block Logging records the real script text, even Base64-decoded",
+        "It shows the parent process",
+        "It is the only PowerShell event",
+        "It blocks the script"
+      ],
+      "options_fa": [
+        "لاگ اسکریپت متن واقعی اسکریپت را ثبت می‌کند، حتی پس از رمزگشایی Base64",
+        "فرایند والد را نشان می‌دهد",
+        "تنها رویداد پاورشل است",
+        "اسکریپت را بلاک می‌کند"
+      ],
+      "answer": 0,
+      "explain_en": "4104 (Script Block Logging) logs the actual script content after decoding — the attacker's real intent. 4688 shows what ran, from where, by whom; 4104 shows what was inside the script. You need both.",
+      "explain_fa": "4104 (Script Block Logging) متن واقعی اسکریپت اجراشده را ثبت می‌کند، حتی پس از رمزگشایی Base64؛ یعنی نیت واقعی مهاجم دیده می‌شود. 4688 می‌گوید چه چیزی، از کجا و توسط چه کسی اجرا شد و 4104 می‌گوید داخل اسکریپت چه بود. هر دو لازم‌اند."
     }
   ]
 }

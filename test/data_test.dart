@@ -31,7 +31,7 @@ void main() {
     expect((load('labs.json')['labs'] as List).length, greaterThanOrEqualTo(10));
     expect((load('exams.json')['exams'] as List).length, greaterThanOrEqualTo(6));
     expect((load('mitre.json')['tactics'] as List).length, greaterThanOrEqualTo(15));
-    expect(load('mitre.json')['version'], contains('v19'));
+    expect(load('mitre.json')['attck_version'], contains('v19'));
     expect((load('playbooks.json')['playbooks'] as List).length, greaterThanOrEqualTo(5));
     expect((load('logs.json')['samples'] as List).length, greaterThanOrEqualTo(5));
     expect((load('intrusion_vectors.json')['vectors'] as List).length, greaterThanOrEqualTo(18));

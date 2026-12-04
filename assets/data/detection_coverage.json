@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
@@ -120,6 +120,20 @@
       "log_source": "Entra IdP / MFA logs",
       "severity": "High",
       "response_path": "Revoke sessions; move user to number matching."
+    },
+    {
+      "rule_id": "VEC-SSRF-001",
+      "attck": "T1190",
+      "log_source": "WAF + web logs",
+      "severity": "High",
+      "response_path": "Block the source, rotate cloud credentials, fix URL validation."
+    },
+    {
+      "rule_id": "VEC-API-001",
+      "attck": "T1190",
+      "log_source": "API gateway logs",
+      "severity": "Medium",
+      "response_path": "Revoke the key, fix the endpoint, audit what data left."
     }
   ]
 }

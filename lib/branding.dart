@@ -17,12 +17,12 @@ class Branding {
   static const String ownerFa = 'وحید بوش';
   static const String repo = 'https://github.com/vahidboush/soc-sentinel';
   static const String repoShort = 'vahidboush/soc-sentinel';
-  static const String version = '1.0.0';
+  static const String version = '1.0.1';
   static const int buildNumber = 1;
   // Build watermark embedded in the app, in every data file and in releases.
   // Format: SOCS-<version>-<owner>. Changing it without a release is a
   // tamper signal; the data-integrity check in data_loader.dart verifies it.
-  static const String buildId = 'SOCS-1.0.0-VahidBoush';
+  static const String buildId = 'SOCS-1.0.1-VahidBoush';
   static const String copyrightEn =
       'Copyright (c) 2026 VahidBoush. All rights reserved.';
   static const String copyrightFa =

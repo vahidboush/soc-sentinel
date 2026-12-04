@@ -1,55 +1,55 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
   "note": "Sample/anonymised logs only. No real customer data. No secrets.",
   "phases": [
     {
-      "title_en": "Phase 1 — Foundations",
-      "title_fa": "فاز ۱ — مبانی",
-      "desc_en": "SOC, networking, operating systems and logs.",
-      "desc_fa": "ساک، شبکه، سیستم‌عامل و لاگ."
+      "title_en": "Phase 1 — Cybersecurity, SOC & Telemetry Foundations",
+      "title_fa": "فاز ۱ — مبانی امنیت سایبری، ساک و تلهمتری",
+      "desc_en": "SOC, Windows, Linux and networking foundations.",
+      "desc_fa": "مبانی ساک، ویندوز، لینوکس و شبکه."
     },
     {
-      "title_en": "Phase 2 — SIEM & Detection",
-      "title_fa": "فاز ۲ — سایم و تشخیص",
-      "desc_en": "SIEM architecture, parsing, Sigma/SPL/KQL rules.",
-      "desc_fa": "معماری سایم، پارس و قوانین سیگما/SPL/KQL."
+      "title_en": "Phase 2 — MITRE Frameworks, GRC & Splunk Engineering",
+      "title_fa": "فاز ۲ — چارچوب‌های مایتر، GRC و مهندسی Splunk",
+      "desc_en": "MITRE ATT&CK, GRC, Splunk and SPL.",
+      "desc_fa": "مایتر اتک، GRC، اسپلانک و SPL."
     },
     {
-      "title_en": "Phase 3 — Threat Intel & Hunting",
-      "title_fa": "فاز ۳ — اطلاعات تهدید و شکار",
-      "desc_en": "MITRE ATT&CK, CTI, Diamond Model, hunting.",
-      "desc_fa": "مایتر اتک، اطلاعات تهدید، مدل الماس و شکار."
+      "title_en": "Phase 3 — Splunk Enterprise Security & Elastic Security",
+      "title_fa": "فاز ۳ — Splunk Enterprise Security و Elastic Security",
+      "desc_en": "Splunk ES, Elastic, Sigma detection engineering.",
+      "desc_fa": "اسپلانک ES، الستیک و مهندسی تشخیص با سیگما."
     },
     {
-      "title_en": "Phase 4 — IR & DFIR",
-      "title_fa": "فاز ۴ — پاسخ به حادثه و فارنزیک",
-      "desc_en": "NIST SP 800-61, forensics, playbooks.",
-      "desc_fa": "NIST، فارنزیک و دستورالعمل‌ها."
+      "title_en": "Phase 4 — Infrastructure, Network & Application Security",
+      "title_fa": "فاز ۴ — امنیت زیرساخت، شبکه و برنامه",
+      "desc_en": "NGFW, WAF, Docker, secure SDLC.",
+      "desc_fa": "فایروال نسل جدید، WAF، داکر و چرخه‌ی امن توسعه."
     },
     {
-      "title_en": "Phase 5 — Endpoint, Network & Cloud",
-      "title_fa": "فاز ۵ — نقطه‌ی پایانی، شبکه و ابر",
-      "desc_en": "EDR/XDR, Zeek/Suricata, cloud logs.",
-      "desc_fa": "EDR/XDR، Zeek/Suricata و لاگ ابری."
+      "title_en": "Phase 5 — DevSecOps & Advanced Attack Detection",
+      "title_fa": "فاز ۵ — DevSecOps و تشخیص پیشرفته‌ی حمله",
+      "desc_en": "DevSecOps, LOLBAS/GTFOBins, Active Directory attacks.",
+      "desc_fa": "دواپس‌سیکیوریتی، LOLBAS/GTFOBins و حملات اکتیودایرکتوری."
     },
     {
-      "title_en": "Phase 6 — SOAR, Compliance & Exams",
-      "title_fa": "فاز ۶ — SOAR، انطباق و آزمون‌ها",
-      "desc_en": "Automation, vuln mgmt, compliance, exam prep, capstone.",
-      "desc_fa": "اتوماسیون، آسیب‌پذیری، انطباق، آمادگی آزمون و پروژه‌ی نهایی."
+      "title_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "title_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
+      "desc_en": "DFIR, threat hunting, purple team, SOAR, Tier 3.",
+      "desc_fa": "فارنزیک، شکار تهدید، تیم بنفش، SOAR و Tier 3."
     }
   ],
   "sessions": [
     {
       "id": 1,
-      "phase_en": "Phase 1 — Foundations",
-      "phase_fa": "فاز ۱ — مبانی",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "What is a SOC? Tiers, roles, shifts",
       "title_fa": "ساک چیست؟ سطوح، نقش‌ها، شیفت‌ها",
       "duration_min": 120,
@@ -64,12 +64,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 2,
-      "phase_en": "Phase 1 — Foundations",
-      "phase_fa": "فاز ۱ — مبانی",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Networking for SOC analysts",
       "title_fa": "شبکه برای تحلیلگر ساک",
       "duration_min": 120,
@@ -84,12 +85,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 3,
-      "phase_en": "Phase 1 — Foundations",
-      "phase_fa": "فاز ۱ — مبانی",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Windows & Linux for SOC",
       "title_fa": "ویندوز و لینوکس برای ساک",
       "duration_min": 120,
@@ -104,12 +106,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 4,
-      "phase_en": "Phase 1 — Foundations",
-      "phase_fa": "فاز ۱ — مبانی",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Logs: where they live and what they say",
       "title_fa": "لاگ‌ها: کجا هستند و چه می‌گویند",
       "duration_min": 120,
@@ -124,12 +127,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 5,
-      "phase_en": "Phase 2 — SIEM & Detection",
-      "phase_fa": "فاز ۲ — سایم و تشخیص",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "SIEM architecture & ingestion",
       "title_fa": "معماری سایم و دریافت داده",
       "duration_min": 120,
@@ -144,12 +148,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 6,
-      "phase_en": "Phase 2 — SIEM & Detection",
-      "phase_fa": "فاز ۲ — سایم و تشخیص",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Parsing & normalisation (CIM/ECS)",
       "title_fa": "پارس و نرمال‌سازی (CIM/ECS)",
       "duration_min": 120,
@@ -164,12 +169,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 7,
-      "phase_en": "Phase 2 — SIEM & Detection",
-      "phase_fa": "فاز ۲ — سایم و تشخیص",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Writing detection rules: Sigma, SPL, KQL",
       "title_fa": "نوشتن قانون تشخیص: سیگما، SPL، KQL",
       "duration_min": 120,
@@ -184,12 +190,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 8,
-      "phase_en": "Phase 2 — SIEM & Detection",
-      "phase_fa": "فاز ۲ — سایم و تشخیص",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Tuning: false positives & baselines",
       "title_fa": "تیونینگ: مثبت کاذب و خط مبنا",
       "duration_min": 120,
@@ -204,12 +211,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 9,
-      "phase_en": "Phase 3 — Threat Intel & Hunting",
-      "phase_fa": "فاز ۳ — اطلاعات تهدید و شکار",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "MITRE ATT&CK in practice",
       "title_fa": "مایتر اتک در عمل",
       "duration_min": 120,
@@ -224,12 +232,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 10,
-      "phase_en": "Phase 3 — Threat Intel & Hunting",
-      "phase_fa": "فاز ۳ — اطلاعات تهدید و شکار",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Threat intel: IOCs, TTPs, STIX/TAXII",
       "title_fa": "اطلاعات تهدید: IOC، TTP، STIX/TAXII",
       "duration_min": 120,
@@ -244,12 +253,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 11,
-      "phase_en": "Phase 3 — Threat Intel & Hunting",
-      "phase_fa": "فاز ۳ — اطلاعات تهدید و شکار",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Diamond Model & Kill Chain",
       "title_fa": "مدل الماس و زنجیره‌ی کشتار",
       "duration_min": 120,
@@ -264,12 +274,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 12,
-      "phase_en": "Phase 3 — Threat Intel & Hunting",
-      "phase_fa": "فاز ۳ — اطلاعات تهدید و شکار",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Threat hunting: hypothesis to report",
       "title_fa": "شکار تهدید: از فرضیه تا گزارش",
       "duration_min": 120,
@@ -284,12 +295,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 13,
-      "phase_en": "Phase 4 — IR & DFIR",
-      "phase_fa": "فاز ۴ — پاسخ به حادثه و فارنزیک",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Incident response: NIST SP 800-61",
       "title_fa": "پاسخ به حادثه: NIST SP 800-61",
       "duration_min": 120,
@@ -304,12 +316,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 14,
-      "phase_en": "Phase 4 — IR & DFIR",
-      "phase_fa": "فاز ۴ — پاسخ به حادثه و فارنزیک",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Phishing & BEC playbook",
       "title_fa": "دستورالعمل فیشینگ و BEC",
       "duration_min": 120,
@@ -324,12 +337,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 15,
-      "phase_en": "Phase 4 — IR & DFIR",
-      "phase_fa": "فاز ۴ — پاسخ به حادثه و فارنزیک",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Ransomware playbook",
       "title_fa": "دستورالعمل باج‌افزار",
       "duration_min": 120,
@@ -344,12 +358,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 16,
-      "phase_en": "Phase 4 — IR & DFIR",
-      "phase_fa": "فاز ۴ — پاسخ به حادثه و فارنزیک",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "DFIR: disk & memory forensics",
       "title_fa": "فارنزیک: دیسک و حافظه",
       "duration_min": 120,
@@ -364,12 +379,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 17,
-      "phase_en": "Phase 5 — Endpoint, Network & Cloud",
-      "phase_fa": "فاز ۵ — نقطه‌ی پایانی، شبکه و ابر",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Endpoint: Sysmon & EDR telemetry",
       "title_fa": "نقطه‌ی پایانی: Sysmon و تل‌متری EDR",
       "duration_min": 120,
@@ -384,12 +400,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 18,
-      "phase_en": "Phase 5 — Endpoint, Network & Cloud",
-      "phase_fa": "فاز ۵ — نقطه‌ی پایانی، شبکه و ابر",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Network detection: Zeek & Suricata",
       "title_fa": "تشخیص شبکه: Zeek و Suricata",
       "duration_min": 120,
@@ -404,12 +421,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 19,
-      "phase_en": "Phase 5 — Endpoint, Network & Cloud",
-      "phase_fa": "فاز ۵ — نقطه‌ی پایانی، شبکه و ابر",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Cloud logs & identity attacks",
       "title_fa": "لاگ ابری و حملات هویتی",
       "duration_min": 120,
@@ -424,12 +442,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 20,
-      "phase_en": "Phase 5 — Endpoint, Network & Cloud",
-      "phase_fa": "فاز ۵ — نقطه‌ی پایانی، شبکه و ابر",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "YARA, Snort & malware triage",
       "title_fa": "یارا، اسنورت و تریاژ بدافزار",
       "duration_min": 120,
@@ -444,12 +463,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 21,
-      "phase_en": "Phase 6 — SOAR, Compliance & Exams",
-      "phase_fa": "فاز ۶ — SOAR، انطباق و آزمون‌ها",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "SOAR automation with Python",
       "title_fa": "اتوماسیون SOAR با پایتون",
       "duration_min": 120,
@@ -464,12 +484,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 22,
-      "phase_en": "Phase 6 — SOAR, Compliance & Exams",
-      "phase_fa": "فاز ۶ — SOAR، انطباق و آزمون‌ها",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Vulnerability & compliance basics",
       "title_fa": "مبانی آسیب‌پذیری و انطباق",
       "duration_min": 120,
@@ -484,12 +505,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 23,
-      "phase_en": "Phase 6 — SOAR, Compliance & Exams",
-      "phase_fa": "فاز ۶ — SOAR، انطباق و آزمون‌ها",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Exam prep: Security+, CySA+, SC-200",
       "title_fa": "آمادگی آزمون: Security+، CySA+، SC-200",
       "duration_min": 120,
@@ -504,12 +526,13 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     },
     {
       "id": 24,
-      "phase_en": "Phase 6 — SOAR, Compliance & Exams",
-      "phase_fa": "فاز ۶ — SOAR، انطباق و آزمون‌ها",
+      "phase_en": "Phase 6 — DFIR, Threat Hunting, Purple Team & SOC Tier 3",
+      "phase_fa": "فاز ۶ — DFIR، شکار تهدید، تیم بنفش و ساک Tier 3",
       "title_en": "Capstone: full SOC simulation",
       "title_fa": "پروژه‌ی نهایی: شبیه‌سازی کامل ساک",
       "duration_min": 120,
@@ -524,7 +547,12 @@
         "توضیح موضوع",
         "به‌کارگیری در آزمایشگاه یا نمونه‌ی لاگ",
         "پاسخ به آزمون"
-      ]
+      ],
+      "guide_chapter": ""
     }
-  ]
+  ],
+  "course_en": "SEMATEC — Advanced SOC, DFIR & Threat Hunting (24 sessions, 6 phases, 120 hours)",
+  "course_fa": "سماتک — دوره‌ی Advanced SOC, DFIR & Threat Hunting (۲۴ جلسه، ۶ فاز، ۱۲۰ ساعت)",
+  "course_source_en": "Mapped to the SOC study guide (جزوه نهایی SOC, 176 pp, 2026-11-30) taught in @Socsiembot_bot; sessions 1-2 held live, 3-24 per the official 6-phase plan.",
+  "course_source_fa": "مطابق جزوه‌ی نهایی SOC (۱۷۶ صفحه، ۲۰۲۶-۱۱-۳۰) که در @Socsiembot_bot تدریس می‌شود؛ جلسات ۱ و ۲ برگزار شده، ۳ تا ۲۴ بر اساس نقشه‌ی رسمی ۶ فاز."
 }

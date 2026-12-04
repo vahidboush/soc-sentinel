@@ -4,7 +4,7 @@
 // timeline builder, health score, phishing spotter, cheat sheets, games,
 // interview prep, exam planner. All content is bundled and offline.
 // Progress is kept in-session in v1; saved progress lands in v1.1.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'branding.dart';
 import 'data_loader.dart';
 // Local copies of the shared helpers (main.dart's are library-private).
@@ -208,17 +208,23 @@ class _CaseStudiesPageState extends State<CaseStudiesPage> {
         const SizedBox(height: 8),
         Text(_t(c, fa, 'first_q_en', 'first_q_fa'),
             style: const TextStyle(fontWeight: FontWeight.bold)),
-        for (var i = 0; i < (c['first_options_en'] as List).length; i++)
-          RadioListTile<int>(
-            title: Text((c['first_options_en'] as List)[i] as String,
-                style: TextStyle(
-                    color: picked != null && i == (c['first_answer'] as int)
-                        ? Colors.green
-                        : null)),
-            value: i,
-            groupValue: picked,
-            onChanged: (v) => setState(() => _answers[id] = v!),
+        RadioGroup<int>(
+          groupValue: picked,
+          onChanged: (v) => setState(() => _answers[id] = v!),
+          child: Column(
+            children: [
+              for (var i = 0; i < (c['first_options_en'] as List).length; i++)
+                RadioListTile<int>(
+                  title: Text((c['first_options_en'] as List)[i] as String,
+                      style: TextStyle(
+                          color: picked != null && i == (c['first_answer'] as int)
+                              ? Colors.green
+                              : null)),
+                  value: i,
+                ),
+            ],
           ),
+        ),
         if (picked != null)
           Text(picked == c['first_answer']
               ? (fa ? 'درست!' : 'Correct!')
@@ -476,8 +482,7 @@ class _TimelinePageState extends State<TimelinePage> {
                     title: Text(_events[i]),
                   ),
               ],
-              onReorder: (oldI, newI) => setState(() {
-                if (newI > oldI) newI--;
+              onReorderItem: (oldI, newI) => setState(() {
                 final e = _events.removeAt(oldI);
                 _events.insert(newI, e);
                 _checked = false;
@@ -790,8 +795,7 @@ class _GamesPageState extends State<GamesPage> {
                 for (final c in _cves)
                   ListTile(key: ValueKey(c), leading: const Icon(Icons.drag_handle), title: Text(c)),
               ],
-              onReorder: (o, n) => setState(() {
-                if (n > o) n--;
+              onReorderItem: (o, n) => setState(() {
                 final e = _cves.removeAt(o);
                 _cves.insert(n, e);
                 _triageChecked = false;
@@ -867,17 +871,21 @@ class _GamesPageState extends State<GamesPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Alert: "PowerShell executed by admin at 03:00". Prove it is a false positive — or not.'),
-              RadioListTile<int>(
-                title: const Text('It is the nightly backup script — same hash, same host, every night.'),
-                value: 0,
+              RadioGroup<int>(
                 groupValue: _fpAnswer,
                 onChanged: (v) => setState(() => _fpAnswer = v),
-              ),
-              RadioListTile<int>(
-                title: const Text('Close it — admins do weird things.'),
-                value: 1,
-                groupValue: _fpAnswer,
-                onChanged: (v) => setState(() => _fpAnswer = v),
+                child: Column(
+                  children: const [
+                    RadioListTile<int>(
+                      title: Text('It is the nightly backup script — same hash, same host, every night.'),
+                      value: 0,
+                    ),
+                    RadioListTile<int>(
+                      title: Text('Close it — admins do weird things.'),
+                      value: 1,
+                    ),
+                  ],
+                ),
               ),
               if (_fpAnswer != null)
                 Text(_fpAnswer == 0

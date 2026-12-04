@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-1.0.0-VahidBoush",
+  "build_id": "SOCS-1.0.1-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",
@@ -215,6 +215,32 @@
       "log_source": "Entra SigninLogs",
       "severity": "High",
       "response_path": "Revoke sessions; move user to number matching."
+    },
+    {
+      "id": "VEC-SSRF-001",
+      "title_en": "SSRF to cloud metadata",
+      "title_fa": "SSRF to cloud metadata",
+      "type": "Sigma",
+      "query_en": "title: SSRF metadata access\nlogsource:\n  product: web\n  service: waf\ndetection:\n  selection:\n    cs-uri-query|contains: '169.254.169.254'\n  condition: selection\nlevel: high",
+      "desc_en": "Web server requesting the cloud metadata endpoint suggests SSRF.",
+      "desc_fa": "درخواست سرور وب به متادیتای ابری نشانه‌ی SSRF است.",
+      "attck": "T1190",
+      "log_source": "WAF + web logs",
+      "severity": "High",
+      "response_path": "Block the source, rotate cloud credentials, fix URL validation."
+    },
+    {
+      "id": "VEC-API-001",
+      "title_en": "API key abuse — bulk records",
+      "title_fa": "API key abuse — bulk records",
+      "type": "Elastic DSL",
+      "query_en": "GET api-*/_search\n{\"query\": {\"range\": {\"records_returned\": {\"gte\": 10000}}}}",
+      "desc_en": "One API key returning huge record counts suggests abuse or exfiltration.",
+      "desc_fa": "بازگرداندن حجم زیاد رکورد با یک کلید API نشانه‌ی سوءاستفاده است.",
+      "attck": "T1190",
+      "log_source": "API gateway logs",
+      "severity": "Medium",
+      "response_path": "Revoke the key, fix the endpoint, audit what data left."
     }
   ]
 }
