@@ -69,11 +69,17 @@ jobs:
           path: app/android/app/build/outputs/apk/release/app-release.apk
   windows:
     # React Native Windows build verification on every push — the app must
-    # build on windows-latest (Visual Studio 2022 + Desktop C++ workload
-    # is preinstalled on the runner). This job only verifies; release
-    # artifacts are attached by .github/workflows/release.yml, only on
-    # round major versions (or a one-off owner exception).
-    runs-on: windows-latest
+    # build on windows-2022 (Visual Studio 2022 + Desktop C++ workload is
+    # preinstalled on the runner). NOTE: do NOT use windows-latest here:
+    # windows-latest is now Windows Server 2025 (VS 2026) and ships ONLY
+    # Windows SDK 10.0.26100.0, but react-native-windows 0.85 pins SDK
+    # 10.0.22621.0 (Microsoft.ReactNative.WindowsSdk.Default.props, forced
+    # for New Architecture projects) — the build fails with MSB8036 on
+    # windows-latest. windows-2022 ships 10.0.22621.0 (plus 10.0.26100.0).
+    # This job only verifies; release artifacts are attached by
+    # .github/workflows/release.yml, only on round major versions (or a
+    # one-off owner exception).
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

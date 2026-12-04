@@ -57,7 +57,7 @@ Requirements: Windows 10/11 64-bit, about 10 GB free disk.
 
 `react-native run-windows` outputs a **folder**, not one file, so the
 release pipeline packages it twice on the GitHub Actions
-`windows-latest` runner (see `.github/workflows/release.yml`):
+`windows-2022` runner (see `.github/workflows/release.yml`):
 
 - **Installer:** Inno Setup (`packaging/windows-installer.iss`,
   compiled with `iscc`) turns the Release folder into one setup .exe

@@ -81,7 +81,11 @@ jobs:
           path: soc-sentinel-android-v${{ needs.version.outputs.version }}.apk
   windows-build:
     needs: version
-    runs-on: windows-latest
+    # windows-2022, NOT windows-latest: windows-latest (Server 2025, VS 2026)
+    # ships only Windows SDK 10.0.26100.0, but react-native-windows 0.85 pins
+    # SDK 10.0.22621.0 (forced for New Architecture projects) — the build
+    # fails with MSB8036 on windows-latest. windows-2022 ships 10.0.22621.0.
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
         with:

@@ -62,7 +62,7 @@ Cover **all** branches of SOC / SIEM / cybersecurity, zero to hundred, with expl
 - Health and essential functions first, then features, then polish. Appearance always beautiful.
 - No secrets in the repo. Do not delete anything.
 - Report to the user only with finished results or unresolvable problems.
-- Verify before claiming: `npx tsc --noEmit` + `npx eslint` + `npx jest` + Metro bundle clean, Android release APK built locally and verified with aapt2 (`com.socsentinel.soc_sentinel`, versionName = release version), Windows green on GitHub Actions windows-latest, legacy Linux build green; report honestly what built and what did not.
+- Verify before claiming: `npx tsc --noEmit` + `npx eslint` + `npx jest` + Metro bundle clean, Android release APK built locally and verified with aapt2 (`com.socsentinel.soc_sentinel`, versionName = release version), Windows green on GitHub Actions windows-2022, legacy Linux build green; report honestly what built and what did not.
 
 ## 6. Research pack
 
