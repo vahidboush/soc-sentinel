@@ -115,7 +115,13 @@ jobs:
       - name: Show Windows output inventory (no truncation)
         shell: pwsh
         run: |
-          $outDir = 'app\windows\ComSocsentinelSocsentinel\x64\Release'
+          # NOTE: the binaries are in the SOLUTION output dir
+          # app\windows\x64\Release (VS default OutDir), NOT in the
+          # project dir app\windows\ComSocsentinelSocsentinel\x64\Release
+          # — that one is the INTERMEDIATE dir (IntDir: .obj/.tlog only).
+          # Looking in the wrong dir cost two CI runs (47431168476,
+          # 47433168956); see docs/HANDOVER.md.
+          $outDir = 'app\windows\x64\Release'
           Write-Host "--- top-level files in $outDir ---"
           Get-ChildItem $outDir -File | Select-Object -ExpandProperty Name
           Write-Host "--- recursive counts by extension ---"
@@ -127,7 +133,7 @@ jobs:
       - name: Verify Samim fonts are in the built output
         shell: pwsh
         run: |
-          $fonts = Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -Filter "Samim*.ttf" -File
+          $fonts = Get-ChildItem app\windows\x64\Release -Recurse -Filter "Samim*.ttf" -File
           if ($fonts.Count -lt 3) { Write-Error "Samim fonts missing from Windows build output (found $($fonts.Count), need 3)"; exit 1 }
           $fonts | Select-Object FullName, Length
   legacy-linux:

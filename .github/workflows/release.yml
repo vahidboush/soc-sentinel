@@ -117,8 +117,11 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ needs.version.outputs.version }}"
-          $exe = Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -Filter "ComSocsentinelSocsentinel.exe" -File | Select-Object -First 1
-          if (-not $exe) { Write-Error "Windows exe not found under x64\Release"; exit 1 }
+          # NOTE: the exe is in the SOLUTION output dir app\windows\x64\Release
+          # (VS default OutDir) — the project dir ...\ComSocsentinelSocsentinel\x64\Release
+          # is the intermediate dir (IntDir). See docs/HANDOVER.md.
+          $exe = Get-ChildItem app\windows\x64\Release -Recurse -Filter "ComSocsentinelSocsentinel.exe" -File | Select-Object -First 1
+          if (-not $exe) { Write-Error "Windows exe not found under app\windows\x64\Release"; exit 1 }
           $buildDir = $exe.Directory.FullName
           Write-Host "Windows build dir: $buildDir"
           Get-ChildItem $buildDir | Select-Object Name, Length
