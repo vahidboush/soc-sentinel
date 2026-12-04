@@ -31,7 +31,9 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 ## v2.0.0 — DONE (2026-12-04, round major)
 **Complete rebuild in React Native** (RN 0.85.3 + react-native-windows 0.85.2, TypeScript). Completely new design (dark SOC-console theme redone, fresh palette and cards, new navigation: Home/Learn/Academy/Practice/Settings), **Samim font for all Persian text**, same content as v1 plus everything carried over (Academy, SOC Simulator, ATT&CK heatmap, flashcards, health score, cheat sheets, case studies, search, bookmarks/notes, progress tracking). Flutter moved to `legacy/flutter-v1/` and still ships the Linux artifact. **First release with Linux zip + first APK + Windows installer/portable together.** CI rewritten for RN (tsc + lint + Jest + Metro bundle + Android APK + Windows RNW + legacy Linux). Standing orders added: build & test environment always warm (`scripts/env-check.sh` + scheduled check), world-class quality bar.
 
-## v2.0.1 — next (small, +0.01)
+**PAUSED after v2.0.0 (owner, 2026-12-04): build no further versions until the owner checks v2.0.0 himself and gives his word. The Infinite Law loop resumes only when he says so.**
+
+## v2.0.1 — PAUSED (small, +0.01 — starts only after the owner checks v2.0.0 and says so)
 More simulator scenarios (ransomware, BEC, insider), more heatmap techniques per tactic, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground (see docs/IDEAS.md #5).
 Incorporate the pending deep-research pack (`~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` — report.md + notes/01–04 are still skeletons as of 2026-12-04; when the researcher finishes, fold in sections 1–10): Google Chronicle, LogRhythm, ESQL examples, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Plus: more ATT&CK techniques per tactic, +4 rules, +2 labs, +10 quiz questions.
 

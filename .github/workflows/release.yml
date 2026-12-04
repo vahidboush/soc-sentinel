@@ -111,9 +111,20 @@ jobs:
           # (v145) only, but RNW 0.85 native modules hardcode v143 —
           # install the v143 toolset into the VS 2026 instance or MSBuild
           # fails with MSB8020.
+          # Do NOT pass --wait: the installer rejects it and exits at once
+          # (silent failure, CI run 47412205735). --quiet already blocks
+          # until the install completes; Start-Process -Wait holds the
+          # step open too and gives a reliable exit code (3010 = success
+          # + reboot pending).
           $installer = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe'
-          & $installer modify --installPath 'C:\Program Files\Microsoft Visual Studio\18\Enterprise' --add Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64 --quiet --norestart --wait
-          if ($LASTEXITCODE -ne 0) { Write-Error "vs_installer modify failed with exit code $LASTEXITCODE"; exit 1 }
+          if (-not (Test-Path $installer)) { Write-Error "VS Installer not found at $installer"; exit 1 }
+          $vsArgs = @('modify', '--installPath', 'C:\Program Files\Microsoft Visual Studio\18\Enterprise', '--add', 'Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64', '--quiet', '--norestart', '--nocache', '--log', "$env:TEMP\vs_installer_v143.log")
+          $p = Start-Process -FilePath $installer -ArgumentList $vsArgs -Wait -PassThru
+          Write-Host "vs_installer exit code: $($p.ExitCode)"
+          if ($p.ExitCode -notin @(0, 3010)) {
+            Get-Content "$env:TEMP\vs_installer_v143.log" -Tail 60 -ErrorAction SilentlyContinue
+            Write-Error "vs_installer modify failed with exit code $($p.ExitCode)"; exit 1
+          }
       - name: Build Windows (release, no launch)
         working-directory: app
         run: npx react-native run-windows --release --no-packager --no-launch
