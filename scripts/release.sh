@@ -4,14 +4,20 @@
 # Bumps version everywhere (branding, pubspec, all data build_ids), tests,
 # builds Linux (+ Android if possible), commits, tags, pushes, creates a GitHub release.
 #
-# LINUX + ANDROID ATTACH RULE (owner, 2026-12-04, refined same day):
-# The Linux bundle AND the Android APK are BUILT and verified locally on
-# EVERY version (./scripts/build-linux.sh and ./scripts/build-android.sh
-# must both pass — an Android build failure aborts the release), but they
-# are ATTACHED to the GitHub release ONLY on round major versions: 2.0.0,
-# 3.0.0, 4.0.0, ... (v1.0.0 keeps its Linux zip as the first-release
-# exception; the first APK ships with v2.0.0.)
-# Override for a one-off attach with FORCE_LINUX=1 / FORCE_APK=1.
+# LINUX + ANDROID + WINDOWS ATTACH RULE (owner, 2026-12-04, refined same day):
+# The Linux bundle, the Android APK AND the Windows artifacts (Inno Setup
+# installer .exe + portable zip) are BUILT and verified on EVERY version
+# (./scripts/build-linux.sh and ./scripts/build-android.sh must both pass
+# locally — an Android build failure aborts the release; Windows is built
+# by GitHub Actions on windows-latest, see .github/workflows/ci.yml and
+# .github/workflows/release-windows.yml — this Linux VM cannot build it),
+# but they are ATTACHED to the GitHub release ONLY on round major
+# versions: 2.0.0, 3.0.0, 4.0.0, ... (v1.0.0 keeps its Linux zip as the
+# first-release exception; the first APK ships with v2.0.0.)
+# One-off exception, owner-ordered 2026-12-04: v1.0.3 shipped Windows
+# immediately (installer + portable attached) — the round-major rule
+# still stands for future releases.
+# Override for a one-off attach with FORCE_LINUX=1 / FORCE_APK=1 / FORCE_WINDOWS=1.
 # Every version still gets pushed + tagged + a GitHub release with notes.
 #
 # VERSIONING (owner rule, enforced): version steps scale with the size of

@@ -6,7 +6,7 @@
 
 **SOC Sentinel by VahidBoush** — سنتینل ساک — is a bilingual (English + Persian, RTL) SOC & SIEM learning and operations app for **Windows, Linux and Android**, built with Flutter from a single codebase.
 
-> Owner & author: **VahidBoush** · GitHub: [vahidboush/soc-sentinel](https://github.com/vahidboush/soc-sentinel) · Build: `SOCS-1.0.0-VahidBoush`
+> Owner & author: **VahidBoush** · GitHub: [vahidboush/soc-sentinel](https://github.com/vahidboush/soc-sentinel) · Build: `SOCS-1.0.3-VahidBoush`
 > Official builds are released only from that repo. If a copy came from anywhere else, it is unofficial.
 
 ## What is inside (v1.0.0)
@@ -31,6 +31,16 @@ flutter run            # pick Windows / Linux / Android device
 ```
 
 Builds: `./scripts/build-linux.sh`, `./scripts/build-windows.sh`, `./scripts/build-android.sh`, or `./scripts/release.sh 1.0.0`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md).
+
+## Windows — run it
+
+On Windows 11, download one file from
+[Releases](https://github.com/vahidboush/soc-sentinel/releases):
+
+- **Installer (single .exe, preferred):** `soc-sentinel-windows-vX.Y.Z-setup.exe` — double-click, it installs the app.
+- **Portable (zip):** `soc-sentinel-windows-vX.Y.Z-portable.zip` — extract anywhere, run `soc_sentinel.exe`, no install.
+
+Full guide (including building from source): [docs/WINDOWS.md](docs/WINDOWS.md).
 
 ## Content is data, not code
 

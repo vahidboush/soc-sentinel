@@ -15,3 +15,20 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+  windows:
+    # Windows build verification on every push — the app must build on
+    # windows-latest (Visual Studio 2022 + Desktop C++ workload is
+    # preinstalled on the runner). This job only verifies; release
+    # artifacts are attached by .github/workflows/release-windows.yml,
+    # only on round major versions (or a one-off owner exception).
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build windows --release

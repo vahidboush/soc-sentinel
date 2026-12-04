@@ -1,0 +1,115 @@
+# SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved.
+# Release Windows — builds the Windows app on windows-latest and attaches
+# the artifacts to the GitHub release for the pushed tag.
+#
+# ATTACH RULE (owner, 2026-12-04): Windows artifacts (installer + portable
+# zip) are attached ONLY on round major versions (2.0.0, 3.0.0, ...), the
+# same rule as Linux/Android. One-off exception recorded 2026-12-04:
+# v1.0.3 was released immediately at the owner's order
+# ("نسخه ویندوز رو همین الان ریلیز کن"), so v1.0.3 attaches too.
+# Override a single release with workflow_dispatch input force_attach.
+# On non-attaching tags the job still builds + verifies Windows (green
+# check) and uploads nothing.
+name: Release Windows
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build Windows assets for (e.g. v1.0.3)'
+        required: true
+        default: 'v1.0.3'
+      force_attach:
+        description: 'Attach assets even if not a round major version'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  windows-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
+      - name: Derive version and attach decision from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") { $tag = "${{ inputs.tag }}" }
+          $version = $tag.TrimStart('v')
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $parts = $version.Split('.')
+          $roundMajor = ($parts[1] -eq '0' -and $parts[2] -eq '0')
+          $oneOff = ($tag -eq 'v1.0.3')
+          $force = ("${{ inputs.force_attach }}" -eq 'true')
+          $attach = ($roundMajor -or $oneOff -or $force)
+          "attach=$($attach.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "tag=$tag version=$version attach=$attach"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build Windows (obfuscated, fallback to plain release)
+        shell: pwsh
+        run: |
+          flutter build windows --release --obfuscate --split-debug-info=build\windows\debug-info
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "Obfuscated build failed, retrying plain release build"
+            flutter build windows --release
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          Get-ChildItem build\windows\x64\runner\Release | Select-Object Name, Length
+      - name: Ensure Inno Setup is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+          iscc /?
+      - name: Package installer (.exe) + portable (.zip)
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $buildDir = "$env:GITHUB_WORKSPACE\build\windows\x64\runner\Release"
+          $outDir = "$env:GITHUB_WORKSPACE\installer-output"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          iscc /DAppVersion="$version" /DBuildDir="$buildDir" /DOutDir="$outDir" packaging\windows-installer.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Compress-Archive -Path "$buildDir\*" -DestinationPath "$outDir\soc-sentinel-windows-v$version-portable.zip"
+          Get-ChildItem $outDir | Select-Object Name, Length
+      - name: Attach Windows assets to the release
+        if: steps.version.outputs.attach == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: SOC Sentinel by VahidBoush ${{ steps.version.outputs.tag }}
+          body: |
+            SOC Sentinel by VahidBoush ${{ steps.version.outputs.tag }}
+            Owner & author: VahidBoush — https://github.com/vahidboush/soc-sentinel
+            Build: SOCS-${{ steps.version.outputs.version }}-VahidBoush
+            Bilingual EN/FA SOC & SIEM app for Windows, Linux and Android.
+            Official builds only from this repo. No tracking, no phone-home.
+
+            Windows — two files, pick one:
+            • soc-sentinel-windows-v${{ steps.version.outputs.version }}-setup.exe — installer (single .exe): run it, it installs SOC Sentinel and adds a Start menu + desktop shortcut.
+            • soc-sentinel-windows-v${{ steps.version.outputs.version }}-portable.zip — portable: extract anywhere and run soc_sentinel.exe, no install needed.
+
+            ویندوز — دو فایل، یکی را انتخاب کنید:
+            • فایل setup.exe — نصب‌کننده‌ی تک‌فایلی: اجرا کنید، برنامه نصب می‌شود و میانبر می‌سازد.
+            • فایل portable.zip — پرتابل: هرجا باز کنید و soc_sentinel.exe را اجرا کنید، بدون نصب.
+
+            Windows released immediately at the owner's order; the round-major
+            attach rule still stands for future Linux/Android/Windows releases.
+          files: |
+            installer-output/soc-sentinel-windows-v${{ steps.version.outputs.version }}-setup.exe
+            installer-output/soc-sentinel-windows-v${{ steps.version.outputs.version }}-portable.zip
+          draft: false
+          prerelease: false
