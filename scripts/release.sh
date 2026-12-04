@@ -4,14 +4,19 @@
 # Bumps version everywhere (branding, pubspec, all data build_ids), tests,
 # builds Linux (+ Android if possible), commits, tags, pushes, creates a GitHub release.
 #
-# LINUX ATTACH RULE (owner, 2026-12-04 — "هر چند نسخه یه بار لینوکسشو ریلیز کن"):
+# LINUX ATTACH RULE (owner, 2026-12-04, refined same day):
 # The Linux bundle is BUILT and verified locally on EVERY version
 # (./scripts/build-linux.sh must pass), but it is ATTACHED to the GitHub
-# release only every 5th version: patch % 5 == 0 (1.0.0, 1.0.5, 1.0.10, ...)
-# — milestones x.y.0 are covered automatically since their patch is 0.
+# release ONLY on round major versions: 2.0.0, 3.0.0, 4.0.0, ...
+# (v1.0.0 keeps its zip as the first-release exception.)
 # Override for a one-off attach with FORCE_LINUX=1. Android APK (when it
 # builds) is still attached whenever it exists. Every version still gets
 # pushed + tagged + a GitHub release with notes.
+#
+# VERSIONING (owner rule, enforced): version steps scale with the size of
+# the update — small fix +0.01, medium +0.05/+0.10, big milestone jumps to
+# the next round number (2.0, 3.0, ...). Strictly increasing, never repeat.
+# Record the jump + reason for each version in docs/ROADMAP.md.
 set -e
 cd "$(dirname "$0")/.."
 VERSION="${1:?Usage: ./scripts/release.sh <version> e.g. 1.0.1}"
@@ -49,14 +54,14 @@ git commit -m "SOC Sentinel by VahidBoush v$VERSION" || echo "nothing new to com
 git tag -a "v$VERSION" -m "SOC Sentinel by VahidBoush v$VERSION" || echo "tag exists"
 git push origin master
 git push origin "v$VERSION" || echo "tag already pushed"
-PATCH="${VERSION##*.}"
-if [ "${FORCE_LINUX:-0}" = "1" ] || [ $((PATCH % 5)) -eq 0 ]; then
+MAJOR="${VERSION%%.*}"; REST="${VERSION#*.}"; MINOR="${REST%%.*}"; PATCH="${VERSION##*.}"
+if [ "${FORCE_LINUX:-0}" = "1" ] || { [ "$MINOR" = "0" ] && [ "$PATCH" = "0" ]; }; then
   ATTACH_LINUX=1
   cd build/linux/x64/release/bundle && zip -r "/tmp/soc-sentinel-linux-v$VERSION.zip" . >/dev/null && cd "$OLDPWD"
-  LINUX_NOTE="Linux build attached (every-5th-version rule)."
+  LINUX_NOTE="Linux build attached (round major version)."
 else
   ATTACH_LINUX=0
-  LINUX_NOTE="No Linux binary attached to this version (Linux build ships every 5th version — next one v1.0.5; the app is still built and tested on Linux every version)."
+  LINUX_NOTE="No Linux binary attached to this version — Linux ships only on round major versions (next: v$((MAJOR + 1)).0.0); the app is still built and tested on Linux every version."
 fi
 NOTES="SOC Sentinel by VahidBoush v$VERSION
 Owner & author: VahidBoush — https://github.com/vahidboush/soc-sentinel

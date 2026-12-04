@@ -10,7 +10,14 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 18 branches, 16 intrusion vectors, 14 ATT&CK tactics, NIST CSF 2.0 spine, 24 lessons / 6 phases, 48 glossary terms, 30 quiz questions, 16 detection rules (all mapped to ATT&CK + log source + severity + response), 14 labs, 8 exams, 7 log formats, 4 platforms, 26 tools. Windows/Linux/Android Flutter app, EN+FA, VahidBoush branding + anti-theft, CI, scripts, handover docs.
 
 ## v1.0.1 — DONE (2026-12-04)
-+2 detection rules (VEC-SSRF-001, VEC-API-001) with coverage mapping, +4 quiz questions (SSRF, 3-2-1 backups, ATT&CK v19 split, NIST Rev 3). **CI fix:** `flutter analyze` now exits 0 — migrated to `package:material_ui` 1.12.0 (official Flutter package), Radio → `RadioGroup`, `onReorder` → `onReorderItem` (see docs/HANDOVER.md). **SOC study-guide merge (@Socsiembot_bot):** official SEMATEC 6-phase course names + guide-chapter map in lessons.json; +16 glossary terms (66 total), +7 cheat sheets (12 total), +6 quiz questions from the guide's final exam (40 total). **Release policy change (owner):** Linux binary attached only every 5th version from now on (v1.0.1's Linux asset removed; next Linux zip ships with v1.0.5) — Linux is still built + tested locally every version. Tests + Linux build re-verified before release.
++2 detection rules (VEC-SSRF-001, VEC-API-001) with coverage mapping, +4 quiz questions (SSRF, 3-2-1 backups, ATT&CK v19 split, NIST Rev 3). **CI fix:** `flutter analyze` now exits 0 — migrated to `package:material_ui` 1.12.0 (official Flutter package), Radio → `RadioGroup`, `onReorder` → `onReorderItem` (see docs/HANDOVER.md). **SOC study-guide merge (@Socsiembot_bot):** official SEMATEC 6-phase course names + guide-chapter map in lessons.json; +16 glossary terms (66 total), +7 cheat sheets (12 total), +6 quiz questions from the guide's final exam (40 total). **Release policy (owner, refined same day):** Linux binary attached ONLY on round major versions (2.0.0, 3.0.0, …) — v1.0.1 has no Linux asset; next Linux zip ships with v2.0.0. Linux is still built + tested locally every version. Tests + Linux build re-verified before release.
+
+## Version log (jump + reason — owner rule: steps scale with update size)
+| Version | Jump | Reason |
+|---|---|---|
+| v1.0.0 | 1.0.0 — first release | Full v1 academy app: 18 branches, 20 vectors, ATT&CK v19, 24 lessons, 20 cases, 10 solutions, simulator, heatmap, 100 ideas. |
+| v1.0.1 | +0.01 — small fix | CI fix (analyze exit 0) + study-guide merge + 2 rules + 4 quiz questions. |
+| v1.0.2 | +0.01 — small (planned) | More simulator scenarios, more heatmap techniques, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground. |
 
 ## v1.0.2 — next (small, +0.01)
 More simulator scenarios (ransomware, BEC, insider), more heatmap techniques per tactic, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground (see docs/IDEAS.md #5).
