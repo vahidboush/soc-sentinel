@@ -74,11 +74,15 @@ jobs:
     # windows-2022 with VS 2022 does NOT work). NOTE: windows-latest
     # ships only Windows SDK 10.0.26100.0 while RNW 0.85 pins 10.0.22621.0
     # — the SDK version is overridden to 10.0.26100.0 in
-    # app/Directory.Build.props (see the comment there). NOTE 2: the
-    # runner has no v143 (VS 2022) C++ toolset, but RNW 0.85 native
-    # modules (e.g. AsyncStorage) hardcode PlatformToolset v143, so the
-    # job installs it into the VS 2026 instance with vs_installer first
-    # (MSB8020 otherwise). This job only
+    # app/Directory.Build.props (see the comment there). NOTE 2: only
+    # @react-native-async-storage/async-storage hardcodes PlatformToolset
+    # v143 (VS 2022) in its vcxproj; everything else uses the default
+    # (v145 in VS 2026). Installing v143 into VS 2026 does NOT fix the
+    # resulting MSB8020 (proven in run 47423624927 — both v143 component
+    # groups installed, exit 0, build still failed), so instead the build
+    # forces v145 for every project with --msbuildprops (a global
+    # /p: property, which overrides the vcxproj value). See
+    # docs/HANDOVER.md for the full story. This job only
     # verifies; release artifacts are attached by
     # .github/workflows/release.yml, only on round major versions (or a
     # one-off owner exception).
@@ -100,62 +104,14 @@ jobs:
         working-directory: app
       - run: npx jest
         working-directory: app
-      - name: Install MSVC v143 build tools (native deps target v143)
+      - name: Show installed C++ platform toolsets (diagnostic)
         shell: pwsh
         run: |
-          # windows-latest ships VS 2026 (v18, v145 toolset) only, but
-          # react-native-windows 0.85 native modules (e.g. AsyncStorage)
-          # hardcode PlatformToolset v143 (VS 2022) — without it MSBuild
-          # fails with MSB8020. VS 2026 can host the v143 toolset side by
-          # side, so install it into the VS 2026 instance via the Visual
-          # Studio Installer (component id from Microsoft's VS 18.x
-          # component directory: MSVC v143 - VS 2022 C++ x64/x86, v14.44).
-          # Do NOT pass --wait: the installer rejects it and exits at once
-          # (silent failure, CI run 47412205735). --quiet already blocks
-          # until the install completes; Start-Process -Wait holds the
-          # step open too and gives a reliable exit code (3010 = success
-          # + reboot pending). Flag history, PROVEN by elimination (see
-          # docs/HANDOVER.md): --quiet --norestart --nocache --log failed
-          # with exit 87 (run 47415063853); minimal + ONLY --log failed
-          # with exit 87 again in ~4 s (run 47419159378) — so **--log is
-          # the invalid flag** for this vs_installer build. --nocache is
-          # still unproven; do not re-add it. ROOT CAUSE of the exit-1
-          # failures (runs 47417352816, 47420804099), from the
-          # dd_installer log: Start-Process -ArgumentList with an ARRAY
-          # does NOT quote the install path, so the installer received
-          # `--installPath C:\Program` (truncated at the first space) and
-          # died with "An installed product matching the following
-          # parameters cannot be found". Fix: pass ONE argument STRING
-          # with the path explicitly double-quoted (below). The installer
-          # writes its own log to %TEMP% as dd_installer_*.log — the step
-          # dumps its tail on failure.
-          $installer = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe'
-          if (-not (Test-Path $installer)) { Write-Error "VS Installer not found at $installer"; exit 1 }
-          & 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe' -products * -property installationPath
-          $installPath = 'C:\Program Files\Microsoft Visual Studio\18\Enterprise'
-          function Install-VSComponent($id, $required) {
-            Write-Host "Installing $id ..."
-            $arguments = "modify --installPath `"$installPath`" --add $id --quiet --norestart"
-            $p = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
-            Write-Host "vs_installer exit code for $id : $($p.ExitCode)"
-            if ($p.ExitCode -notin @(0, 3010)) {
-              Write-Host "--- newest dd_installer log tail ---"
-              Get-ChildItem "$env:TEMP\dd_installer_*.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 60 -ErrorAction SilentlyContinue }
-              if ($required) { Write-Error "vs_installer modify failed for $id with exit code $($p.ExitCode)"; exit 1 }
-              Write-Host "WARNING: optional component $id failed to install (exit $($p.ExitCode)); continuing — the build will show whether it was needed"
-            }
-          }
-          # The v143 C++ compiler tools (MSB8020 without them). The UWP
-          # v143 tools are a separate component group and the MSB8020 was
-          # specifically for application Type UWP, so install that too —
-          # best-effort: if its id is wrong for VS 2026 the build below
-          # will fail with MSB8020 again and say so, instead of this step
-          # blocking a build that might work with the compiler tools only.
-          Install-VSComponent 'Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64' $true
-          Install-VSComponent 'Microsoft.VisualStudio.ComponentGroup.UWP.VC' $false
+          Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Platforms\Win32\PlatformToolsets' -Directory -ErrorAction SilentlyContinue | Select-Object Name
+          Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC' -Directory -ErrorAction SilentlyContinue | Select-Object Name
       - name: Build Windows (release, no launch)
         working-directory: app
-        run: npx react-native run-windows --release --no-packager --no-launch
+        run: npx react-native run-windows --release --no-packager --no-launch --msbuildprops PlatformToolset=v145
       - name: Show Windows output
         shell: pwsh
         run: |
