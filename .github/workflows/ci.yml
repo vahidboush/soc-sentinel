@@ -112,10 +112,18 @@ jobs:
       - name: Build Windows (release, no launch)
         working-directory: app
         run: npx react-native run-windows --release --no-packager --no-launch --msbuildprops PlatformToolset=v145
-      - name: Show Windows output
+      - name: Show Windows output inventory (no truncation)
         shell: pwsh
         run: |
-          Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize
+          $outDir = 'app\windows\ComSocsentinelSocsentinel\x64\Release'
+          Write-Host "--- top-level files in $outDir ---"
+          Get-ChildItem $outDir -File | Select-Object -ExpandProperty Name
+          Write-Host "--- recursive counts by extension ---"
+          Get-ChildItem $outDir -Recurse -File | Group-Object Extension | Sort-Object Count -Descending | Select-Object Name, Count | Format-Table -AutoSize | Out-String | Write-Host
+          Write-Host "--- exe / JS bundle / Samim fonts in output ---"
+          Get-ChildItem $outDir -Recurse -File | Where-Object { $_.Extension -in '.exe', '.bundle' -or $_.Name -like 'Samim*' } | Select-Object FullName, Length | Format-Table -AutoSize | Out-String | Write-Host
+          Write-Host "--- project Bundle dir (JS bundle source) ---"
+          Get-ChildItem 'app\windows\ComSocsentinelSocsentinel\Bundle' -Recurse -File -ErrorAction SilentlyContinue | Select-Object FullName, Length | Format-Table -AutoSize | Out-String | Write-Host
       - name: Verify Samim fonts are in the built output
         shell: pwsh
         run: |

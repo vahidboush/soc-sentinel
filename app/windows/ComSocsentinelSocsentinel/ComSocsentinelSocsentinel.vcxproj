@@ -130,14 +130,24 @@
     <Import Project="$(ReactNativeWindowsDir)\PropertySheets\External\Microsoft.ReactNative.Composition.CppApp.targets" Condition="Exists('$(ReactNativeWindowsDir)\PropertySheets\External\Microsoft.ReactNative.Composition.CppApp.targets')" />
   </ImportGroup>
   <ItemGroup>
+    <!-- Samim fonts for Persian text. UWP/C++ projects IGNORE
+      CopyToOutputDirectory on <None> items — loose files are deployed
+      with <DeploymentContent>true</DeploymentContent> instead (the same
+      mechanism Bundle.Cpp.targets uses for the JS bundle). Keep
+      CopyToOutputDirectory as well in case another target honors it.
+      The fonts must land in the output dir: CI verifies all 3 are in
+      x64\Release, and the release packaging ships that folder. -->
     <None Include="Assets\Samim.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="Assets\Samim-Medium.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="Assets\Samim-Bold.ttf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <DeploymentContent>true</DeploymentContent>
     </None>
   </ItemGroup>
   <ItemGroup>

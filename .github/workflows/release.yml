@@ -122,9 +122,22 @@ jobs:
           $buildDir = $exe.Directory.FullName
           Write-Host "Windows build dir: $buildDir"
           Get-ChildItem $buildDir | Select-Object Name, Length
-          $fonts = Get-ChildItem $buildDir -Filter "Samim*.ttf" -File
+          $fonts = Get-ChildItem $buildDir -Recurse -Filter "Samim*.ttf" -File
           if ($fonts.Count -lt 3) { Write-Error "Samim fonts missing from Windows build output (found $($fonts.Count), need 3)"; exit 1 }
           Write-Host "Samim fonts in output: $($fonts.Count)"
+          # The JS bundle is created by MSBuild (MakeBundle) in the project
+          # Bundle dir and deployed to the output as Bundle\index.windows.bundle
+          # — but only if the bundle machinery ran. If it is not in the build
+          # dir yet, copy it from the project Bundle dir so the shipped app
+          # actually has its JS; fail loudly if it exists in neither place.
+          $bundleDir = 'app\windows\ComSocsentinelSocsentinel\Bundle'
+          if (-not (Test-Path (Join-Path $buildDir 'Bundle\index.windows.bundle')) -and (Test-Path (Join-Path $bundleDir 'index.windows.bundle'))) {
+            New-Item -ItemType Directory -Force -Path (Join-Path $buildDir 'Bundle') | Out-Null
+            Copy-Item "$bundleDir\*" (Join-Path $buildDir 'Bundle') -Recurse -Force
+            Write-Host "Copied JS bundle from project Bundle dir into build dir"
+          }
+          if (-not (Test-Path (Join-Path $buildDir 'Bundle\index.windows.bundle'))) { Write-Error "JS bundle missing: neither in build output nor in project Bundle dir"; exit 1 }
+          Write-Host "JS bundle present in build dir"
           $outDir = "$env:GITHUB_WORKSPACE\installer-output"
           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
           if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
