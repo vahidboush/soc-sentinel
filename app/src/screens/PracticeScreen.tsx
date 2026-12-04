@@ -4,7 +4,7 @@ import React from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS} from '../collections';
 import {t} from '../i18n';
 import {useProgress} from '../store';
@@ -12,7 +12,7 @@ import {palette, spacing} from '../theme';
 import {shared, Dir, Card, EmptyState, SectionTitle, Txt} from '../components/ui';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
-type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Practice'>, NativeStackScreenProps<RootStackParamList>>;
+type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Practice'>, StackScreenProps<RootStackParamList>>;
 
 export default function PracticeScreen({navigation}: Props) {
   const {lang, xp, quizBest, simulatorBest, healthScore, bookmarks} = useProgress();

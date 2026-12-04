@@ -2,9 +2,14 @@
 // Navigation: bottom tabs (Home / Learn / Academy / Practice / Settings) +
 // a stack for collections, details and the interactive screens. Labels are
 // text-only with an active indicator — no icon font, nothing to fail to load.
+// NOTE: the stack is the JS navigator (@react-navigation/stack), NOT
+// native-stack — native-stack requires react-native-screens, whose Windows
+// project is old-architecture only and cannot build with RNW 0.85 new arch
+// (see app/scripts/prune-screens.js). The JS stack falls back to plain
+// Views when screens is absent, which is what we want on Windows.
 import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {StyleSheet, View} from 'react-native';
 import {palette} from './theme';
@@ -48,7 +53,7 @@ export type TabParamList = {
   Settings: undefined;
 };
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack = createStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<TabParamList>();
 
 function TabLabel({label, focused}: {label: string; focused: boolean}) {
@@ -110,7 +115,7 @@ export default function Navigation() {
           headerTintColor: palette.text,
           headerTitleStyle: {fontFamily: lang === 'fa' ? 'Samim-Bold' : undefined, fontSize: 18},
           headerShadowVisible: false,
-          contentStyle: {backgroundColor: palette.bg},
+          cardStyle: {backgroundColor: palette.bg},
         }}>
         <Stack.Screen name="Tabs" component={Tabs} options={{headerShown: false}} />
         <Stack.Screen name="Collection" component={CollectionScreen} />

@@ -6,7 +6,7 @@ import React, {useMemo, useState} from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {BRAND} from '../branding';
 import {counts, data} from '../data';
 import {pick, t} from '../i18n';
@@ -15,7 +15,7 @@ import {palette, radius, spacing} from '../theme';
 import {Dir, Card, Chip, PrimaryButton, ProgressBar, SearchBar, SectionTitle, Txt} from '../components/ui';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
-type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Home'>, NativeStackScreenProps<RootStackParamList>>;
+type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Home'>, StackScreenProps<RootStackParamList>>;
 
 export default function HomeScreen({navigation}: Props) {
   const {lang, xp, completedLessons, quizBest} = useProgress();

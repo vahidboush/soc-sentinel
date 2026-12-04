@@ -2,7 +2,7 @@
 // Global search: one query across every collection, grouped by section.
 import React, {useMemo} from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS, CollectionId} from '../collections';
 import {t} from '../i18n';
 import {useProgress} from '../store';
@@ -10,7 +10,7 @@ import {palette, spacing} from '../theme';
 import {Dir, Card, EmptyState, SectionTitle, Txt} from '../components/ui';
 import type {RootStackParamList} from '../navigation';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Search'>;
+type Props = StackScreenProps<RootStackParamList, 'Search'>;
 
 export default function SearchScreen({route, navigation}: Props) {
   const {query} = route.params;

@@ -5,7 +5,7 @@ import React from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {counts} from '../data';
 import {t} from '../i18n';
 import {useProgress} from '../store';
@@ -14,7 +14,7 @@ import {shared, Dir, Card, SectionTitle, Txt} from '../components/ui';
 import {COLLECTIONS, CollectionId} from '../collections';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
-type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Learn'>, NativeStackScreenProps<RootStackParamList>>;
+type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Learn'>, StackScreenProps<RootStackParamList>>;
 
 const ORDER: {id: CollectionId; count: number}[] = [
   {id: 'branches', count: counts.branches},

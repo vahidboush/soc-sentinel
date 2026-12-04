@@ -3,7 +3,7 @@
 // chips. Tapping an item opens the generic Detail screen.
 import React, {useMemo, useState} from 'react';
 import {FlatList, StyleSheet, View} from 'react-native';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS} from '../collections';
 import {t} from '../i18n';
 import {useProgress} from '../store';
@@ -12,7 +12,7 @@ import {shared, Card, Chip, EmptyState, SearchBar, Txt} from '../components/ui';
 import {severityColor} from '../theme';
 import type {RootStackParamList} from '../navigation';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Collection'>;
+type Props = StackScreenProps<RootStackParamList, 'Collection'>;
 
 export default function CollectionScreen({route, navigation}: Props) {
   const {collectionId} = route.params;

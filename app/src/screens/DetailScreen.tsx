@@ -4,7 +4,7 @@
 // Bookmark + personal note live at the bottom of every item.
 import React, {useState} from 'react';
 import {ScrollView, StyleSheet, TextInput, View} from 'react-native';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS, HIDDEN_DETAIL_KEYS, labelFor} from '../collections';
 import {pick, t} from '../i18n';
 import {useProgress} from '../store';
@@ -12,7 +12,7 @@ import {fontFor, palette, radius, spacing} from '../theme';
 import {shared, Dir, Card, Chip, EmptyState, PrimaryButton, Txt} from '../components/ui';
 import type {RootStackParamList} from '../navigation';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>;
+type Props = StackScreenProps<RootStackParamList, 'Detail'>;
 
 function isCodeKey(key: string): boolean {
   return /query|sample|code|command|log/i.test(key);
