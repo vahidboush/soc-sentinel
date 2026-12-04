@@ -1,0 +1,75 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "ethics_en": "DEFENSIVE / EDUCATIONAL ONLY. Red-team content here teaches defenders how attacks work so they can detect and stop them. Only practise in your own lab or with written permission. Never attack systems you do not own or have explicit authorisation for. Unauthorised access is illegal in most countries.",
+  "ethics_fa": "فقط دفاعی / آموزشی. محتوای تیم قرمز به مدافعان می‌آموزد حمله چگونه کار می‌کند تا آن را تشخیص و متوقف کنند. فقط در آزمایشگاه خودتان یا با مجوز کتبی تمرین کنید. حمله به سیستمی که مالک آن نیستید یا مجوز ندارید، در بیشتر کشورها غیرقانونی است.",
+  "safe_lab_en": "Safe lab rules: isolated VMs, no internet egress except the lab, snapshots before every test, no real credentials, no real malware outside a sandbox, clean up after every exercise.",
+  "safe_lab_fa": "قوانین آزمایشگاه امن: ماشین مجازی ایزوله، بدون خروج به اینترنت، اسنپ‌شات پیش از هر تست، بدون اعتبار واقعی و بدون بدافزار واقعی خارج از سندباکس.",
+  "topics": [
+    {
+      "id": "recon",
+      "title_en": "Reconnaissance & Enumeration",
+      "title_fa": "شناسایی و شمارش",
+      "desc_en": "Passive OSINT (DNS, WHOIS, certificates, GitHub) then active enumeration in the lab (Nmap, DNSenum) — what a defender sees: DNS queries, certificate transparency, scan bursts.",
+      "desc_fa": "اوسینت غیرفعال و سپس شمارش فعال در آزمایشگاه — مدافع چه می‌بیند: پرس‌وجوی DNS، اسکن و گواهی‌ها.",
+      "attck": "TA0043",
+      "atomic_en": "Atomic tests: T1595 Active Scanning.",
+      "atomic_fa": "تست‌های Atomic: T1595 اسکن فعال."
+    },
+    {
+      "id": "exploitation",
+      "title_en": "Exploitation Concepts",
+      "title_fa": "مفاهیم اکسپلویت",
+      "desc_en": "How a vulnerability becomes code execution (buffer overflow, injection, deserialisation) at concept level; defenders focus on the log evidence: crash, new process, webshell.",
+      "desc_fa": "چگونه آسیب‌پذیری به اجرای کد تبدیل می‌شود؛ مدافع روی شواهد لاگ تمرکز می‌کند: کرش، پردازش تازه و وب‌شل.",
+      "attck": "TA0001 / T1190",
+      "atomic_en": "Atomic tests: T1190 Exploit Public-Facing Application.",
+      "atomic_fa": "تست‌های Atomic: T1190."
+    },
+    {
+      "id": "c2",
+      "title_en": "Command & Control (C2)",
+      "title_fa": "فرمان و کنترل",
+      "desc_en": "How implants beacon (HTTP/DNS), what beacons look like in proxy/DNS logs: regular intervals, rare domains, odd user agents.",
+      "desc_fa": "ایمپلنت چگونه بیکن می‌زند و در لاگ پروکسی/DNS چگونه دیده می‌شود: فواصل منظم، دامنه‌ی نادر و یوزر ایجنت عجیب.",
+      "attck": "TA0011",
+      "atomic_en": "Atomic tests: T1071 Application Layer Protocol.",
+      "atomic_fa": "تست‌های Atomic: T1071."
+    },
+    {
+      "id": "persistence",
+      "title_en": "Persistence",
+      "title_fa": "ماندگاری",
+      "desc_en": "Scheduled tasks, registry Run keys, services, startup folders, cron/systemd units — and the Sysmon/auditd events that expose each one.",
+      "desc_fa": "تسک زمان‌بندی‌شده، کلید Run رجیستری، سرویس، کرون/systemd — و رویدادهایی که هر یک را لو می‌دهند.",
+      "attck": "TA0003",
+      "atomic_en": "Atomic tests: T1053 Scheduled Task, T1547 Registry Run Keys.",
+      "atomic_fa": "تست‌های Atomic: T1053 و T1547."
+    },
+    {
+      "id": "evasion",
+      "title_en": "Defense Evasion",
+      "title_fa": "گریز از دفاع",
+      "desc_en": "Living-off-the-land (LOLBins), obfuscation, timestomping, process injection — and why baselining makes evasion visible.",
+      "desc_fa": "LOLBins، مبهم‌سازی و تزریق پردازش — و چرا خط مبنا گریز را آشکار می‌کند.",
+      "attck": "TA0005",
+      "atomic_en": "Atomic tests: T1055 Process Injection, T1027 Obfuscated Files.",
+      "atomic_fa": "تست‌های Atomic: T1055 و T1027."
+    },
+    {
+      "id": "purple-team",
+      "title_en": "Purple-Team Exercises",
+      "title_fa": "تمرین تیم بنفش",
+      "desc_en": "Red and blue together: red runs one Atomic test, blue must detect it, both tune the rule and re-test. One technique per exercise, written report, no blame.",
+      "desc_fa": "قرمز و آبی با هم: قرمز یک تست Atomic اجرا می‌کند، آبی باید آن را تشخیص دهد، هر دو قانون را تیون و دوباره تست می‌کنند.",
+      "attck": "All tactics",
+      "atomic_en": "Runbook: pick technique → red executes → blue detects → tune → re-test → report.",
+      "atomic_fa": "دستور کار: انتخاب تکنیک → اجرای قرمز → تشخیص آبی → تیون → تست دوباره → گزارش."
+    }
+  ]
+}

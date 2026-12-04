@@ -1,0 +1,84 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "exams": [
+    {
+      "name": "CompTIA Security+",
+      "provider": "CompTIA",
+      "focus_en": "Core security concepts, threats, architecture, operations. Entry-level, vendor-neutral.",
+      "focus_fa": "مفاهیم پایه‌ی امنیت، تهدیدها، معماری و عملیات. سطح ورودی."
+    },
+    {
+      "name": "CompTIA CySA+",
+      "provider": "CompTIA",
+      "focus_en": "CySA+ V4 (CS0-004, launched 23 Jun 2026). SOC analyst focus: detection, analysis, response, threat intel.",
+      "focus_fa": "CySA+ نسخه‌ی ۴ (CS0-004، ۲۳ ژوئن ۲۰۲۶). تمرکز تحلیلگر ساک."
+    },
+    {
+      "name": "Microsoft SC-200",
+      "provider": "Microsoft",
+      "focus_en": "SC-200 (updated 21 Oct 2026): Manage environment 40-45%, Respond 35-40%, Hunt 20-25%, pass score 700+. Microsoft Sentinel, Defender XDR, KQL.",
+      "focus_fa": "SC-200 (به‌روز ۲۱ اکتبر ۲۰۲۶): مدیریت محیط ۴۰–۴۵٪، پاسخ ۳۵–۴۰٪، شکار ۲۰–۲۵٪، نمره‌ی قبولی ۷۰۰+."
+    },
+    {
+      "name": "Splunk Core Certified User",
+      "provider": "Splunk",
+      "focus_en": "Splunk Core Certified User (SPLK-1001): 60 questions, 60 minutes, $130. Splunk search, fields, SPL, reports and dashboards.",
+      "focus_fa": "اسپلانک کاربر پایه (SPLK-1001): ۶۰ سوال، ۶۰ دقیقه، ۱۳۰ دلار."
+    },
+    {
+      "name": "GIAC GCIH",
+      "provider": "SANS/GIAC",
+      "focus_en": "Incident handling: preparation, detection, containment, eradication, recovery.",
+      "focus_fa": "مدیریت حادثه: آمادگی، تشخیص، مهار، پاک‌سازی و بازیابی."
+    },
+    {
+      "name": "GIAC GCIA",
+      "provider": "SANS/GIAC",
+      "focus_en": "Intrusion analysis: network traffic, IDS, packet analysis.",
+      "focus_fa": "تحلیل نفوذ: ترافیک شبکه، IDS و تحلیل بسته."
+    },
+    {
+      "name": "GIAC GCTI",
+      "provider": "SANS/GIAC",
+      "focus_en": "Cyber threat intelligence: collection, analysis, dissemination.",
+      "focus_fa": "اطلاعات تهدید: جمع‌آوری، تحلیل و انتشار."
+    },
+    {
+      "name": "ISC2 CC / CISSP path",
+      "provider": "ISC2",
+      "focus_en": "CC is the entry point; CISSP is the senior management-level goal for later.",
+      "focus_fa": "CC نقطه‌ی ورود است؛ CISSP هدف مدیریتی ارشد برای بعد."
+    },
+    {
+      "name": "CompTIA Network+",
+      "provider": "CompTIA",
+      "focus_en": "Networking foundations for SOC analysts: protocols, ports, troubleshooting.",
+      "focus_fa": "مبانی شبکه برای تحلیلگر ساک."
+    },
+    {
+      "name": "ISC2 SSCP",
+      "provider": "ISC2",
+      "focus_en": "Systems Security Certified Practitioner: operations, access control, incident response.",
+      "focus_fa": "گواهی عملیات امنیت سیستم‌ها."
+    },
+    {
+      "name": "GIAC GSEC",
+      "provider": "SANS/GIAC",
+      "focus_en": "Security Essentials: broad defensive security, Windows/Linux, networking.",
+      "focus_fa": "مبانی گسترده‌ی امنیت دفاعی."
+    },
+    {
+      "name": "EC-Council CEH",
+      "provider": "EC-Council",
+      "focus_en": "Certified Ethical Hacker: attack tools and techniques — for defenders to understand attackers.",
+      "focus_fa": "هکر اخلاقی: ابزار و تکنیک حمله — برای درک مهاجم."
+    }
+  ]
+}

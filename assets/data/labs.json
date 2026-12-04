@@ -1,0 +1,179 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "labs": [
+    {
+      "id": "lab-sysmon",
+      "title_en": "Install & tune Sysmon",
+      "title_fa": "نصب و تیون Sysmon",
+      "level": "Beginner",
+      "est_hours": 2,
+      "tools": "Windows VM, Sysmon, SwiftOnSecurity config",
+      "steps_en": "Install Sysmon with the SwiftOnSecurity config in a VM, generate a test process event, and confirm Event ID 1 appears in Event Viewer.",
+      "steps_fa": "در ماشین مجازی Sysmon را با کانفیگ SwiftOnSecurity نصب کنید، یک رویداد تست بسازید و Event ID 1 را تایید کنید."
+    },
+    {
+      "id": "lab-splunk",
+      "title_en": "Splunk: ingest & search",
+      "title_fa": "اسپلانک: دریافت و جستجو",
+      "level": "Beginner",
+      "est_hours": 3,
+      "tools": "Splunk Free, sample logs",
+      "steps_en": "Ingest the sample Windows logs from assets/data/logs.json, run SPL-001, and save the result as a report.",
+      "steps_fa": "لاگ‌های نمونه را وارد کنید، SPL-001 را اجرا و نتیجه را به‌صورت گزارش ذخیره کنید."
+    },
+    {
+      "id": "lab-elastic",
+      "title_en": "Elastic: parse a log",
+      "title_fa": "الاستیک: پارس یک لاگ",
+      "level": "Beginner",
+      "est_hours": 3,
+      "tools": "Elastic + Kibana, sample JSON logs",
+      "steps_en": "Ship a JSON log to Elastic, map it to ECS fields, and build a dashboard with failed logons by user.",
+      "steps_fa": "یک لاگ JSON را به الاستیک بفرستید، به ECS نگاشت کنید و داشبورد ورود ناموفق بسازید."
+    },
+    {
+      "id": "lab-wazuh",
+      "title_en": "Wazuh all-in-one SIEM",
+      "title_fa": "وازوه: سایم یکپارچه",
+      "level": "Intermediate",
+      "est_hours": 4,
+      "tools": "Wazuh OVA / Docker",
+      "steps_en": "Deploy Wazuh, enrol a Linux agent, trigger a rule, and review the alert in the dashboard.",
+      "steps_fa": "وازوه را مستقر کنید، ایجنت لینوکس را ثبت کنید، یک قانون را فعال و هشدار را بررسی کنید."
+    },
+    {
+      "id": "lab-zeek",
+      "title_en": "Zeek network logs",
+      "title_fa": "زیک: لاگ شبکه",
+      "level": "Intermediate",
+      "est_hours": 3,
+      "tools": "Zeek, Security Onion or VM",
+      "steps_en": "Run Zeek on a capture, read conn.log and dns.log, and find the longest DNS query.",
+      "steps_fa": "Zeek را روی یک کپچر اجرا کنید، conn.log و dns.log را بخوانید و طولانی‌ترین پرس‌وجوی DNS را پیدا کنید."
+    },
+    {
+      "id": "lab-suricata",
+      "title_en": "Suricata IDS rules",
+      "title_fa": "سوریکاتا: قوانین IDS",
+      "level": "Intermediate",
+      "est_hours": 3,
+      "tools": "Suricata, sample pcap",
+      "steps_en": "Write a Suricata rule for a test string, run it on a pcap, and confirm the alert fires.",
+      "steps_fa": "یک قانون سوریکاتا برای رشته‌ی تست بنویسید، روی pcap اجرا کنید و هشدار را تایید کنید."
+    },
+    {
+      "id": "lab-sigma",
+      "title_en": "Sigma: write & convert",
+      "title_fa": "سیگما: نوشتن و تبدیل",
+      "level": "Intermediate",
+      "est_hours": 2,
+      "tools": "Sigma CLI / pySigma",
+      "steps_en": "Write SIGMA-001 in YAML, convert it to Splunk SPL, and test both against sample logs.",
+      "steps_fa": "SIGMA-001 را در YAML بنویسید، به SPL تبدیل کنید و هر دو را روی لاگ نمونه تست کنید."
+    },
+    {
+      "id": "lab-yara",
+      "title_en": "YARA: scan a sample",
+      "title_fa": "یارا: اسکن نمونه",
+      "level": "Intermediate",
+      "est_hours": 2,
+      "tools": "YARA, REMnux VM",
+      "steps_en": "Run YARA-001 against a test file in REMnux and record which strings matched.",
+      "steps_fa": "YARA-001 را در REMnux روی فایل تست اجرا کنید و رشته‌های مطابق را ثبت کنید."
+    },
+    {
+      "id": "lab-phishing",
+      "title_en": "Phishing triage lab",
+      "title_fa": "تریاژ فیشینگ",
+      "level": "Beginner",
+      "est_hours": 2,
+      "tools": "Sample email headers (in labs docs)",
+      "steps_en": "Triage a sample phishing email: check headers, URLs and attachments, then follow the phishing playbook.",
+      "steps_fa": "یک ایمیل فیشینگ نمونه را تریاژ کنید: هدر، URL و پیوست را بررسی و دستورالعمل را دنبال کنید."
+    },
+    {
+      "id": "lab-ransomware",
+      "title_en": "Ransomware tabletop",
+      "title_fa": "تمرین رومیزی باج‌افزار",
+      "level": "Intermediate",
+      "est_hours": 2,
+      "tools": "Playbook, timer",
+      "steps_en": "Run the ransomware playbook as a tabletop: contain, preserve evidence, decide on comms — no real malware.",
+      "steps_fa": "دستورالعمل باج‌افزار را به‌صورت رومیزی تمرین کنید: مهار، حفظ شواهد و تصمیم ارتباطات — بدون بدافزار واقعی."
+    },
+    {
+      "id": "lab-hunting",
+      "title_en": "Threat hunting: hypothesis",
+      "title_fa": "شکار تهدید: فرضیه",
+      "level": "Advanced",
+      "est_hours": 4,
+      "tools": "Elastic/Splunk, ATT&CK",
+      "steps_en": "Pick a MITRE technique, form a hypothesis, hunt in the logs, and write a hunt report.",
+      "steps_fa": "یک تکنیک مایتر را انتخاب کنید، فرضیه بسازید، در لاگ‌ها شکار کنید و گزارش بنویسید."
+    },
+    {
+      "id": "lab-dfir",
+      "title_en": "DFIR: memory triage",
+      "title_fa": "فارنزیک: تریاژ حافظه",
+      "level": "Advanced",
+      "est_hours": 4,
+      "tools": "Volatility, sample memory image",
+      "steps_en": "Use Volatility on a practice image: list processes, find a suspicious one, and document findings.",
+      "steps_fa": "با Volatility روی ایمیج تمرینی: پردازش‌ها را لیست کنید، مورد مشکوک را پیدا و مستند کنید."
+    },
+    {
+      "id": "lab-soar",
+      "title_en": "SOAR: automate enrichment",
+      "title_fa": "سوار: اتوماسیون غنی‌سازی",
+      "level": "Advanced",
+      "est_hours": 3,
+      "tools": "Shuffle, Python",
+      "steps_en": "Build a Shuffle workflow that enriches an IP alert (geo + reputation) and posts a summary.",
+      "steps_fa": "یک گردش‌کار Shuffle بسازید که هشدار آی‌پی را غنی‌سازی (موقعیت + اعتبار) و خلاصه ارسال کند."
+    },
+    {
+      "id": "lab-cloud",
+      "title_en": "Cloud log lab",
+      "title_fa": "آزمایشگاه لاگ ابری",
+      "level": "Intermediate",
+      "est_hours": 3,
+      "tools": "AWS/Azure trial, Sentinel",
+      "steps_en": "Enable CloudTrail / Azure Activity logs, run KQL-001, and note what a cloud log lacks vs on-prem.",
+      "steps_fa": "کلادتریل/اکتیویتی لاگ را فعال کنید، KQL-001 را اجرا و تفاوت با لاگ داخلی را یادداشت کنید."
+    },
+    {
+      "id": "lab-bots",
+      "title_en": "Splunk BOTS v3: investigate a breach",
+      "title_fa": "BOTS v3 اسپلانک: تحقیق یک نشت",
+      "level": "Intermediate",
+      "est_hours": 4,
+      "tools": [
+        "Splunk",
+        "BOTS v3 dataset"
+      ],
+      "steps_en": "Load the BOTS v3 dataset in Splunk, follow the attack storyline question by question, and write the incident timeline.",
+      "steps_fa": "دیتاست BOTS v3 را در اسپلانک بارگذاری کنید، خط داستانی حمله را دنبال کنید و خط زمانی حادثه را بنویسید."
+    },
+    {
+      "id": "lab-detectionlab",
+      "title_en": "DetectionLab: full lab range (check status first)",
+      "title_fa": "DetectionLab: محدوده‌ی کامل (اول وضعیت را بررسی کنید)",
+      "level": "Advanced",
+      "est_hours": 6,
+      "tools": [
+        "DetectionLab",
+        "Vagrant",
+        "Splunk"
+      ],
+      "steps_en": "NOTE: DetectionLab maintenance status is unverified — check the repo before building. If current, build it and run one Atomic Red Team test end-to-end.",
+      "steps_fa": "توجه: وضعیت نگهداری DetectionLab تایید نشده — پیش از ساخت ریپو را بررسی کنید."
+    }
+  ]
+}

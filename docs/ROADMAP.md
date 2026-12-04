@@ -1,0 +1,26 @@
+<!-- SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved. — https://github.com/vahidboush/soc-sentinel -->
+# Roadmap — build to infinity
+
+## The Infinite Law (قانون بی‌نهایت)
+Infinite development, infinite production, infinite education, real-time collection of the whole up-to-date world — forever. This law outranks any "done" state. Loop, every version: **check sources** (MITRE ATT&CK, NIST, CISA KEV, DBIR/IBM, SIEM/vendor docs, exam providers, CVEs) → **verify** against the authoritative source → **teach** in EN+FA → **test** → **release** → **repeat**. Never teach outdated versions as current (ATT&CK v19, NIST SP 800-61 Rev 3 — see AGENTS.md).
+
+Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbers, strictly increasing, never repeat. Every version: debug + test before release. Nothing is marked complete while any part is untested or unfinished.
+
+## v1.0.0 — DONE (2026-12-04)
+18 branches, 16 intrusion vectors, 14 ATT&CK tactics, NIST CSF 2.0 spine, 24 lessons / 6 phases, 48 glossary terms, 30 quiz questions, 16 detection rules (all mapped to ATT&CK + log source + severity + response), 14 labs, 8 exams, 7 log formats, 4 platforms, 26 tools. Windows/Linux/Android Flutter app, EN+FA, VahidBoush branding + anti-theft, CI, scripts, handover docs.
+
+## v1.0.1 — next (small, +0.01)
+More simulator scenarios (ransomware, BEC, insider), more heatmap techniques per tactic, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground (see docs/IDEAS.md #5).
+Incorporate the pending deep-research pack (`~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` — report.md + notes/01–04 are still skeletons as of 2026-12-04; when the researcher finishes, fold in sections 1–10): Google Chronicle, LogRhythm, ESQL examples, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Plus: more ATT&CK techniques per tactic, +4 rules, +2 labs, +10 quiz questions.
+
+## v1.0.2+ — continuous
+One verified piece at a time: more techniques, rules, labs, exam questions, vectors. Grow `data/` first, UI second.
+
+## v1.1.0 — medium (+0.10)
+Cloud deep-dive (AWS/Azure/GCP logging), identity attacks (Kerberos, BloodHound labs), SOAR workflows shipped as code, offline progress tracking in-app (heatmap + simulator scores saved), Log Detective (docs/IDEAS.md #6).
+
+## v2.0.0 — milestone
+Live log ingestion demo (local sample pipelines: Sysmon → Elastic/Wazuh in Docker), full DetectionLab-style lab automation, exam simulators with timed mode (Security+, CySA+, SC-200, Splunk Core), skill tree + XP/badges/streaks (docs/IDEAS.md #7), Daily Threat Briefing (docs/IDEAS.md #8, bundled briefing file per release — offline-first preserved).
+
+## v3.0.0 — milestone
+The biggest SOC learning platform: community rule sharing (moderated), full ATT&CK coverage matrix with per-technique detection status, multi-language beyond EN/FA, desktop + mobile parity, signed releases for all three platforms.

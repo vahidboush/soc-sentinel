@@ -1,0 +1,312 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "terms": [
+    {
+      "term": "SOC",
+      "term_fa": "مرکز عملیات امنیت",
+      "def_en": "Security Operations Center: team monitoring and responding 24/7.",
+      "def_fa": "تیمی که شبانه‌روزی شبکه را پایش و به حمله پاسخ می‌دهد."
+    },
+    {
+      "term": "SIEM",
+      "term_fa": "سایم",
+      "def_en": "Security Information and Event Management: collects, normalises, correlates logs.",
+      "def_fa": "سامانه‌ی جمع‌آوری، نرمال‌سازی و همبسته‌سازی لاگ‌ها."
+    },
+    {
+      "term": "SOAR",
+      "term_fa": "سوار",
+      "def_en": "Security Orchestration, Automation and Response.",
+      "def_fa": "ارکستراسیون، اتوماسیون و پاسخ امنیتی."
+    },
+    {
+      "term": "EDR",
+      "term_fa": "ئی‌دی‌آر",
+      "def_en": "Endpoint Detection and Response.",
+      "def_fa": "تشخیص و پاسخ در نقطه‌ی پایانی."
+    },
+    {
+      "term": "XDR",
+      "term_fa": "ایکس‌دی‌آر",
+      "def_en": "Extended Detection and Response across domains.",
+      "def_fa": "تشخیص و پاسخ گسترده در چند حوزه."
+    },
+    {
+      "term": "MITRE ATT&CK",
+      "term_fa": "مایتر اتک",
+      "def_en": "Knowledge base of adversary tactics and techniques.",
+      "def_fa": "پایگاه دانش تاکتیک‌ها و تکنیک‌های مهاجم."
+    },
+    {
+      "term": "Sigma",
+      "term_fa": "سیگما",
+      "def_en": "Open rule format for SIEM detections.",
+      "def_fa": "قالب باز قانون تشخیص برای سایم."
+    },
+    {
+      "term": "YARA",
+      "term_fa": "یارا",
+      "def_en": "Pattern-matching rules for malware identification.",
+      "def_fa": "قوانین تطبیق الگو برای شناسایی بدافزار."
+    },
+    {
+      "term": "IOC",
+      "term_fa": "شاخص آلودگی",
+      "def_en": "Indicator of Compromise: hash, IP, domain tied to an attack.",
+      "def_fa": "نشانه‌ی آلودگی مانند هش، آی‌پی یا دامنه."
+    },
+    {
+      "term": "TTP",
+      "term_fa": "تاکتیک، تکنیک و رویه",
+      "def_en": "Tactics, Techniques and Procedures of an adversary.",
+      "def_fa": "تاکتیک، تکنیک و رویه‌ی مهاجم."
+    },
+    {
+      "term": "MTTD",
+      "term_fa": "میانگین زمان تشخیص",
+      "def_en": "Mean Time To Detect.",
+      "def_fa": "میانگین زمان تا تشخیص."
+    },
+    {
+      "term": "MTTR",
+      "term_fa": "میانگین زمان پاسخ",
+      "def_en": "Mean Time To Respond/Recover.",
+      "def_fa": "میانگین زمان تا پاسخ/بازیابی."
+    },
+    {
+      "term": "False positive",
+      "term_fa": "مثبت کاذب",
+      "def_en": "Alert fired on benign activity.",
+      "def_fa": "هشداری که روی فعالیت سالم صادر شده است."
+    },
+    {
+      "term": "True positive",
+      "term_fa": "مثبت واقعی",
+      "def_en": "Alert fired on real malicious activity.",
+      "def_fa": "هشداری که روی فعالیت مخرب واقعی صادر شده است."
+    },
+    {
+      "term": "Triage",
+      "term_fa": "تریاژ",
+      "def_en": "First sorting and verification of alerts.",
+      "def_fa": "مرتب‌سازی و تایید اولیه‌ی هشدارها."
+    },
+    {
+      "term": "Playbook",
+      "term_fa": "دستورالعمل",
+      "def_en": "Documented step-by-step response for an incident type.",
+      "def_fa": "مراحل مستند پاسخ به یک نوع حادثه."
+    },
+    {
+      "term": "Threat hunting",
+      "term_fa": "شکار تهدید",
+      "def_en": "Proactive search for undetected threats.",
+      "def_fa": "جستجوی فعالانه‌ی تهدیدهای شناسایی‌نشده."
+    },
+    {
+      "term": "CTI",
+      "term_fa": "اطلاعات تهدید سایبری",
+      "def_en": "Cyber Threat Intelligence.",
+      "def_fa": "اطلاعات تهدید سایبری."
+    },
+    {
+      "term": "Kill Chain",
+      "term_fa": "زنجیره‌ی کشتار",
+      "def_en": "Stages of an attack from recon to action.",
+      "def_fa": "مراحل حمله از شناسایی تا اقدام."
+    },
+    {
+      "term": "Diamond Model",
+      "term_fa": "مدل الماس",
+      "def_en": "Adversary, capability, infrastructure, victim.",
+      "def_fa": "مهاجم، قابلیت، زیرساخت و قربانی."
+    },
+    {
+      "term": "DFIR",
+      "term_fa": "فارنزیک دیجیتال",
+      "def_en": "Digital Forensics and Incident Response.",
+      "def_fa": "فارنزیک دیجیتال و پاسخ به حادثه."
+    },
+    {
+      "term": "Sysmon",
+      "term_fa": "سیس‌مان",
+      "def_en": "Windows telemetry tool (Microsoft Sysinternals).",
+      "def_fa": "ابزار تل‌متری ویندوز مایکروسافت."
+    },
+    {
+      "term": "CEF",
+      "term_fa": "سی‌ئی‌اف",
+      "def_en": "Common Event Format for log exchange.",
+      "def_fa": "قالب رایج تبادل رویداد."
+    },
+    {
+      "term": "LEEF",
+      "term_fa": "لیف",
+      "def_en": "Log Event Extended Format (IBM QRadar).",
+      "def_fa": "قالب توسعه‌یافته‌ی رویداد لاگ."
+    },
+    {
+      "term": "ECS",
+      "term_fa": "ئی‌سی‌اس",
+      "def_en": "Elastic Common Schema for log fields.",
+      "def_fa": "اسکیمای مشترک الاستیک برای فیلدهای لاگ."
+    },
+    {
+      "term": "CIM",
+      "term_fa": "سی‌آی‌ام",
+      "def_en": "Splunk Common Information Model.",
+      "def_fa": "مدل اطلاعات مشترک اسپلانک."
+    },
+    {
+      "term": "IDS",
+      "term_fa": "سیستم تشخیص نفوذ",
+      "def_en": "Intrusion Detection System.",
+      "def_fa": "سیستم تشخیص نفوذ."
+    },
+    {
+      "term": "IPS",
+      "term_fa": "سیستم جلوگیری از نفوذ",
+      "def_en": "Intrusion Prevention System.",
+      "def_fa": "سیستم جلوگیری از نفوذ."
+    },
+    {
+      "term": "Firewall",
+      "term_fa": "فایروال",
+      "def_en": "Network traffic filter by policy.",
+      "def_fa": "فیلتر ترافیک شبکه بر اساس سیاست."
+    },
+    {
+      "term": "VPN",
+      "term_fa": "وی‌پی‌ان",
+      "def_en": "Virtual Private Network.",
+      "def_fa": "شبکه‌ی خصوصی مجازی."
+    },
+    {
+      "term": "MFA",
+      "term_fa": "احراز هویت چندعاملی",
+      "def_en": "Multi-Factor Authentication.",
+      "def_fa": "احراز هویت چندعاملی."
+    },
+    {
+      "term": "PAM",
+      "term_fa": "مدیریت دسترسی ممتاز",
+      "def_en": "Privileged Access Management.",
+      "def_fa": "مدیریت دسترسی ممتاز."
+    },
+    {
+      "term": "CVSS",
+      "term_fa": "سی‌وی‌اس‌اس",
+      "def_en": "Common Vulnerability Scoring System.",
+      "def_fa": "سیستم امتیازدهی آسیب‌پذیری."
+    },
+    {
+      "term": "CVE",
+      "term_fa": "سی‌وی‌ئی",
+      "def_en": "Common Vulnerabilities and Exposures ID.",
+      "def_fa": "شناسه‌ی آسیب‌پذیری‌های رایج."
+    },
+    {
+      "term": "Zero Trust",
+      "term_fa": "اعتماد صفر",
+      "def_en": "Never trust, always verify.",
+      "def_fa": "هرگز اعتماد نکن، همیشه بررسی کن."
+    },
+    {
+      "term": "Ransomware",
+      "term_fa": "باج‌افزار",
+      "def_en": "Malware encrypting data for ransom.",
+      "def_fa": "بدافزاری که داده را رمز و باج می‌خواهد."
+    },
+    {
+      "term": "Phishing",
+      "term_fa": "فیشینگ",
+      "def_en": "Fraudulent messages to steal credentials.",
+      "def_fa": "پیام جعلی برای سرقت اطلاعات ورود."
+    },
+    {
+      "term": "BEC",
+      "term_fa": "کلاهبرداری ایمیلی تجاری",
+      "def_en": "Business Email Compromise.",
+      "def_fa": "کلاهبرداری از طریق ایمیل تجاری."
+    },
+    {
+      "term": "Lateral movement",
+      "term_fa": "حرکت جانبی",
+      "def_en": "Attacker moving between hosts in a network.",
+      "def_fa": "حرکت مهاجم بین میزبان‌های شبکه."
+    },
+    {
+      "term": "Persistence",
+      "term_fa": "ماندگاری",
+      "def_en": "Attacker technique to survive reboots.",
+      "def_fa": "تکنیک مهاجم برای ماندن پس از ری‌استارت."
+    },
+    {
+      "term": "C2",
+      "term_fa": "فرمان و کنترل",
+      "def_en": "Command and Control channel.",
+      "def_fa": "کانال فرمان و کنترل."
+    },
+    {
+      "term": "Exfiltration",
+      "term_fa": "خروج داده",
+      "def_en": "Unauthorised data leaving the organisation.",
+      "def_fa": "خروج غیرمجاز داده از سازمان."
+    },
+    {
+      "term": "Sandbox",
+      "term_fa": "سندباکس",
+      "def_en": "Isolated environment to run suspicious files safely.",
+      "def_fa": "محیط ایزوله برای اجرای امن فایل مشکوک."
+    },
+    {
+      "term": "Baseline",
+      "term_fa": "خط مبنا",
+      "def_en": "Normal behaviour profile used to spot anomalies.",
+      "def_fa": "نمایه‌ی رفتار عادی برای تشخیص ناهنجاری."
+    },
+    {
+      "term": "Correlation",
+      "term_fa": "همبستگی",
+      "def_en": "Linking related events into one incident.",
+      "def_fa": "پیوند رویدادهای مرتبط به یک حادثه."
+    },
+    {
+      "term": "Enrichment",
+      "term_fa": "غنی‌سازی",
+      "def_en": "Adding context (geo, reputation) to an event.",
+      "def_fa": "افزودن بافتار مانند موقعیت و اعتبار به رویداد."
+    },
+    {
+      "term": "Retention",
+      "term_fa": "نگهداری",
+      "def_en": "How long logs are kept.",
+      "def_fa": "مدت نگهداری لاگ‌ها."
+    },
+    {
+      "term": "Chain of custody",
+      "term_fa": "زنجیره‌ی نگهداری",
+      "def_en": "Documented handling of evidence.",
+      "def_fa": "مستندسازی نحوه‌ی نگهداری شواهد."
+    },
+    {
+      "term": "Threat actor",
+      "term_fa": "عامل تهدید",
+      "def_en": "Person or group behind an attack.",
+      "def_fa": "شخص یا گروه پشت حمله."
+    },
+    {
+      "term": "Vulnerability",
+      "term_fa": "آسیب‌پذیری",
+      "def_en": "Weakness that can be exploited.",
+      "def_fa": "ضعفی که قابل سوءاستفاده است."
+    }
+  ]
+}

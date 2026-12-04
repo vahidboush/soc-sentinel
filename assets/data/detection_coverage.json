@@ -1,0 +1,125 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note_en": "Enterprise SIEMs on average detect only ~24% of MITRE ATT&CK techniques — coverage must be measured per technique, per log source, not assumed. Map every rule like this.",
+  "note_fa": "سایم‌های سازمانی به‌طور میانگین فقط حدود ۲۴٪ تکنیک‌های مایتر را تشخیص می‌دهند — پوشش باید برای هر تکنیک و هر منبع لاگ اندازه‌گیری شود، نه فرض.",
+  "coverage": [
+    {
+      "rule_id": "SIGMA-001",
+      "attck": "T1059.001",
+      "log_source": "Sysmon Event 1 / EDR process creation",
+      "severity": "High",
+      "response_path": "Isolate host; check persistence; hunt the parent process."
+    },
+    {
+      "rule_id": "SIGMA-002",
+      "attck": "T1110.001",
+      "log_source": "Windows Security 4625/4624",
+      "severity": "Medium",
+      "response_path": "Block source; reset account; check for success."
+    },
+    {
+      "rule_id": "SIGMA-003",
+      "attck": "T1053.005",
+      "log_source": "Windows Security 4698",
+      "severity": "High",
+      "response_path": "Remove the task; hunt persistence; image the host."
+    },
+    {
+      "rule_id": "KQL-001",
+      "attck": "T1078 / T1110",
+      "log_source": "Microsoft Entra SigninLogs",
+      "severity": "High",
+      "response_path": "Revoke sessions; reset credentials; review account activity."
+    },
+    {
+      "rule_id": "KQL-002",
+      "attck": "T1059 / T1036",
+      "log_source": "Defender DeviceProcessEvents",
+      "severity": "Medium",
+      "response_path": "Triage the process; submit to sandbox; hunt similar hosts."
+    },
+    {
+      "rule_id": "SPL-001",
+      "attck": "T1110.001",
+      "log_source": "Windows EventCode 4625",
+      "severity": "Medium",
+      "response_path": "Block source IP; reset targeted accounts."
+    },
+    {
+      "rule_id": "SPL-002",
+      "attck": "T1595.002",
+      "log_source": "Web/proxy logs",
+      "severity": "Medium",
+      "response_path": "Block the scanner; check for successful probes."
+    },
+    {
+      "rule_id": "YARA-001",
+      "attck": "T1003.001",
+      "log_source": "File scan / EDR file events",
+      "severity": "High",
+      "response_path": "Quarantine the file; hunt for credential dumping."
+    },
+    {
+      "rule_id": "YARA-002",
+      "attck": "T1059.001",
+      "log_source": "File scan / EDR",
+      "severity": "Medium",
+      "response_path": "Quarantine; check process tree and persistence."
+    },
+    {
+      "rule_id": "SNORT-001",
+      "attck": "T1048.003",
+      "log_source": "DNS / network (port 53)",
+      "severity": "Medium",
+      "response_path": "Block the domain; inspect the host for tunnelling tools."
+    },
+    {
+      "rule_id": "SURICATA-001",
+      "attck": "T1071.002",
+      "log_source": "TLS / network metadata",
+      "severity": "Medium",
+      "response_path": "Block the IP; review the host's TLS history."
+    },
+    {
+      "rule_id": "ELASTIC-001",
+      "attck": "T1071 / T1204",
+      "log_source": "Web/proxy logs",
+      "severity": "Low",
+      "response_path": "Review the user agent; block if confirmed malicious."
+    },
+    {
+      "rule_id": "VEC-PHISH-001",
+      "attck": "T1566.002",
+      "log_source": "Email gateway + EDR",
+      "severity": "High",
+      "response_path": "Quarantine mail; reset credentials if clicked."
+    },
+    {
+      "rule_id": "VEC-EXPLOIT-001",
+      "attck": "T1190",
+      "log_source": "WAF + web server logs",
+      "severity": "Critical",
+      "response_path": "Isolate server; patch; hunt webshells."
+    },
+    {
+      "rule_id": "VEC-CLOUD-001",
+      "attck": "T1078.004",
+      "log_source": "CloudTrail / Azure Activity",
+      "severity": "High",
+      "response_path": "Make resource private; rotate keys; audit access."
+    },
+    {
+      "rule_id": "VEC-MFA-001",
+      "attck": "T1078",
+      "log_source": "Entra IdP / MFA logs",
+      "severity": "High",
+      "response_path": "Revoke sessions; move user to number matching."
+    }
+  ]
+}

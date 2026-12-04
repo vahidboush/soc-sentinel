@@ -1,0 +1,44 @@
+<!-- SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved. — https://github.com/vahidboush/soc-sentinel -->
+# Handover — SOC Sentinel by VahidBoush
+
+## State as of 2026-12-04 (v1.0.0 — built, release in progress)
+- Academy + cases + solutions shipped in-app (see docs/ACADEMY.md, docs/CASE-STUDIES.md, docs/SOLUTIONS.md). 20 data files. IDEAS.md holds 100 ideas (owner: Muse, parent agent).
+
+## Android — BLOCKED for v1.0.0 (Linux verified, Android not built)
+- Symptom: `flutter build apk` fails in ~10s: `Plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.5.7'] was not found` — Gradle cannot resolve the plugin artifact from the Gradle Central Plugin Repository.
+- Ruled out: network (curl to plugins.gradle.org returns 200; Java + proxy + Hatch CA fetches the POM, HTTP 200); stale daemon (stopped, --no-daemon retried); cached miss (deleted the kotlin-dsl descriptor/files cache, retried — same failure); Gradle distribution (wrapper points at local file:///home/hatch/workspace/tmp/gradle-9.5.0-all.zip, which works).
+- Next fix to try (v1.0.1): download the plugin marker + kotlin-dsl artifacts via curl into the Gradle module cache, or pin the flutter_tools Gradle plugin differently, or build Android on a machine with direct internet. Do NOT claim an APK exists until `build/app/outputs/flutter-apk/app-release.apk` is on disk.
+- Windows build: not attempted on this Linux VM (needs a Windows machine with Flutter); `scripts/build-windows.sh` is ready. Release notes must say so.
+
+## State as of 2026-12-04 (v1.0.0 — built, release in progress)
+- Linux build VERIFIED: `build/linux/x64/release/bundle/soc_sentinel` (24 MB, all 17 data files bundled). Android APK: attempted (see below).
+- `flutter analyze`: clean except 3 info-level deprecations (Flutter 3.50 deprecating `material.dart` in favour of `material_ui`, and Radio `groupValue`/`onChanged` — advisory only, migration is a later-version task). `flutter test`: 6/6 pass.
+
+## Build toolchain notes (this VM — system-level, will NOT survive a VM replacement)
+- Linux build needs: `ninja-build`, `clang` (Flutter sets `CXX=clang++`), `libgtk-3-dev`. Installed 2026-12-04 via apt (forced IPv4).
+- `libgtk-3-dev` was blocked by a libzstd pin: installed `libzstd1` was `1.5.5+dfsg2-2build1.1+hatch2` but `libzstd-dev` requires exactly `1.5.5+dfsg2-2build1.1`. Fix used: `apt-get install --allow-downgrades libzstd1=1.5.5+dfsg2-2build1.1`, then `libgtk-3-dev` installed fine (GTK 3.24.41). Re-apply after any VM replacement.
+- Android: Gradle wrapper download over the proxy fails with broken pipe. Workaround (per ~/TOOLS.md): `android/gradle/wrapper/gradle-wrapper.properties` points at `file:///home/hatch/workspace/tmp/gradle-9.5.0-all.zip` (230 MB, keep it — deleting it breaks Android builds). Gradle heap `-Xmx2G` in `android/gradle.properties`.
+- `JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true` is required (IPv6 egress broken).
+
+## State as of 2026-12-04 (v1.0.0 released)
+- Repo: https://github.com/vahidboush/soc-sentinel (public, branch master). Local: `~/workspace/soc-sentinel`.
+- Flutter app (Windows/Linux/Android), EN+FA, 15 data files, CI green, Linux build verified, Android build attempted (see release notes for result).
+- Branding: **VahidBoush** everywhere (display name). GitHub handle `vahidboush` lowercase in URLs only.
+- Goal: goal_582c5ad08917.
+
+## What is next (in order)
+1. **v1.0.1 (+0.01):** incorporate the deep-research pack when it lands — `~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` (report.md + notes/01–04 were still skeletons on 2026-12-04; check them first). Targets: Chronicle, LogRhythm, ESQL, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Then +4 rules, +2 labs, +10 quiz questions.
+2. **v1.0.2+:** keep expanding one verified piece at a time (more ATT&CK techniques, rules, labs, questions, vectors).
+3. **v1.1.0 / v2.0.0 / v3.0.0:** see `docs/ROADMAP.md`.
+
+## How to pick up work
+1. Read `AGENTS.md` (rules, branding, anti-theft, versioning) and this file.
+2. `flutter pub get && flutter analyze && flutter test` — all green before touching anything.
+3. Make the change (data first, UI second), add/extend tests, run `./scripts/test.sh` + `./scripts/build-linux.sh`.
+4. Bump version per the rule (small +0.01…), update branding + pubspec + all data `build_id`s together via `scripts/release.sh <version>`, push, verify the GitHub release exists.
+5. Update this file + ROADMAP with what changed and what is next.
+
+## Do-not-break list
+- Never remove VahidBoush branding/watermark; never add tracking/phone-home/kill-switch.
+- Never mark a branch complete while untested/unfinished. Never repeat a version number.
+- Never commit secrets. Never run real malware outside a sandbox VM.

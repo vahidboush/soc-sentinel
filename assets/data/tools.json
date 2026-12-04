@@ -1,0 +1,291 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-1.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "1.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "tools": [
+    {
+      "name": "Splunk",
+      "category": "SIEM",
+      "platform": "Windows/Linux/Cloud",
+      "purpose_en": "Enterprise SIEM: ingest, search (SPL), correlation, dashboards.",
+      "purpose_fa": "Enterprise SIEM: ingest, search (SPL), correlation, dashboards.",
+      "url": "https://www.splunk.com/",
+      "lab_en": "Install Splunk Free in a VM; ingest sample logs; run SPL-001.",
+      "lab_fa": "Install Splunk Free in a VM; ingest sample logs; run SPL-001."
+    },
+    {
+      "name": "Elastic Security",
+      "category": "SIEM/XDR",
+      "platform": "Windows/Linux/Cloud",
+      "purpose_en": "SIEM + endpoint (Elastic Agent) with ECS schema, KQL and detection rules.",
+      "purpose_fa": "SIEM + endpoint (Elastic Agent) with ECS schema, KQL and detection rules.",
+      "url": "https://www.elastic.co/security",
+      "lab_en": "Deploy Elastic + Kibana; ship a JSON log; map to ECS.",
+      "lab_fa": "Deploy Elastic + Kibana; ship a JSON log; map to ECS."
+    },
+    {
+      "name": "Microsoft Sentinel",
+      "category": "SIEM/SOAR",
+      "platform": "Cloud (Azure)",
+      "purpose_en": "Cloud-native SIEM + SOAR with KQL, playbooks and Defender XDR integration.",
+      "purpose_fa": "Cloud-native SIEM + SOAR with KQL, playbooks and Defender XDR integration.",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/",
+      "lab_en": "Enable Sentinel on a trial tenant; run KQL-001.",
+      "lab_fa": "Enable Sentinel on a trial tenant; run KQL-001."
+    },
+    {
+      "name": "Wazuh",
+      "category": "SIEM/XDR",
+      "platform": "Linux/Windows",
+      "purpose_en": "Open-source SIEM + XDR: agents, rules, vulnerability and compliance modules.",
+      "purpose_fa": "Open-source SIEM + XDR: agents, rules, vulnerability and compliance modules.",
+      "url": "https://wazuh.com/",
+      "lab_en": "Deploy Wazuh OVA; enrol a Linux agent; trigger a rule.",
+      "lab_fa": "Deploy Wazuh OVA; enrol a Linux agent; trigger a rule."
+    },
+    {
+      "name": "Sigma",
+      "category": "Detection-as-code",
+      "platform": "Cross-platform",
+      "purpose_en": "Open YAML format for SIEM detections; convert to SPL/KQL/Elastic.",
+      "purpose_fa": "Open YAML format for SIEM detections; convert to SPL/KQL/Elastic.",
+      "url": "https://github.com/SigmaHQ/sigma",
+      "lab_en": "Write SIGMA-001; convert it with pySigma.",
+      "lab_fa": "Write SIGMA-001; convert it with pySigma."
+    },
+    {
+      "name": "YARA",
+      "category": "Malware detection",
+      "platform": "Cross-platform",
+      "purpose_en": "Pattern-matching rules to identify/classify malware samples.",
+      "purpose_fa": "Pattern-matching rules to identify/classify malware samples.",
+      "url": "https://github.com/YARA-Rules/rules",
+      "lab_en": "Run YARA-001 on a test file in REMnux.",
+      "lab_fa": "Run YARA-001 on a test file in REMnux."
+    },
+    {
+      "name": "Suricata",
+      "category": "IDS/IPS/NSM",
+      "platform": "Linux",
+      "purpose_en": "Network IDS/IPS with EVE JSON logging; TLS, DNS and file extraction.",
+      "purpose_fa": "Network IDS/IPS with EVE JSON logging; TLS, DNS and file extraction.",
+      "url": "https://suricata.io/",
+      "lab_en": "Write a Suricata rule; run it on a sample pcap.",
+      "lab_fa": "Write a Suricata rule; run it on a sample pcap."
+    },
+    {
+      "name": "Snort",
+      "category": "IDS/IPS",
+      "platform": "Linux/Windows",
+      "purpose_en": "Classic network IDS with a large community rule set.",
+      "purpose_fa": "Classic network IDS with a large community rule set.",
+      "url": "https://www.snort.org/",
+      "lab_en": "Run Snort on a capture; confirm an alert fires.",
+      "lab_fa": "Run Snort on a capture; confirm an alert fires."
+    },
+    {
+      "name": "Zeek",
+      "category": "Network analysis",
+      "platform": "Linux",
+      "purpose_en": "Network security monitor: conn/dns/http logs and scripting.",
+      "purpose_fa": "Network security monitor: conn/dns/http logs and scripting.",
+      "url": "https://zeek.org/",
+      "lab_en": "Run Zeek on a capture; read conn.log and dns.log.",
+      "lab_fa": "Run Zeek on a capture; read conn.log and dns.log."
+    },
+    {
+      "name": "Wireshark",
+      "category": "Packet analysis",
+      "platform": "Windows/Linux/macOS",
+      "purpose_en": "Interactive packet capture and protocol analysis.",
+      "purpose_fa": "Interactive packet capture and protocol analysis.",
+      "url": "https://www.wireshark.org/",
+      "lab_en": "Open a sample pcap; follow a TCP stream.",
+      "lab_fa": "Open a sample pcap; follow a TCP stream."
+    },
+    {
+      "name": "Nmap",
+      "category": "Network discovery",
+      "platform": "Cross-platform",
+      "purpose_en": "Port scanning and service/version discovery for asset inventory.",
+      "purpose_fa": "Port scanning and service/version discovery for asset inventory.",
+      "url": "https://nmap.org/",
+      "lab_en": "Scan your own lab VM; record open ports.",
+      "lab_fa": "Scan your own lab VM; record open ports."
+    },
+    {
+      "name": "Sysmon",
+      "category": "Endpoint telemetry",
+      "platform": "Windows",
+      "purpose_en": "Microsoft Sysinternals: detailed process/network/file telemetry.",
+      "purpose_fa": "Microsoft Sysinternals: detailed process/network/file telemetry.",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+      "lab_en": "Install Sysmon with SwiftOnSecurity config in a VM.",
+      "lab_fa": "Install Sysmon with SwiftOnSecurity config in a VM."
+    },
+    {
+      "name": "Velociraptor",
+      "category": "DFIR / Hunting",
+      "platform": "Windows/Linux/macOS",
+      "purpose_en": "Endpoint hunting and forensics: VQL queries across fleets.",
+      "purpose_fa": "Endpoint hunting and forensics: VQL queries across fleets.",
+      "url": "https://docs.velociraptor.app/",
+      "lab_en": "Query a lab host for recent process executions.",
+      "lab_fa": "Query a lab host for recent process executions."
+    },
+    {
+      "name": "Volatility",
+      "category": "Memory forensics",
+      "platform": "Cross-platform",
+      "purpose_en": "Memory image analysis: processes, network, injected code.",
+      "purpose_fa": "Memory image analysis: processes, network, injected code.",
+      "url": "https://www.volatilityfoundation.org/",
+      "lab_en": "Analyse a practice memory image; list processes.",
+      "lab_fa": "Analyse a practice memory image; list processes."
+    },
+    {
+      "name": "Autopsy",
+      "category": "Disk forensics",
+      "platform": "Windows/Linux",
+      "purpose_en": "Open-source digital forensics platform for disk images.",
+      "purpose_fa": "Open-source digital forensics platform for disk images.",
+      "url": "https://www.sleuthkit.org/autopsy/",
+      "lab_en": "Open a practice image; recover a deleted file.",
+      "lab_fa": "Open a practice image; recover a deleted file."
+    },
+    {
+      "name": "MISP",
+      "category": "Threat intel",
+      "platform": "Linux",
+      "purpose_en": "Open-source threat-intel platform: IOC sharing, STIX/TAXII.",
+      "purpose_fa": "Open-source threat-intel platform: IOC sharing, STIX/TAXII.",
+      "url": "https://www.misp-project.org/",
+      "lab_en": "Create an event; add IOCs from a vector.",
+      "lab_fa": "Create an event; add IOCs from a vector."
+    },
+    {
+      "name": "OpenCTI",
+      "category": "Threat intel",
+      "platform": "Linux/Docker",
+      "purpose_en": "Threat-intel platform with ATT&CK mapping and STIX 2.",
+      "purpose_fa": "Threat-intel platform with ATT&CK mapping and STIX 2.",
+      "url": "https://www.filigran.io/",
+      "lab_en": "Import an ATT&CK technique; link an IOC.",
+      "lab_fa": "Import an ATT&CK technique; link an IOC."
+    },
+    {
+      "name": "Shuffle",
+      "category": "SOAR",
+      "platform": "Linux/Docker",
+      "purpose_en": "Open-source SOAR: drag-and-drop automation workflows.",
+      "purpose_fa": "Open-source SOAR: drag-and-drop automation workflows.",
+      "url": "https://github.com/Shuffle/Shuffle",
+      "lab_en": "Build an enrichment workflow for an IP alert.",
+      "lab_fa": "Build an enrichment workflow for an IP alert."
+    },
+    {
+      "name": "Atomic Red Team",
+      "category": "Adversary emulation",
+      "platform": "Windows/Linux/macOS",
+      "purpose_en": "Small, testable ATT&CK technique tests for detection validation.",
+      "purpose_fa": "Small, testable ATT&CK technique tests for detection validation.",
+      "url": "https://github.com/redcanaryco/atomic-red-team",
+      "lab_en": "Run one Atomic test in a VM; confirm the rule fires.",
+      "lab_fa": "Run one Atomic test in a VM; confirm the rule fires."
+    },
+    {
+      "name": "REMnux",
+      "category": "Malware analysis",
+      "platform": "Linux (VM)",
+      "purpose_en": "Malware-analysis distro: tools for static/dynamic analysis.",
+      "purpose_fa": "Malware-analysis distro: tools for static/dynamic analysis.",
+      "url": "https://remnux.org/",
+      "lab_en": "Boot REMnux; analyse a test file safely.",
+      "lab_fa": "Boot REMnux; analyse a test file safely."
+    },
+    {
+      "name": "Ghidra",
+      "category": "Reverse engineering",
+      "platform": "Cross-platform",
+      "purpose_en": "NSA's free reverse-engineering framework.",
+      "purpose_fa": "NSA's free reverse-engineering framework.",
+      "url": "https://ghidra-sre.org/",
+      "lab_en": "Open a test binary; find its strings.",
+      "lab_fa": "Open a test binary; find its strings."
+    },
+    {
+      "name": "OpenVAS / Greenbone",
+      "category": "Vulnerability scanning",
+      "platform": "Linux",
+      "purpose_en": "Open-source vulnerability scanner (Nessus alternative).",
+      "purpose_fa": "Open-source vulnerability scanner (Nessus alternative).",
+      "url": "https://www.greenbone.github.io/docs/",
+      "lab_en": "Scan a lab VM; prioritise by CVSS.",
+      "lab_fa": "Scan a lab VM; prioritise by CVSS."
+    },
+    {
+      "name": "Nessus",
+      "category": "Vulnerability scanning",
+      "platform": "Windows/Linux/macOS",
+      "purpose_en": "Commercial vulnerability scanner (Essentials free).",
+      "purpose_fa": "Commercial vulnerability scanner (Essentials free).",
+      "url": "https://www.tenable.com/products/nessus",
+      "lab_en": "Scan a lab host; export the findings.",
+      "lab_fa": "Scan a lab host; export the findings."
+    },
+    {
+      "name": "BloodHound",
+      "category": "AD attack paths",
+      "platform": "Windows/Linux",
+      "purpose_en": "Maps Active Directory attack paths for defenders and testers.",
+      "purpose_fa": "Maps Active Directory attack paths for defenders and testers.",
+      "url": "https://github.com/SpecterOps/BloodHound",
+      "lab_en": "Collect data in a lab AD; find the shortest path to Domain Admin.",
+      "lab_fa": "Collect data in a lab AD; find the shortest path to Domain Admin."
+    },
+    {
+      "name": "pfSense",
+      "category": "Firewall",
+      "platform": "Hardware/VM",
+      "purpose_en": "Open-source firewall/router (FreeBSD) for lab networks.",
+      "purpose_fa": "Open-source firewall/router (FreeBSD) for lab networks.",
+      "url": "https://www.pfsense.org/",
+      "lab_en": "Build a lab network with pfSense; log denies to the SIEM.",
+      "lab_fa": "Build a lab network with pfSense; log denies to the SIEM."
+    },
+    {
+      "name": "IBM QRadar",
+      "category": "SIEM",
+      "platform": "Linux/Appliance",
+      "purpose_en": "Enterprise SIEM using LEEF; offence correlation. NOTE: QRadar SaaS reached end-of-life 14 Apr 2026; on-prem only going forward.",
+      "purpose_fa": "سایم سازمانی با LEEF. توجه: نسخه‌ی SaaS در ۱۴ آوریل ۲۰۲۶ پایان یافت؛ فقط داخلی.",
+      "url": "https://www.ibm.com/qradar",
+      "lab_en": "Study LEEF format; map a sample log to QRadar fields.",
+      "lab_fa": "Study LEEF format; map a sample log to QRadar fields."
+    },
+    {
+      "name": "Google Security Operations (Chronicle)",
+      "category": "SIEM",
+      "platform": "Cloud",
+      "purpose_en": "Cloud SIEM with UDM normalisation and YARA-L detection rules; fast retro-hunting over long retention.",
+      "purpose_fa": "سایم ابری با نرمال‌سازی UDM و قوانین YARA-L؛ شکار گذشته‌نگر سریع.",
+      "url": "https://cloud.google.com/security/products/security-operations",
+      "lab_en": "Write a YARA-L rule concept and map its UDM fields.",
+      "lab_fa": "Write a YARA-L rule concept and map its UDM fields."
+    },
+    {
+      "name": "Exabeam",
+      "category": "SIEM/UEBA",
+      "platform": "Cloud",
+      "purpose_en": "SIEM with UEBA behaviour analytics. LogRhythm merged into Exabeam in Jul 2024.",
+      "purpose_fa": "سایم با تحلیل رفتار UEBA. LogRhythm در ژوئیه‌ی ۲۰۲۴ با Exabeam ادغام شد.",
+      "url": "https://www.exabeam.com/",
+      "lab_en": "Study a UEBA use case: impossible travel + off-hours access.",
+      "lab_fa": "Study a UEBA use case: impossible travel + off-hours access."
+    }
+  ]
+}
