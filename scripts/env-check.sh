@@ -30,6 +30,8 @@ check "powershell (RNW tooling)" "$HOME/workspace/tools/powershell/pwsh" --versi
 check "where shim (RNW tooling)" test -x "$HOME/workspace/bin/where"
 check "flutter legacy toolchain" test -x "$HOME/workspace/tools/flutter/bin/flutter"
 check "libgtk-3-dev (legacy Linux build)" test -d /usr/include/gtk-3.0
+check "ninja (legacy Linux build)" command -v ninja
+check "clang (legacy Linux build)" command -v clang
 check "npm registry reachable" npm ping
 check "app node_modules installed" test -d "$HOME/workspace/soc-sentinel/app/node_modules"
 check "app android assets (Samim fonts)" test -f "$HOME/workspace/soc-sentinel/app/android/app/src/main/assets/fonts/Samim.ttf"
