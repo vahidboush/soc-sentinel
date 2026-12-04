@@ -73,7 +73,8 @@ jobs:
           if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
             choco install innosetup -y --no-progress
           }
-          iscc /?
+          # NOTE: do NOT run `iscc /?` here — it prints help and exits 1.
+          Write-Host "iscc: $((Get-Command iscc).Source)"
       - name: Package installer (.exe) + portable (.zip)
         shell: pwsh
         run: |
