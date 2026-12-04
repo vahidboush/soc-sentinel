@@ -75,7 +75,17 @@ Full sourced research (4 Dec 2026) lives in the research notes for this project 
 7. **Daily Threat Briefing in-app:** today's KEV additions, trending ATT&CK techniques, one detection of the day.
 8. **Real SIEM-style dark dashboard UI:** the app looks and feels like a SOC console, not a textbook.
 
-## 8. Current state (4 Dec 2026)
+## 8. The Infinite Law (قانون بی‌نهایت) — user-directed, 4 Dec 2026
+
+**Infinite development, infinite production, infinite education, and real-time collection of the whole up-to-date world — forever.**
+
+- **توسعه بی‌نهایت:** the app is never "finished". Every version adds more: more techniques, more rules, more labs, more exams, more tools.
+- **تولید بی‌نهایت:** every verified piece is produced and released — content, code, docs, scripts, releases — continuously, not in batches waiting for permission.
+- **آموزش بی‌نهایت:** teaching never stops — every new threat, technique and tool in the world becomes a lesson, in EN + FA, as soon as it is verified.
+- **جمع‌آوری لحظه‌ای دنیای به‌روز:** continuously collect the up-to-date world in real time — new MITRE ATT&CK versions, new NIST/CISA guidance, new CISA KEV entries, new DBIR/IBM reports, new SIEM/vendor changes, new exam updates, new CVEs and intrusion techniques — verify each against its authoritative source, then teach it and ship it in the next version. Never teach outdated versions as current (see §3: ATT&CK v19, NIST Rev 3).
+- This law outranks any "done" state. If a version looks complete, the next version starts from what changed in the world since.
+
+## 9. Current state (4 Dec 2026)
 
 - Repo created, v1.0.0 build in progress (Flutter scaffold + content + docs + scripts in working tree, not yet committed/released at the time this prompt was written). Deep research finished and fed into the build.
 - Next agent: read `AGENTS.md` + `docs/HANDOVER.md` + `docs/ROADMAP.md`, verify the working tree (`git status`, `flutter analyze`, `flutter test`, `flutter build linux`), finish v1.0.0, commit, push, cut GitHub release v1.0.0 with EN+FA notes and attached artifacts that actually built — then keep going to infinity, one verified version at a time.
