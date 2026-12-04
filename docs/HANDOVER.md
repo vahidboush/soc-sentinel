@@ -28,7 +28,9 @@
 
 ## Build toolchain notes (this VM — system-level, will NOT survive a VM replacement)
 - Linux build needs: `ninja-build`, `clang` (Flutter sets `CXX=clang++`), `libgtk-3-dev`. Installed 2026-12-04 via apt (forced IPv4).
+- **VM replacement wiped them:** on 2026-12-04 (v1.0.2 release) `flutter build linux` failed — `/usr/include/gtk-3.0` missing; `libgtk-3-dev` was gone while clang/ninja survived. Reinstalled the same day. After ANY VM replacement, re-check `ls /usr/include/gtk-3.0` before a Linux build and reinstall if missing.
 - `libgtk-3-dev` was blocked by a libzstd pin: installed `libzstd1` was `1.5.5+dfsg2-2build1.1+hatch2` but `libzstd-dev` requires exactly `1.5.5+dfsg2-2build1.1`. Fix used: `apt-get install --allow-downgrades libzstd1=1.5.5+dfsg2-2build1.1`, then `libgtk-3-dev` installed fine (GTK 3.24.41). Re-apply after any VM replacement.
+- **apt mirror fix — replace the FULL URI, not just the host:** `mirror.cogentco.com` is dead; the working mirror is `http://azure.archive.ubuntu.com/ubuntu`. A host-only sed leaves `azure.archive.ubuntu.com/pub/linux/ubuntu`, which has no Release file. Correct rewrite: `s|http://mirror.cogentco.com/pub/linux/ubuntu|http://azure.archive.ubuntu.com/ubuntu|g` in `/etc/apt/sources.list.d/ubuntu.sources`. Always run apt with `-o Acquire::ForceIPv4=true` (IPv6 egress broken) and cap `apt-get update` at 240s.
 - Android: Gradle wrapper download over the proxy fails with broken pipe. Workaround (per ~/TOOLS.md): `android/gradle/wrapper/gradle-wrapper.properties` points at `file:///home/hatch/workspace/tmp/gradle-9.5.0-all.zip` (230 MB, keep it — deleting it breaks Android builds). Gradle heap `-Xmx2G` in `android/gradle.properties`.
 - `JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true` is required (IPv6 egress broken).
 
