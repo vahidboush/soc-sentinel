@@ -19,7 +19,8 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 | v1.0.1 | +0.01 — small fix | CI fix (analyze exit 0) + study-guide merge + 2 rules + 4 quiz questions. |
 | v1.0.2 | +0.01 — small fix | Android build unblocked (GRADLE_USER_HOME fix, APK verified on disk) + attach rule: Linux AND APK only on round majors (first APK v2.0.0). |
 | v1.0.3 | +0.01 — small fix | Windows released immediately at the owner's order (one-off exception to the round-major rule): GitHub Actions Windows job + release workflow, single-file Inno Setup installer + portable zip attached. |
-| v1.0.4 | +0.01 — small (planned) | More simulator scenarios, more heatmap techniques, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground. |
+| v2.0.0 | **+1.0.0 — milestone (round major)** | **Complete rebuild in React Native** (user: Flutter Android "افتضاحه", Windows "اصلا خوب نیست"; chose React Native, one code Android + Windows). All-new design system, new navigation, Samim font for all FA text, same content + everything from v1 (18 branches, 20 vectors, ATT&CK v19, 24 lessons, 20 cases, 10 solutions, 66 glossary, 40 quizzes, 18 rules, 16 labs, 12 exams, 12 cheat sheets, Academy/SOC 100, simulator, heatmap, flashcards, health score). Flutter moved to `legacy/flutter-v1/` (still ships the Linux artifact). **First release with Linux zip + first APK + Windows installer/portable together.** |
+| v2.0.1 | +0.01 — small (planned) | More simulator scenarios, more heatmap techniques, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground. |
 
 ## v1.0.2 — DONE (2026-12-04)
 **Android build UNBLOCKED** (see docs/HANDOVER.md): root cause was Gradle running with the wrong user home (`/root/.gradle`, no proxy config) — `scripts/build-android.sh` now exports `GRADLE_USER_HOME="$HOME/.gradle"`. `flutter build apk --release --obfuscate --split-debug-info` verified, APK on disk. **Release policy (owner, refined same day):** Linux AND Android artifacts attach ONLY on round major versions (2.0.0, 3.0.0, …) — v1.0.2 attaches neither; first APK ships with v2.0.0. Both are still built + verified locally every version; `FORCE_LINUX=1` / `FORCE_APK=1` override once.
@@ -27,17 +28,20 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 ## v1.0.3 — DONE (2026-12-04)
 **Windows released immediately at the owner's order** (one-off exception to the round-major rule — the rule still stands for future releases). GitHub Actions `windows` job in `.github/workflows/ci.yml` verifies the Windows build on every push; `.github/workflows/release-windows.yml` builds on tag push and attaches two assets: single-file Inno Setup installer (`soc-sentinel-windows-v1.0.3-setup.exe`, owner's preference "ترجیحا تک فایل exe") + portable zip (`soc-sentinel-windows-v1.0.3-portable.zip`, owner's "پرتابلشم بذار"). User guide in `docs/WINDOWS.md`. No Linux/APK asset on v1.0.3 (round-major rule).
 
-## v1.0.4 — next (small, +0.01)
+## v2.0.0 — DONE (2026-12-04, round major)
+**Complete rebuild in React Native** (RN 0.85.3 + react-native-windows 0.85.2, TypeScript). Completely new design (dark SOC-console theme redone, fresh palette and cards, new navigation: Home/Learn/Academy/Practice/Settings), **Samim font for all Persian text**, same content as v1 plus everything carried over (Academy, SOC Simulator, ATT&CK heatmap, flashcards, health score, cheat sheets, case studies, search, bookmarks/notes, progress tracking). Flutter moved to `legacy/flutter-v1/` and still ships the Linux artifact. **First release with Linux zip + first APK + Windows installer/portable together.** CI rewritten for RN (tsc + lint + Jest + Metro bundle + Android APK + Windows RNW + legacy Linux). Standing orders added: build & test environment always warm (`scripts/env-check.sh` + scheduled check), world-class quality bar.
+
+## v2.0.1 — next (small, +0.01)
 More simulator scenarios (ransomware, BEC, insider), more heatmap techniques per tactic, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground (see docs/IDEAS.md #5).
 Incorporate the pending deep-research pack (`~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` — report.md + notes/01–04 are still skeletons as of 2026-12-04; when the researcher finishes, fold in sections 1–10): Google Chronicle, LogRhythm, ESQL examples, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Plus: more ATT&CK techniques per tactic, +4 rules, +2 labs, +10 quiz questions.
 
-## v1.0.3+ — continuous
+## v2.0.1+ — continuous
 One verified piece at a time: more techniques, rules, labs, exam questions, vectors. Grow `data/` first, UI second.
 
-## v1.1.0 — medium (+0.10)
+## v2.1.0 — medium (+0.10)
 Cloud deep-dive (AWS/Azure/GCP logging), identity attacks (Kerberos, BloodHound labs), SOAR workflows shipped as code, offline progress tracking in-app (heatmap + simulator scores saved), Log Detective (docs/IDEAS.md #6).
 
-## v2.0.0 — milestone
+## v3.0.0 — milestone
 Live log ingestion demo (local sample pipelines: Sysmon → Elastic/Wazuh in Docker), full DetectionLab-style lab automation, exam simulators with timed mode (Security+, CySA+, SC-200, Splunk Core), skill tree + XP/badges/streaks (docs/IDEAS.md #7), Daily Threat Briefing (docs/IDEAS.md #8, bundled briefing file per release — offline-first preserved).
 
 ## v3.0.0 — milestone

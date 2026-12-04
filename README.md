@@ -4,12 +4,12 @@
 > **Start here if you are the next agent or developer: [PROMPT.md](PROMPT.md) — read this first.** Then `AGENTS.md`, `docs/HANDOVER.md`, `docs/ROADMAP.md`.
 > **اینجا شروع کن: [PROMPT.md](PROMPT.md) را اول بخوان.**
 
-**SOC Sentinel by VahidBoush** — سنتینل ساک — is a bilingual (English + Persian, RTL) SOC & SIEM learning and operations app for **Windows, Linux and Android**, built with Flutter from a single codebase.
+**SOC Sentinel by VahidBoush** — سنتینل ساک — is a bilingual (English + Persian, RTL) SOC & SIEM learning and operations app for **Windows, Linux and Android**, rebuilt from scratch in **React Native** (single codebase, Android + Windows via react-native-windows) in v2.0.0. The Flutter app (v1.0.0–v1.0.3) lives on in `legacy/flutter-v1/` and still ships the Linux artifact.
 
-> Owner & author: **VahidBoush** · GitHub: [vahidboush/soc-sentinel](https://github.com/vahidboush/soc-sentinel) · Build: `SOCS-1.0.3-VahidBoush`
+> Owner & author: **VahidBoush** · GitHub: [vahidboush/soc-sentinel](https://github.com/vahidboush/soc-sentinel) · Build: `SOCS-2.0.0-VahidBoush`
 > Official builds are released only from that repo. If a copy came from anywhere else, it is unofficial.
 
-## What is inside (v1.0.0)
+## What is inside (v2.0.0)
 
 - **SOC Sentinel Academy** — 7 faculties, 4 levels, 24-week plan, teacher mode, SOC Sentinel 100 checklist, in-app completion certificate (not an accredited exam certificate)
 - **20 real case studies** (8 Iran + 12 world) with threat-actor cards and a first-decision quiz per case
@@ -24,13 +24,15 @@
 ## Quick start
 
 ```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run            # pick Windows / Linux / Android device
+cd app
+npm ci
+node scripts/sync-data.js   # copies shared assets/data/*.json into the app
+npx tsc --noEmit && npx eslint src __tests__ && npx jest
+npx react-native run-android          # Android
+npx react-native run-windows --release # Windows (on a Windows machine)
 ```
 
-Builds: `./scripts/build-linux.sh`, `./scripts/build-windows.sh`, `./scripts/build-android.sh`, or `./scripts/release.sh 1.0.0`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md).
+Builds: `./scripts/build-android.sh`, `./scripts/build-linux.sh` (legacy Flutter), `./scripts/build-windows.sh`, or `./scripts/release.sh 2.0.0`. Environment check first: `./scripts/env-check.sh`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md).
 
 ## Windows — run it
 
@@ -38,13 +40,22 @@ On Windows 11, download one file from
 [Releases](https://github.com/vahidboush/soc-sentinel/releases):
 
 - **Installer (single .exe, preferred):** `soc-sentinel-windows-vX.Y.Z-setup.exe` — double-click, it installs the app.
-- **Portable (zip):** `soc-sentinel-windows-vX.Y.Z-portable.zip` — extract anywhere, run `soc_sentinel.exe`, no install.
+- **Portable (zip):** `soc-sentinel-windows-vX.Y.Z-portable.zip` — extract anywhere, run `ComSocsentinelSocsentinel.exe`, no install.
 
 Full guide (including building from source): [docs/WINDOWS.md](docs/WINDOWS.md).
 
+## Android — run it
+
+Download `soc-sentinel-android-vX.Y.Z.apk` from
+[Releases](https://github.com/vahidboush/soc-sentinel/releases) and install it on your phone (allow install from this file once). First APK ships with v2.0.0.
+
+## Persian font — Samim
+
+All Persian text in the app uses the **Samim** font (صمیم, SIL Open Font License 1.1, by Saber Rastikerdar — source: https://github.com/rastikerdar/samim-font, v4.0.5). Font files live in `app/assets/fonts/` with the licence text. English/Latin text keeps a clean Latin font; ATT&CK technique names/IDs stay Latin script.
+
 ## Content is data, not code
 
-All learning content lives in `assets/data/*.json` (20 files — see [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md), [docs/ACADEMY.md](docs/ACADEMY.md), [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md), [docs/SOLUTIONS.md](docs/SOLUTIONS.md)). Ideas invented for the app live in [docs/IDEAS.md](docs/IDEAS.md) — 100 ideas by Muse (parent agent). The app loads it at runtime and verifies the VahidBoush watermark in every file. Add content by editing JSON + tests — no Dart change needed for most additions.
+All learning content lives in `assets/data/*.json` (20 files — see [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md), [docs/ACADEMY.md](docs/ACADEMY.md), [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md), [docs/SOLUTIONS.md](docs/SOLUTIONS.md)). Ideas invented for the app live in [docs/IDEAS.md](docs/IDEAS.md) — 100 ideas by Muse (parent agent). The app loads it at runtime and verifies the VahidBoush watermark in every file. Add content by editing JSON + tests — no TypeScript change needed for most additions.
 
 ## Versioning (continuous, to infinity)
 

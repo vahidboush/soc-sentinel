@@ -1,0 +1,209 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "tactics": [
+    {
+      "name_en": "Reconnaissance",
+      "name_fa": "شناسایی",
+      "desc_en": "Gathering information about a target.",
+      "desc_fa": "جمع‌آوری اطلاعات درباره‌ی هدف.",
+      "techniques": [
+        "T1595 Active Scanning",
+        "T1592 Gather Victim Host Information",
+        "T1590 Gather Victim Network Information"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Resource Development",
+      "name_fa": "توسعه‌ی منابع",
+      "desc_en": "Setting up infrastructure and accounts.",
+      "desc_fa": "آماده‌سازی زیرساخت و حساب‌ها.",
+      "techniques": [
+        "T1588 Obtain Capabilities",
+        "T1587 Develop Capabilities",
+        "T1583 Acquire Infrastructure"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Initial Access",
+      "name_fa": "دسترسی اولیه",
+      "desc_en": "First foothold in the network.",
+      "desc_fa": "نخستین جای پا در شبکه.",
+      "techniques": [
+        "T1566 Phishing",
+        "T1190 Exploit Public-Facing App",
+        "T1078 Valid Accounts",
+        "T1133 External Remote Services",
+        "T1195 Supply Chain Compromise"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Execution",
+      "name_fa": "اجرا",
+      "desc_en": "Running malicious code.",
+      "desc_fa": "اجرای کد مخرب.",
+      "techniques": [
+        "T1059 Command & Scripting",
+        "T1204 User Execution",
+        "T1053 Scheduled Task"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Persistence",
+      "name_fa": "ماندگاری",
+      "desc_en": "Staying after reboot or logout.",
+      "desc_fa": "ماندن پس از ری‌استارت یا خروج.",
+      "techniques": [
+        "T1053 Scheduled Task",
+        "T1547 Boot/Logon Autostart",
+        "T1136 Create Account"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Privilege Escalation",
+      "name_fa": "افزایش دسترسی",
+      "desc_en": "Gaining higher permissions.",
+      "desc_fa": "به دست آوردن دسترسی بالاتر.",
+      "techniques": [
+        "T1068 Exploitation for Privilege Escalation",
+        "T1055 Process Injection",
+        "T1548 Abuse Elevation Control"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Stealth",
+      "name_fa": "پنهان‌کاری",
+      "desc_en": "Hiding presence and activity from defenders (v19: split from retired Defense Evasion).",
+      "desc_fa": "پنهان کردن حضور و فعالیت از مدافعان (نسخه‌ی ۱۹: جدا شده از «گریز از دفاع» بازنشسته).",
+      "techniques": [
+        "T1027 Obfuscated Files",
+        "T1070 Indicator Removal",
+        "T1685 (remapped from T1562)"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Defense Impairment",
+      "name_fa": "تضعیف دفاع",
+      "desc_en": "Disabling or degrading defenses such as EDR, logging and security tools (v19: split from retired Defense Evasion).",
+      "desc_fa": "غیرفعال یا تضعیف کردن دفاع‌ها مانند EDR، لاگ و ابزار امنیتی (نسخه‌ی ۱۹).",
+      "techniques": [
+        "T1562 Impair Defenses (see T1685 remap note)",
+        "T1070.001 Clear Logs",
+        "T1562.001 Disable Security Tools"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Credential Access",
+      "name_fa": "دسترسی به اعتبارنامه",
+      "desc_en": "Stealing passwords and tokens.",
+      "desc_fa": "سرقت رمز و توکن.",
+      "techniques": [
+        "T1003 OS Credential Dumping",
+        "T1110 Brute Force",
+        "T1555 Credentials from Password Stores"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Discovery",
+      "name_fa": "کشف",
+      "desc_en": "Learning the environment.",
+      "desc_fa": "شناخت محیط.",
+      "techniques": [
+        "T1083 File & Directory Discovery",
+        "T1018 Remote System Discovery",
+        "T1046 Network Service Discovery"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Lateral Movement",
+      "name_fa": "حرکت جانبی",
+      "desc_en": "Moving between hosts.",
+      "desc_fa": "حرکت بین میزبان‌ها.",
+      "techniques": [
+        "T1021 Remote Services",
+        "T1570 Lateral Tool Transfer",
+        "T1080 Taint Shared Content"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Collection",
+      "name_fa": "جمع‌آوری",
+      "desc_en": "Gathering data of interest.",
+      "desc_fa": "جمع‌آوری داده‌ی مورد نظر.",
+      "techniques": [
+        "T1005 Data from Local System",
+        "T1039 Data from Network Shared Drive",
+        "T1119 Automated Collection"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Command and Control",
+      "name_fa": "فرمان و کنترل",
+      "desc_en": "Communicating with compromised systems.",
+      "desc_fa": "ارتباط با سیستم‌های آلوده.",
+      "techniques": [
+        "T1071 Application Layer Protocol",
+        "T1105 Ingress Tool Transfer",
+        "T1573 Encrypted Channel"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Exfiltration",
+      "name_fa": "خروج داده",
+      "desc_en": "Taking data out.",
+      "desc_fa": "خارج کردن داده.",
+      "techniques": [
+        "T1048 Exfiltration Over Alternative Protocol",
+        "T1041 Exfiltration Over C2",
+        "T1020 Automated Exfiltration"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Impact",
+      "name_fa": "تاثیر",
+      "desc_en": "Disrupting or destroying.",
+      "desc_fa": "اختلال یا تخریب.",
+      "techniques": [
+        "T1486 Data Encrypted for Impact",
+        "T1499 Endpoint DoS",
+        "T1529 System Shutdown/Reboot"
+      ],
+      "status": "v19-current"
+    },
+    {
+      "name_en": "Defense Evasion",
+      "name_fa": "گریز از دفاع",
+      "desc_en": "Avoiding detection. [HISTORY: retired in ATT&CK v19; see Stealth and Defense Impairment.]",
+      "desc_fa": "گریز از شناسایی. [تاریخچه: در نسخه‌ی ۱۹ بازنشسته شد؛ ببینید پنهان‌کاری و تضعیف دفاع.]",
+      "techniques": [
+        "T1027 Obfuscated Files",
+        "T1070 Indicator Removal",
+        "T1562 Impair Defenses"
+      ],
+      "status": "v18-history-retired-in-v19"
+    }
+  ],
+  "version_note_en": "Teach v19 first. Defense Evasion was retired in v19 and split into Stealth (TA0005) and Defense Impairment (TA0112); old T1562 content remaps to T1685. The old 14-tactic v18 is labelled history only.",
+  "version_note_fa": "اول نسخه‌ی ۱۹ را آموزش بده. «گریز از دفاع» در نسخه‌ی ۱۹ بازنشسته و به «پنهان‌کاری» (TA0005) و «تضعیف دفاع» (TA0112) تقسیم شد؛ محتوای قدیمی T1562 به T1685 نگاشت می‌شود. نسخه‌ی ۱۸ با ۱۴ تاکتیک فقط تاریخچه است.",
+  "attck_version": "ATT&CK v19 (2026-04-28)"
+}

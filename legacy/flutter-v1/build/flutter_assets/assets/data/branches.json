@@ -1,0 +1,369 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "branches": [
+    {
+      "id": "soc-operations",
+      "title_en": "SOC Operations & Tiers",
+      "title_fa": "عملیات مرکز امنیت و سطوح تحلیلگر",
+      "desc_en": "Tier 1 triage, Tier 2 investigation, Tier 3 hunting/engineering; SOC models (in-house, MSSP, hybrid, SOC-as-a-Service, fusion); shifts, SLAs, queues, metrics (MTTD/MTTA/MTTR, dwell time, false-positive rate, ATT&CK coverage).",
+      "desc_fa": "تریاژ سطح ۱، تحقیق سطح ۲، شکار و مهندسی سطح ۳؛ مدل‌های ساک (داخلی، MSSP، هیبریدی، SOCaaS، فیوژن)؛ شیفت، SLA و معیارها (MTTD/MTTA/MTTR، زمان ماندگاری، نرخ مثبت کاذب، پوشش مایتر).",
+      "tools": [
+        "TheHive",
+        "Shuffle",
+        "ServiceNow SecOps"
+      ],
+      "official_links": [
+        "https://www.sans.org/white-papers/"
+      ],
+      "exam_mapping": "CompTIA CySA+",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "siem-engineering",
+      "title_en": "SIEM Engineering",
+      "title_fa": "مهندسی سایم",
+      "desc_en": "Architecture, ingestion, parsing, normalisation (CIM/ECS), correlation, storage, tuning, health.",
+      "desc_fa": "معماری، دریافت لاگ، پارس، نرمال‌سازی، همبستگی، ذخیره‌سازی و تیونینگ.",
+      "tools": [
+        "Splunk",
+        "Elastic Security",
+        "Microsoft Sentinel",
+        "IBM QRadar",
+        "Wazuh"
+      ],
+      "official_links": [
+        "https://www.splunk.com/",
+        "https://www.elastic.co/security",
+        "https://learn.microsoft.com/en-us/azure/sentinel/"
+      ],
+      "exam_mapping": "SC-200 / Splunk Core",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "detection-engineering",
+      "title_en": "Detection Engineering",
+      "title_fa": "مهندسی تشخیص",
+      "desc_en": "Sigma, YARA, Snort/Suricata rules; detection-as-code, testing with Atomic Red Team, false-positive tuning.",
+      "desc_fa": "قوانین سیگما، یارا، اسنورت/سوریکاتا؛ تشخیص به‌صورت کد و تست با Atomic Red Team.",
+      "tools": [
+        "Sigma",
+        "YARA",
+        "Suricata",
+        "Snort",
+        "Atomic Red Team"
+      ],
+      "official_links": [
+        "https://github.com/SigmaHQ/sigma",
+        "https://github.com/YARA-Rules/rules",
+        "https://suricata.io/"
+      ],
+      "exam_mapping": "CySA+ / GCIA",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "threat-hunting",
+      "title_en": "Threat Hunting",
+      "title_fa": "شکار تهدید",
+      "desc_en": "Hypothesis-driven hunting, MITRE ATT&CK mapping, baselining, anomaly hunting, hunt reports.",
+      "desc_fa": "شکار فرضیه‌محور، نگاشت مایتر، خط مبنا، شکار ناهنجاری و گزارش شکار.",
+      "tools": [
+        "Velociraptor",
+        "Sysmon",
+        "Elastic",
+        "Sigma"
+      ],
+      "official_links": [
+        "https://attack.mitre.org/",
+        "https://github.com/redcanaryco/atomic-red-team"
+      ],
+      "exam_mapping": "GCIA / GCTI",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "threat-intel",
+      "title_en": "Threat Intelligence (CTI)",
+      "title_fa": "اطلاعات تهدید",
+      "desc_en": "Intel cycle, Diamond Model, Kill Chain, IOCs/TTPs, STIX/TAXII, OSINT, intel reports.",
+      "desc_fa": "چرخه‌ی اطلاعات، مدل الماس، زنجیره‌ی کشتار، IOC/TTP، STIX/TAXII و اوسینت.",
+      "tools": [
+        "MISP",
+        "OpenCTI",
+        "AlienVault OTX"
+      ],
+      "official_links": [
+        "https://attack.mitre.org/",
+        "https://www.misp-project.org/"
+      ],
+      "exam_mapping": "GCTI / CySA+",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "incident-response-dfir",
+      "title_en": "Incident Response & DFIR",
+      "title_fa": "پاسخ به حادثه و فارنزیک",
+      "desc_en": "NIST SP 800-61 phases, containment/eradication/recovery, memory & disk forensics, chain of custody.",
+      "desc_fa": "مراحل NIST، مهار/پاک‌سازی/بازیابی، فارنزیک حافظه و دیسک، زنجیره‌ی نگهداری.",
+      "tools": [
+        "Volatility",
+        "Autopsy",
+        "FTK Imager",
+        "KAPE"
+      ],
+      "official_links": [
+        "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      ],
+      "exam_mapping": "GCIH / GCFE",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "malware-analysis",
+      "title_en": "Malware Analysis Basics",
+      "title_fa": "تحلیل بدافزار (مقدماتی)",
+      "desc_en": "Static vs dynamic analysis, sandboxing, strings/PE headers, behavioural indicators; safety rules — never run on a host machine.",
+      "desc_fa": "تحلیل ایستا و پویا، سندباکس، هدر PE؛ هرگز روی سیستم اصلی اجرا نکنید.",
+      "tools": [
+        "REMnux",
+        "Flare VM",
+        "Cuckoo Sandbox",
+        "Ghidra"
+      ],
+      "official_links": [
+        "https://remnux.org/",
+        "https://ghidra-sre.org/"
+      ],
+      "exam_mapping": "GREM (advanced, v1.1)",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "network-security",
+      "title_en": "Network Security",
+      "title_fa": "امنیت شبکه",
+      "desc_en": "Firewalls, IDS/IPS, segmentation, Zeek/Suricata, NetFlow, DNS/HTTP analysis, VPNs.",
+      "desc_fa": "فایروال، IDS/IPS، سگمنتیشن، Zeek، نت‌فلو و تحلیل DNS/HTTP.",
+      "tools": [
+        "Zeek",
+        "Suricata",
+        "Wireshark",
+        "pfSense"
+      ],
+      "official_links": [
+        "https://zeek.org/",
+        "https://www.wireshark.org/"
+      ],
+      "exam_mapping": "GCIA / Security+",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "endpoint-edr-xdr",
+      "title_en": "Endpoint Security (EDR/XDR)",
+      "title_fa": "امنیت نقطه‌ی پایانی (EDR/XDR)",
+      "desc_en": "EDR telemetry, Sysmon, process trees, XDR correlation across endpoint/email/cloud.",
+      "desc_fa": "تل‌متری EDR، Sysmon، درخت پردازش و همبستگی XDR.",
+      "tools": [
+        "Sysmon",
+        "Microsoft Defender",
+        "CrowdStrike",
+        "Wazuh"
+      ],
+      "official_links": [
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      ],
+      "exam_mapping": "SC-200 / CySA+",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "cloud-security",
+      "title_en": "Cloud Security",
+      "title_fa": "امنیت ابری",
+      "desc_en": "Cloud logs (CloudTrail/Azure Activity), CSPM, identity in cloud, containers/K8s basics.",
+      "desc_fa": "لاگ‌های ابری، CSPM، هویت ابری و مبانی کانتینر/کوبرنتیز.",
+      "tools": [
+        "Microsoft Sentinel",
+        "AWS CloudTrail",
+        "Wiz",
+        "Prowler"
+      ],
+      "official_links": [
+        "https://learn.microsoft.com/en-us/azure/sentinel/"
+      ],
+      "exam_mapping": "SC-200 / CCSP (v1.1)",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "log-management",
+      "title_en": "Log Management & Parsing",
+      "title_fa": "مدیریت و پارس لاگ",
+      "desc_en": "Windows Event, syslog, JSON, CEF, LEEF, ECS/CIM; parsing, enrichment, retention.",
+      "desc_fa": "ایونت ویندوز، syslog، JSON، CEF/LEEF و پارس و غنی‌سازی لاگ.",
+      "tools": [
+        "Syslog-ng",
+        "rsyslog",
+        "Logstash",
+        "Vector"
+      ],
+      "official_links": [
+        "https://www.elastic.co/guide/en/ecs/current/index.html"
+      ],
+      "exam_mapping": "CySA+ / Splunk",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "soar-automation",
+      "title_en": "SOAR & Automation",
+      "title_fa": "اتوماسیون SOAR",
+      "desc_en": "Playbook automation, enrichment, containment actions, Python/PowerShell for SOC, API integrations.",
+      "desc_fa": "اتوماسیون پلی‌بوک، غنی‌سازی، اقدام مهار و پایتون/پاورشل برای ساک.",
+      "tools": [
+        "Shuffle",
+        "Splunk SOAR",
+        "Microsoft Sentinel automation"
+      ],
+      "official_links": [
+        "https://github.com/Shuffle/Shuffle"
+      ],
+      "exam_mapping": "CySA+ / SC-200",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "vulnerability-management",
+      "title_en": "Vulnerability Management",
+      "title_fa": "مدیریت آسیب‌پذیری",
+      "desc_en": "Scanning, CVSS, prioritisation, patching workflow, exposure management.",
+      "desc_fa": "اسکن، CVSS، اولویت‌بندی و چرخه‌ی وصله.",
+      "tools": [
+        "Nessus",
+        "OpenVAS",
+        "Qualys"
+      ],
+      "official_links": [
+        "https://www.first.org/cvss/",
+        "https://nvd.nist.gov/"
+      ],
+      "exam_mapping": "CySA+ / Security+",
+      "status": "v1-complete",
+      "coverage_en": "v1 status: v1-complete",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-complete"
+    },
+    {
+      "id": "compliance-governance",
+      "title_en": "Compliance & Governance",
+      "title_fa": "انطباق و حکمرانی",
+      "desc_en": "NIST CSF, ISO 27001, CIS Controls, audit evidence, policies, risk registers.",
+      "desc_fa": "چارچوب NIST، ایزو ۲۷۰۰۱، کنترل‌های CIS و مستندات ممیزی.",
+      "tools": [
+        "CIS Controls",
+        "NIST CSF"
+      ],
+      "official_links": [
+        "https://www.nist.gov/cyberframework",
+        "https://www.cisecurity.org/controls"
+      ],
+      "exam_mapping": "Security+ / CISM (v1.1)",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "identity-access",
+      "title_en": "Identity & Access (IAM)",
+      "title_fa": "هویت و دسترسی",
+      "desc_en": "AD/Azure AD, MFA, PAM, Kerberos attacks, conditional access, least privilege.",
+      "desc_fa": "اکتیودایرکتوری، MFA، PAM، حملات کربروس و حداقل دسترسی.",
+      "tools": [
+        "BloodHound",
+        "ADManager Plus"
+      ],
+      "official_links": [
+        "https://learn.microsoft.com/en-us/entra/identity/"
+      ],
+      "exam_mapping": "SC-200 / Security+",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "web-app-security",
+      "title_en": "Web & Application Security",
+      "title_fa": "امنیت وب و اپلیکیشن",
+      "desc_en": "OWASP Top 10, WAF logs, SQLi/XSS detection in SIEM, API abuse.",
+      "desc_fa": "اواسپ تاپ ۱۰، لاگ WAF و تشخیص SQLi/XSS در سایم.",
+      "tools": [
+        "OWASP ZAP",
+        "ModSecurity"
+      ],
+      "official_links": [
+        "https://owasp.org/www-project-top-ten/"
+      ],
+      "exam_mapping": "Security+ / CEH (v1.1)",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "cryptography-pki",
+      "title_en": "Cryptography & PKI",
+      "title_fa": "رمزنگاری و PKI",
+      "desc_en": "TLS, certificates, hashing, encryption at rest/in transit, key management.",
+      "desc_fa": "TLS، گواهی، هش، رمزنگاری و مدیریت کلید.",
+      "tools": [
+        "OpenSSL"
+      ],
+      "official_links": [
+        "https://csrc.nist.gov/"
+      ],
+      "exam_mapping": "Security+",
+      "status": "v1-intro",
+      "coverage_en": "v1 status: v1-intro",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-intro"
+    },
+    {
+      "id": "ot-iot-security",
+      "title_en": "OT / IoT Awareness",
+      "title_fa": "آگاهی OT و IoT",
+      "desc_en": "ICS/SCADA basics, IoT telemetry risks, segmentation for OT; awareness level in v1.",
+      "desc_fa": "مبانی ICS/SCADA و ریسک IoT؛ در نسخه‌ی ۱ در سطح آگاهی.",
+      "tools": [
+        "Claroty (docs)",
+        "Nozomi (docs)"
+      ],
+      "official_links": [
+        "https://www.cisa.gov/topics/industrial-control-systems"
+      ],
+      "exam_mapping": "GICSP (v1.2)",
+      "status": "v1-planned",
+      "coverage_en": "v1 status: v1-planned",
+      "coverage_fa": "وضعیت نسخه‌ی ۱: v1-planned"
+    }
+  ]
+}

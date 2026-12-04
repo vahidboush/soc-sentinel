@@ -1,0 +1,675 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "disclaimer_en": "Public case studies only. No leaked personal data, no credentials, no instructions to reproduce attacks. Attributions are as publicly reported and flagged where unproven.",
+  "disclaimer_fa": "فقط مطالعات موردی عمومی. بدون داده‌ی لو رفته‌ی شخصی، بدون اعتبارنامه و بدون آموزش بازتولید حمله. انتساب‌ها طبق گزارش‌های عمومی است و موارد اثبات‌نشده مشخص شده‌اند.",
+  "cases": [
+    {
+      "id": "ir-stuxnet",
+      "title_en": "Stuxnet — Natanz",
+      "title_fa": "استاکس‌نت — نطنز",
+      "year": 2010,
+      "victim_en": "Natanz nuclear facility (Iran)",
+      "attacker_en": "Unattributed publicly; widely reported as a state operation",
+      "attribution": "alleged — not proven in court",
+      "vector_en": "USB-delivered worm targeting Siemens SCADA",
+      "vector_fa": "USB-delivered worm targeting Siemens SCADA",
+      "attck": "T1091,T1200,T0800",
+      "impact_en": "About 1,000 centrifuges reported damaged; the founding OT/ICS case study.",
+      "impact_fa": "About 1,000 centrifuges reported damaged; the founding OT/ICS case study.",
+      "lesson_en": "Air-gaps do not stop USB-borne malware. OT needs its own monitoring, allowlisting and USB control — IT SOC thinking must extend to industrial systems.",
+      "lesson_fa": "Air-gaps do not stop USB-borne malware. OT needs its own monitoring, allowlisting and USB control — IT SOC thinking must extend to industrial systems.",
+      "prevention_en": "USB allowlisting, OT network segmentation, SCADA allowlisting, OT-specific monitoring.",
+      "prevention_fa": "USB allowlisting, OT network segmentation, SCADA allowlisting, OT-specific monitoring.",
+      "first_q_en": "A USB stick is found plugged into an engineering workstation. What do you do first?",
+      "first_q_fa": "A USB stick is found plugged into an engineering workstation. What do you do first?",
+      "first_options_en": [
+        "Isolate the workstation and preserve it for forensics",
+        "Format it immediately",
+        "Plug it into another PC to check"
+      ],
+      "first_options_fa": [
+        "Isolate the workstation and preserve it for forensics",
+        "Format it immediately",
+        "Plug it into another PC to check"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-cards-2019",
+      "title_en": "15 million bank cards leaked",
+      "title_fa": "نشت ۱۵ میلیون کارت بانکی",
+      "year": 2019,
+      "victim_en": "Mellat, Tejarat, Sarmayeh banks (Iran)",
+      "attacker_en": "Unknown",
+      "attribution": "unattributed",
+      "vector_en": "Card data leaked and distributed via Telegram",
+      "vector_fa": "Card data leaked and distributed via Telegram",
+      "attck": "T1078,T1048",
+      "impact_en": "Card details of about 15 million customers exposed.",
+      "impact_fa": "Card details of about 15 million customers exposed.",
+      "lesson_en": "Detection must cover data leaving through messaging/social channels, not just email. DLP and egress monitoring matter for banks.",
+      "lesson_fa": "Detection must cover data leaving through messaging/social channels, not just email. DLP and egress monitoring matter for banks.",
+      "prevention_en": "DLP on card data, egress monitoring, card reissue process, customer notification plan.",
+      "prevention_fa": "DLP on card data, egress monitoring, card reissue process, customer notification plan.",
+      "first_q_en": "Card data appears on Telegram. What is the SOC's first job?",
+      "first_q_fa": "Card data appears on Telegram. What is the SOC's first job?",
+      "first_options_en": [
+        "Scope what data left and contain the source",
+        "Delete the Telegram channel yourself",
+        "Wait for customers to complain"
+      ],
+      "first_options_fa": [
+        "Scope what data left and contain the source",
+        "Delete the Telegram channel yourself",
+        "Wait for customers to complain"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-rail-2021",
+      "title_en": "Railways — MeteorExpress wiper",
+      "title_fa": "راه‌آهن — وایپر MeteorExpress",
+      "year": 2021,
+      "victim_en": "Iranian railways",
+      "attacker_en": "Predatory Sparrow (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Wiper malware disrupting railway systems",
+      "vector_fa": "Wiper malware disrupting railway systems",
+      "attck": "T1485,T1566",
+      "impact_en": "Train services disrupted; wiper destroyed systems rather than encrypting for ransom.",
+      "impact_fa": "Train services disrupted; wiper destroyed systems rather than encrypting for ransom.",
+      "lesson_en": "Wipers look like ransomware until they are not: assume destruction, prioritise backups and rebuild over negotiation.",
+      "lesson_fa": "Wipers look like ransomware until they are not: assume destruction, prioritise backups and rebuild over negotiation.",
+      "prevention_en": "Offline tested backups, network segmentation of OT/IT, wiper-specific playbooks.",
+      "prevention_fa": "Offline tested backups, network segmentation of OT/IT, wiper-specific playbooks.",
+      "first_q_en": "Systems are being wiped, not encrypted. What changes?",
+      "first_q_fa": "Systems are being wiped, not encrypted. What changes?",
+      "first_options_en": [
+        "Switch to rebuild-from-backup; do not negotiate",
+        "Pay the ransom quickly",
+        "Reboot everything"
+      ],
+      "first_options_fa": [
+        "Switch to rebuild-from-backup; do not negotiate",
+        "Pay the ransom quickly",
+        "Reboot everything"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-fuel-2021",
+      "title_en": "Fuel stations cyberattack",
+      "title_fa": "حمله به جایگاه‌های سوخت",
+      "year": 2021,
+      "victim_en": "About 4,300 fuel stations (Iran)",
+      "attacker_en": "Predatory Sparrow (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Attack on fuel distribution systems",
+      "vector_fa": "Attack on fuel distribution systems",
+      "attck": "T1485,T1190",
+      "impact_en": "Fuel distribution disrupted across about 4,300 stations.",
+      "impact_fa": "Fuel distribution disrupted across about 4,300 stations.",
+      "lesson_en": "Critical infrastructure needs manual fallback procedures — when systems die, paper and phones must keep fuel moving.",
+      "lesson_fa": "Critical infrastructure needs manual fallback procedures — when systems die, paper and phones must keep fuel moving.",
+      "prevention_en": "Manual fallback procedures, OT segmentation, offline backups, incident comms plan.",
+      "prevention_fa": "Manual fallback procedures, OT segmentation, offline backups, incident comms plan.",
+      "first_q_en": "Fuel pumps stop nationwide. What does the SOC do first?",
+      "first_q_fa": "Fuel pumps stop nationwide. What does the SOC do first?",
+      "first_options_en": [
+        "Confirm scope, isolate affected systems, trigger manual fallback",
+        "Blame the stations",
+        "Turn everything off"
+      ],
+      "first_options_fa": [
+        "Confirm scope, isolate affected systems, trigger manual fallback",
+        "Blame the stations",
+        "Turn everything off"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-steel-2022",
+      "title_en": "Steel plants attack",
+      "title_fa": "حمله به کارخانه‌های فولاد",
+      "year": 2022,
+      "victim_en": "Iranian steel plants",
+      "attacker_en": "Predatory Sparrow (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Cyberattack on steel production systems",
+      "vector_fa": "Cyberattack on steel production systems",
+      "attck": "T1485,T1190",
+      "impact_en": "Steel production disrupted; safety-critical OT targeted.",
+      "impact_fa": "Steel production disrupted; safety-critical OT targeted.",
+      "lesson_en": "OT attacks can threaten physical safety, not just data. Safety interlocks must be independent of the network.",
+      "lesson_fa": "OT attacks can threaten physical safety, not just data. Safety interlocks must be independent of the network.",
+      "prevention_en": "Independent safety systems, OT segmentation, physical safety reviews.",
+      "prevention_fa": "Independent safety systems, OT segmentation, physical safety reviews.",
+      "first_q_en": "An OT attack threatens physical safety. Who leads the response?",
+      "first_q_fa": "An OT attack threatens physical safety. Who leads the response?",
+      "first_options_en": [
+        "Joint IT/OT/safety command — safety first",
+        "IT alone",
+        "Nobody — wait it out"
+      ],
+      "first_options_fa": [
+        "Joint IT/OT/safety command — safety first",
+        "IT alone",
+        "Nobody — wait it out"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-fuel-2023",
+      "title_en": "Fuel stations — second wave",
+      "title_fa": "جایگاه‌های سوخت — موج دوم",
+      "year": 2023,
+      "victim_en": "About 70% of fuel stations (Iran)",
+      "attacker_en": "Predatory Sparrow (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Second large-scale fuel distribution attack",
+      "vector_fa": "Second large-scale fuel distribution attack",
+      "attck": "T1485,T1190",
+      "impact_en": "About 70% of stations affected — repeat attacks exploit the same gaps if fixes are not completed.",
+      "impact_fa": "About 70% of stations affected — repeat attacks exploit the same gaps if fixes are not completed.",
+      "lesson_en": "After an incident, closing the actions matters more than the report. Re-attack of the same gap is the test of whether the fix landed.",
+      "lesson_fa": "After an incident, closing the actions matters more than the report. Re-attack of the same gap is the test of whether the fix landed.",
+      "prevention_en": "Track post-incident actions to closure; re-test the same vector; tabletop the repeat scenario.",
+      "prevention_fa": "Track post-incident actions to closure; re-test the same vector; tabletop the repeat scenario.",
+      "first_q_en": "The same vector hits again a year later. What failed?",
+      "first_q_fa": "The same vector hits again a year later. What failed?",
+      "first_options_en": [
+        "Post-incident actions were not closed/verified",
+        "The attackers got luckier",
+        "Nothing — repeats are unavoidable"
+      ],
+      "first_options_fa": [
+        "Post-incident actions were not closed/verified",
+        "The attackers got luckier",
+        "Nothing — repeats are unavoidable"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-irleaks-2024",
+      "title_en": "IRLeaks — Iranian banks",
+      "title_fa": "آی‌آرلیکس — بانک‌های ایران",
+      "year": 2024,
+      "victim_en": "Up to 20 of 29 Iranian banks, millions of customers",
+      "attacker_en": "IRLeaks (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Supply chain: via vendor Tosan",
+      "vector_fa": "Supply chain: via vendor Tosan",
+      "attck": "T1195,T1078",
+      "impact_en": "Data of millions of customers; reported $10m crypto ransom demand.",
+      "impact_fa": "Data of millions of customers; reported $10m crypto ransom demand.",
+      "lesson_en": "One vendor can be the front door to a whole sector. Third-party risk is a SOC problem, not just a procurement problem.",
+      "lesson_fa": "One vendor can be the front door to a whole sector. Third-party risk is a SOC problem, not just a procurement problem.",
+      "prevention_en": "Vendor access reviews, separate vendor accounts, monitoring of vendor activity, sector-wide intel sharing.",
+      "prevention_fa": "Vendor access reviews, separate vendor accounts, monitoring of vendor activity, sector-wide intel sharing.",
+      "first_q_en": "A vendor is breached and serves many banks. What is the sector's first move?",
+      "first_q_fa": "A vendor is breached and serves many banks. What is the sector's first move?",
+      "first_options_en": [
+        "Suspend vendor access everywhere and scope its activity",
+        "Wait for the vendor's statement",
+        "Keep using the vendor normally"
+      ],
+      "first_options_fa": [
+        "Suspend vendor access everywhere and scope its activity",
+        "Wait for the vendor's statement",
+        "Keep using the vendor normally"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "ir-banks-2025-26",
+      "title_en": "Bank attacks 2025–2026",
+      "title_fa": "حملات بانکی ۲۰۲۵–۲۰۲۶",
+      "year": 2025,
+      "victim_en": "Bank Sepah (Jun 2025, ATMs down); Melli/Tejarat/Saderat/Export Development Bank (Jun 2026, shared comms infra)",
+      "attacker_en": "Publicly reported as cyberattacks; attribution varies",
+      "attribution": "alleged — varies by incident",
+      "vector_en": "Attacks on banking infrastructure and shared communications",
+      "vector_fa": "Attacks on banking infrastructure and shared communications",
+      "attck": "T1485,T1190,T1499",
+      "impact_en": "ATMs down; shared communications infrastructure hit across several banks.",
+      "impact_fa": "ATMs down; shared communications infrastructure hit across several banks.",
+      "lesson_en": "Shared infrastructure is a single point of failure for a whole sector. Banks need independent fallback comms.",
+      "lesson_fa": "Shared infrastructure is a single point of failure for a whole sector. Banks need independent fallback comms.",
+      "prevention_en": "Independent fallback communications, sector incident coordination, ATM fallback procedures.",
+      "prevention_fa": "Independent fallback communications, sector incident coordination, ATM fallback procedures.",
+      "first_q_en": "Several banks lose shared comms at once. What matters most?",
+      "first_q_fa": "Several banks lose shared comms at once. What matters most?",
+      "first_options_en": [
+        "Fallback communications + coordinated sector response",
+        "Each bank acting alone in silence",
+        "Waiting for the network to return"
+      ],
+      "first_options_fa": [
+        "Fallback communications + coordinated sector response",
+        "Each bank acting alone in silence",
+        "Waiting for the network to return"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-yahoo",
+      "title_en": "Yahoo — 3 billion accounts",
+      "title_fa": "یاهو — ۳ میلیارد حساب",
+      "year": 2013,
+      "victim_en": "Yahoo",
+      "attacker_en": "State-sponsored actors (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Stolen credentials / forged cookies",
+      "vector_fa": "Stolen credentials / forged cookies",
+      "attck": "T1078,T1555",
+      "impact_en": "All 3 billion accounts affected — the largest breach by accounts.",
+      "impact_fa": "All 3 billion accounts affected — the largest breach by accounts.",
+      "lesson_en": "Breach scope grows as investigation continues: never announce a final number early. Cookie/session theft bypasses passwords entirely.",
+      "lesson_fa": "Breach scope grows as investigation continues: never announce a final number early. Cookie/session theft bypasses passwords entirely.",
+      "prevention_en": "Session revocation, MFA, cookie security, breach-scope discipline.",
+      "prevention_fa": "Session revocation, MFA, cookie security, breach-scope discipline.",
+      "first_q_en": "You learn session cookies were stolen. What is the first containment?",
+      "first_q_fa": "You learn session cookies were stolen. What is the first containment?",
+      "first_options_en": [
+        "Revoke all sessions and force re-authentication",
+        "Change the homepage",
+        "Email users next month"
+      ],
+      "first_options_fa": [
+        "Revoke all sessions and force re-authentication",
+        "Change the homepage",
+        "Email users next month"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-equifax",
+      "title_en": "Equifax — 147 million",
+      "title_fa": "اکویفکس — ۱۴۷ میلیون",
+      "year": 2017,
+      "victim_en": "Equifax (US credit bureau)",
+      "attacker_en": "Unknown intruders",
+      "attribution": "unattributed",
+      "vector_en": "Unpatched Apache Struts CVE-2017-5638",
+      "vector_fa": "Unpatched Apache Struts CVE-2017-5638",
+      "attck": "T1190",
+      "impact_en": "147 million people affected; a known patch was not applied in time.",
+      "impact_fa": "147 million people affected; a known patch was not applied in time.",
+      "lesson_en": "Patching is a SOC metric, not an IT chore. One unpatched internet-facing flaw was the whole breach.",
+      "lesson_fa": "Patching is a SOC metric, not an IT chore. One unpatched internet-facing flaw was the whole breach.",
+      "prevention_en": "KEV-priority patching with deadlines, internet-facing asset inventory, patch verification.",
+      "prevention_fa": "KEV-priority patching with deadlines, internet-facing asset inventory, patch verification.",
+      "first_q_en": "A critical CVE is published for your public-facing app. What first?",
+      "first_q_fa": "A critical CVE is published for your public-facing app. What first?",
+      "first_options_en": [
+        "Patch within the KEV deadline and verify it",
+        "Add it to next quarter's list",
+        "Ignore it — no exploit seen yet"
+      ],
+      "first_options_fa": [
+        "Patch within the KEV deadline and verify it",
+        "Add it to next quarter's list",
+        "Ignore it — no exploit seen yet"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-solarwinds",
+      "title_en": "SolarWinds supply chain",
+      "title_fa": "سولاروینز — زنجیره‌ی تامین",
+      "year": 2020,
+      "victim_en": "About 18,000 organisations",
+      "attacker_en": "APT29 / SVR (as publicly attributed by US government)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Trojanised software update",
+      "vector_fa": "Trojanised software update",
+      "attck": "T1195",
+      "impact_en": "A trusted update delivered a backdoor to about 18,000 organisations.",
+      "impact_fa": "A trusted update delivered a backdoor to about 18,000 organisations.",
+      "lesson_en": "Trust in signed updates must be verified: monitor what trusted software does after install, not just whether it is signed.",
+      "lesson_fa": "Trust in signed updates must be verified: monitor what trusted software does after install, not just whether it is signed.",
+      "prevention_en": "SBOM, behaviour monitoring of updaters, vendor risk, least privilege for update services.",
+      "prevention_fa": "SBOM, behaviour monitoring of updaters, vendor risk, least privilege for update services.",
+      "first_q_en": "A trusted vendor update behaves oddly after install. What first?",
+      "first_q_fa": "A trusted vendor update behaves oddly after install. What first?",
+      "first_options_en": [
+        "Treat it as an incident: isolate and investigate",
+        "Trust the signature and ignore it",
+        "Reinstall the same update"
+      ],
+      "first_options_fa": [
+        "Treat it as an incident: isolate and investigate",
+        "Trust the signature and ignore it",
+        "Reinstall the same update"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-colonial",
+      "title_en": "Colonial Pipeline",
+      "title_fa": "کلونیال پایپلاین",
+      "year": 2021,
+      "victim_en": "Colonial Pipeline (US fuel)",
+      "attacker_en": "DarkSide ransomware group",
+      "attribution": "attributed in public reporting",
+      "vector_en": "Single VPN password, no MFA",
+      "vector_fa": "Single VPN password, no MFA",
+      "attck": "T1133,T1078",
+      "impact_en": "Fuel pipeline shut down; $4.4m ransom paid (part later recovered).",
+      "impact_fa": "Fuel pipeline shut down; $4.4m ransom paid (part later recovered).",
+      "lesson_en": "One account without MFA can stop a country's fuel. MFA on remote access is not optional.",
+      "lesson_fa": "One account without MFA can stop a country's fuel. MFA on remote access is not optional.",
+      "prevention_en": "MFA on all remote access, VPN hardening, no shared VPN accounts.",
+      "prevention_fa": "MFA on all remote access, VPN hardening, no shared VPN accounts.",
+      "first_q_en": "You find a VPN account with no MFA. What do you do?",
+      "first_q_fa": "You find a VPN account with no MFA. What do you do?",
+      "first_options_en": [
+        "Enforce MFA and audit its use immediately",
+        "Leave it — it is only one account",
+        "Share the password with the team"
+      ],
+      "first_options_fa": [
+        "Enforce MFA and audit its use immediately",
+        "Leave it — it is only one account",
+        "Share the password with the team"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-notpetya",
+      "title_en": "NotPetya — $10 billion",
+      "title_fa": "نات‌پتیا — ۱۰ میلیارد دلار",
+      "year": 2017,
+      "victim_en": "Maersk, Merck, many others",
+      "attacker_en": "Sandworm (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Supply chain (MeDoc update) + EternalBlue propagation",
+      "vector_fa": "Supply chain (MeDoc update) + EternalBlue propagation",
+      "attck": "T1195,T1210",
+      "impact_en": "About $10 billion in damage; a wiper disguised as ransomware.",
+      "impact_fa": "About $10 billion in damage; a wiper disguised as ransomware.",
+      "lesson_en": "Segmentation is what stops a worm from becoming a company-wide event. Flat networks die together.",
+      "lesson_fa": "Segmentation is what stops a worm from becoming a company-wide event. Flat networks die together.",
+      "prevention_en": "Network segmentation, patch SMB, offline backups, wiper playbooks.",
+      "prevention_fa": "Network segmentation, patch SMB, offline backups, wiper playbooks.",
+      "first_q_en": "A worm is spreading laterally. What stops it fastest?",
+      "first_q_fa": "A worm is spreading laterally. What stops it fastest?",
+      "first_options_en": [
+        "Segment and isolate — cut lateral paths",
+        "Patch one host at a time",
+        "Email the staff"
+      ],
+      "first_options_fa": [
+        "Segment and isolate — cut lateral paths",
+        "Patch one host at a time",
+        "Email the staff"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-wannacry",
+      "title_en": "WannaCry — 230,000 PCs",
+      "title_fa": "واناکرای — ۲۳۰ هزار رایانه",
+      "year": 2017,
+      "victim_en": "230,000 PCs in 150 countries, incl. NHS",
+      "attacker_en": "Lazarus Group (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "EternalBlue SMB exploit, unpatched Windows",
+      "vector_fa": "EternalBlue SMB exploit, unpatched Windows",
+      "attck": "T1190,T1210",
+      "impact_en": "Hospitals and companies hit worldwide; a kill-switch domain stopped the spread.",
+      "impact_fa": "Hospitals and companies hit worldwide; a kill-switch domain stopped the spread.",
+      "lesson_en": "Patching at scale and fast is the defence. The kill-switch was luck — do not plan on luck.",
+      "lesson_fa": "Patching at scale and fast is the defence. The kill-switch was luck — do not plan on luck.",
+      "prevention_en": "Emergency patching process, SMB hardening, offline backups.",
+      "prevention_fa": "Emergency patching process, SMB hardening, offline backups.",
+      "first_q_en": "A worm is spreading via an unpatched flaw. First action?",
+      "first_q_fa": "A worm is spreading via an unpatched flaw. First action?",
+      "first_options_en": [
+        "Emergency patch + block the propagation port",
+        "Wait for the vendor's monthly patch",
+        "Restart the PCs"
+      ],
+      "first_options_fa": [
+        "Emergency patch + block the propagation port",
+        "Wait for the vendor's monthly patch",
+        "Restart the PCs"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-marriott",
+      "title_en": "Marriott — 383–500 million",
+      "title_fa": "مریوت — ۳۸۳ تا ۵۰۰ میلیون",
+      "year": 2018,
+      "victim_en": "Marriott / Starwood guests",
+      "attacker_en": "Unknown intruders",
+      "attribution": "unattributed",
+      "vector_en": "Long-undetected intrusion (2014–2018)",
+      "vector_fa": "Long-undetected intrusion (2014–2018)",
+      "attck": "T1078,T1003",
+      "impact_en": "Guest records exposed over four years; dwell time is the lesson.",
+      "impact_fa": "Guest records exposed over four years; dwell time is the lesson.",
+      "lesson_en": "Dwell time kills: hunt for old intrusions, do not only watch new alerts. Assume breach and hunt backwards.",
+      "lesson_fa": "Dwell time kills: hunt for old intrusions, do not only watch new alerts. Assume breach and hunt backwards.",
+      "prevention_en": "Threat hunting, long-retention logs, assume-breach exercises.",
+      "prevention_fa": "Threat hunting, long-retention logs, assume-breach exercises.",
+      "first_q_en": "You find an intrusion that started four years ago. What first?",
+      "first_q_fa": "You find an intrusion that started four years ago. What first?",
+      "first_options_en": [
+        "Scope the full timeline and all affected data",
+        "Delete the old logs",
+        "Blame the previous team"
+      ],
+      "first_options_fa": [
+        "Scope the full timeline and all affected data",
+        "Delete the old logs",
+        "Blame the previous team"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-moveit",
+      "title_en": "MOVEit — CL0P",
+      "title_fa": "موویت — CL0P",
+      "year": 2023,
+      "victim_en": "2,000+ organisations, about 95 million people",
+      "attacker_en": "CL0P ransomware group",
+      "attribution": "attributed in public reporting",
+      "vector_en": "Zero-day in MOVEit Transfer CVE-2023-34362",
+      "vector_fa": "Zero-day in MOVEit Transfer CVE-2023-34362",
+      "attck": "T1190",
+      "impact_en": "Mass exploitation of a file-transfer zero-day within days.",
+      "impact_fa": "Mass exploitation of a file-transfer zero-day within days.",
+      "lesson_en": "Zero-days in file-transfer tools are exploited at scale within days. Virtual patching and fast triage of edge systems matter.",
+      "lesson_fa": "Zero-days in file-transfer tools are exploited at scale within days. Virtual patching and fast triage of edge systems matter.",
+      "prevention_en": "Virtual patching (WAF/IPS), edge-system inventory, KEV monitoring.",
+      "prevention_fa": "Virtual patching (WAF/IPS), edge-system inventory, KEV monitoring.",
+      "first_q_en": "A zero-day hits your file-transfer server. First move?",
+      "first_q_fa": "A zero-day hits your file-transfer server. First move?",
+      "first_options_en": [
+        "Isolate it, apply the vendor workaround, hunt for webshells",
+        "Keep transferring files",
+        "Wait for the patch"
+      ],
+      "first_options_fa": [
+        "Isolate it, apply the vendor workaround, hunt for webshells",
+        "Keep transferring files",
+        "Wait for the patch"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-change",
+      "title_en": "Change Healthcare — 190 million",
+      "title_fa": "چنج هلث‌کر — ۱۹۰ میلیون",
+      "year": 2024,
+      "victim_en": "Change Healthcare (US)",
+      "attacker_en": "ALPHV/BlackCat (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Stolen Citrix credentials, no MFA",
+      "vector_fa": "Stolen Citrix credentials, no MFA",
+      "attck": "T1133,T1078",
+      "impact_en": "About 190 million people affected; cost about $2.45–3 billion.",
+      "impact_fa": "About 190 million people affected; cost about $2.45–3 billion.",
+      "lesson_en": "A single Citrix portal without MFA cost billions. Remote-access MFA and credential hygiene are the cheapest controls in security.",
+      "lesson_fa": "A single Citrix portal without MFA cost billions. Remote-access MFA and credential hygiene are the cheapest controls in security.",
+      "prevention_en": "MFA on all remote access, credential monitoring, vendor access control.",
+      "prevention_fa": "MFA on all remote access, credential monitoring, vendor access control.",
+      "first_q_en": "A remote-access portal has no MFA. Your move?",
+      "first_q_fa": "A remote-access portal has no MFA. Your move?",
+      "first_options_en": [
+        "Enforce MFA now and audit logons",
+        "Accept the risk",
+        "Add a second portal"
+      ],
+      "first_options_fa": [
+        "Enforce MFA now and audit logons",
+        "Accept the risk",
+        "Add a second portal"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-snowflake",
+      "title_en": "Snowflake customers — Ticketmaster, AT&T",
+      "title_fa": "اسنوفلیک — تیکت‌مستر، AT&T",
+      "year": 2024,
+      "victim_en": "Ticketmaster (560M), AT&T (about 109–110M) and others",
+      "attacker_en": "UNC5537 (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Stolen credentials, no MFA on customer accounts",
+      "vector_fa": "Stolen credentials, no MFA on customer accounts",
+      "attck": "T1078",
+      "impact_en": "Hundreds of millions of records; the cloud vendor was not breached — customer accounts were.",
+      "impact_fa": "Hundreds of millions of records; the cloud vendor was not breached — customer accounts were.",
+      "lesson_en": "Cloud security is shared responsibility: the vendor secures the cloud, you secure your accounts. MFA and IP allowlisting on data platforms.",
+      "lesson_fa": "Cloud security is shared responsibility: the vendor secures the cloud, you secure your accounts. MFA and IP allowlisting on data platforms.",
+      "prevention_en": "MFA + IP allowlisting on SaaS/data platforms, credential monitoring.",
+      "prevention_fa": "MFA + IP allowlisting on SaaS/data platforms, credential monitoring.",
+      "first_q_en": "Your SaaS accounts have no MFA. First step?",
+      "first_q_fa": "Your SaaS accounts have no MFA. First step?",
+      "first_options_en": [
+        "Enforce MFA and allowlist IPs",
+        "Trust the vendor's security",
+        "Rotate passwords yearly"
+      ],
+      "first_options_fa": [
+        "Enforce MFA and allowlist IPs",
+        "Trust the vendor's security",
+        "Rotate passwords yearly"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-mgm",
+      "title_en": "MGM Resorts — $100 million",
+      "title_fa": "ام‌جی‌ام — ۱۰۰ میلیون دلار",
+      "year": 2023,
+      "victim_en": "MGM Resorts",
+      "attacker_en": "Scattered Spider (as publicly attributed)",
+      "attribution": "attributed in public reporting — not proven in court",
+      "vector_en": "Vishing: attacker called the help desk and got a password reset",
+      "vector_fa": "Vishing: attacker called the help desk and got a password reset",
+      "attck": "T1566",
+      "impact_en": "About $100m in losses; systems shut down for days.",
+      "impact_fa": "About $100m in losses; systems shut down for days.",
+      "lesson_en": "The help desk is a security control. Vishing defeats MFA when the reset process is weak.",
+      "lesson_fa": "The help desk is a security control. Vishing defeats MFA when the reset process is weak.",
+      "prevention_en": "Help-desk verification procedures, no password resets by voice alone, vishing training.",
+      "prevention_fa": "Help-desk verification procedures, no password resets by voice alone, vishing training.",
+      "first_q_en": "Someone calls the help desk asking for a reset. What must happen?",
+      "first_q_fa": "Someone calls the help desk asking for a reset. What must happen?",
+      "first_options_en": [
+        "Verify identity out-of-band before any reset",
+        "Reset it — they sound convincing",
+        "Reset it and tell them the new password"
+      ],
+      "first_options_fa": [
+        "Verify identity out-of-band before any reset",
+        "Reset it — they sound convincing",
+        "Reset it and tell them the new password"
+      ],
+      "first_answer": 0
+    },
+    {
+      "id": "w-capitalone",
+      "title_en": "Capital One — 100 million",
+      "title_fa": "کپیتال وان — ۱۰۰ میلیون",
+      "year": 2019,
+      "victim_en": "Capital One (US bank)",
+      "attacker_en": "Paige Thompson (prosecuted)",
+      "attribution": "attributed — prosecuted",
+      "vector_en": "Cloud misconfiguration: SSRF to AWS metadata, over-permissive IAM role",
+      "vector_fa": "Cloud misconfiguration: SSRF to AWS metadata, over-permissive IAM role",
+      "attck": "T1190,T1078.004",
+      "impact_en": "100 million people affected; a WAF misconfiguration enabled SSRF to cloud credentials.",
+      "impact_fa": "100 million people affected; a WAF misconfiguration enabled SSRF to cloud credentials.",
+      "lesson_en": "Cloud misconfigurations are the new perimeter breach. Least-privilege IAM and metadata protection are core SOC work.",
+      "lesson_fa": "Cloud misconfigurations are the new perimeter breach. Least-privilege IAM and metadata protection are core SOC work.",
+      "prevention_en": "Least-privilege IAM, IMDSv2, WAF rules, CSPM scanning.",
+      "prevention_fa": "Least-privilege IAM, IMDSv2, WAF rules, CSPM scanning.",
+      "first_q_en": "Your cloud role can read all buckets. What first?",
+      "first_q_fa": "Your cloud role can read all buckets. What first?",
+      "first_options_en": [
+        "Cut the role to least privilege and audit access",
+        "Leave it — it is convenient",
+        "Add more permissions"
+      ],
+      "first_options_fa": [
+        "Cut the role to least privilege and audit access",
+        "Leave it — it is convenient",
+        "Add more permissions"
+      ],
+      "first_answer": 0
+    }
+  ],
+  "actors": [
+    {
+      "name": "APT29 / SVR",
+      "type": "Nation-state",
+      "fav_en": "Supply chain, spearphishing, cloud abuse",
+      "fav_fa": "زنجیره‌ی تامین، نیزه‌فیشینگ، سوءاستفاده ابری",
+      "detect_en": "Anomalous cloud logons, signed binaries with odd children, long dwell.",
+      "detect_fa": "ورود غیرعادی ابری، باینری امضاشده با رفتار عجیب و ماندگاری طولانی."
+    },
+    {
+      "name": "CL0P",
+      "type": "Ransomware",
+      "fav_en": "Zero-day exploitation of file-transfer and edge systems",
+      "fav_fa": "زیرو-دی در انتقال فایل و سیستم‌های لبه",
+      "detect_en": "Webshells, mass data staging, exploit-pattern WAF alerts.",
+      "detect_fa": "وب‌شل، آماده‌سازی انبوه داده و هشدار WAF."
+    },
+    {
+      "name": "Scattered Spider",
+      "type": "Ransomware / extortion",
+      "fav_en": "Vishing, SIM swapping, help-desk social engineering",
+      "fav_fa": "ویشینگ، تعویض سیم و مهندسی اجتماعی هلپ‌دسک",
+      "detect_en": "Password resets after calls, new MFA enrollments, unusual admin logons.",
+      "detect_fa": "ریست رمز پس از تماس، ثبت MFA تازه و ورود غیرعادی مدیر."
+    },
+    {
+      "name": "Lazarus Group",
+      "type": "Nation-state",
+      "fav_en": "Wipers, crypto theft, supply chain",
+      "fav_fa": "وایپر، سرقت رمزارز و زنجیره‌ی تامین",
+      "detect_en": "Destructive payloads, crypto-wallet targeting, rare C2.",
+      "detect_fa": "بار مخرب، هدف‌گیری کیف رمزارز و C2 نادر."
+    },
+    {
+      "name": "Predatory Sparrow",
+      "type": "Hacktivist / state-attributed",
+      "fav_en": "OT/ICS disruption, wipers in Iran",
+      "fav_fa": "اختلال OT/ICS و وایپر در ایران",
+      "detect_en": "OT anomalies, wiper behaviour, safety-system alerts.",
+      "detect_fa": "ناهنجاری OT، رفتار وایپر و هشدار سیستم ایمنی."
+    }
+  ]
+}

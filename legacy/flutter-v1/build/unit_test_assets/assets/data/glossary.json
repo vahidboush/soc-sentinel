@@ -1,0 +1,408 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "terms": [
+    {
+      "term": "SOC",
+      "term_fa": "مرکز عملیات امنیت",
+      "def_en": "Security Operations Center: team monitoring and responding 24/7.",
+      "def_fa": "تیمی که شبانه‌روزی شبکه را پایش و به حمله پاسخ می‌دهد."
+    },
+    {
+      "term": "SIEM",
+      "term_fa": "سایم",
+      "def_en": "Security Information and Event Management: collects, normalises, correlates logs.",
+      "def_fa": "سامانه‌ی جمع‌آوری، نرمال‌سازی و همبسته‌سازی لاگ‌ها."
+    },
+    {
+      "term": "SOAR",
+      "term_fa": "سوار",
+      "def_en": "Security Orchestration, Automation and Response.",
+      "def_fa": "ارکستراسیون، اتوماسیون و پاسخ امنیتی."
+    },
+    {
+      "term": "EDR",
+      "term_fa": "ئی‌دی‌آر",
+      "def_en": "Endpoint Detection and Response.",
+      "def_fa": "تشخیص و پاسخ در نقطه‌ی پایانی."
+    },
+    {
+      "term": "XDR",
+      "term_fa": "ایکس‌دی‌آر",
+      "def_en": "Extended Detection and Response across domains.",
+      "def_fa": "تشخیص و پاسخ گسترده در چند حوزه."
+    },
+    {
+      "term": "MITRE ATT&CK",
+      "term_fa": "مایتر اتک",
+      "def_en": "Knowledge base of adversary tactics and techniques.",
+      "def_fa": "پایگاه دانش تاکتیک‌ها و تکنیک‌های مهاجم."
+    },
+    {
+      "term": "Sigma",
+      "term_fa": "سیگما",
+      "def_en": "Open rule format for SIEM detections.",
+      "def_fa": "قالب باز قانون تشخیص برای سایم."
+    },
+    {
+      "term": "YARA",
+      "term_fa": "یارا",
+      "def_en": "Pattern-matching rules for malware identification.",
+      "def_fa": "قوانین تطبیق الگو برای شناسایی بدافزار."
+    },
+    {
+      "term": "IOC",
+      "term_fa": "شاخص آلودگی",
+      "def_en": "Indicator of Compromise: hash, IP, domain tied to an attack.",
+      "def_fa": "نشانه‌ی آلودگی مانند هش، آی‌پی یا دامنه."
+    },
+    {
+      "term": "TTP",
+      "term_fa": "تاکتیک، تکنیک و رویه",
+      "def_en": "Tactics, Techniques and Procedures of an adversary.",
+      "def_fa": "تاکتیک، تکنیک و رویه‌ی مهاجم."
+    },
+    {
+      "term": "MTTD",
+      "term_fa": "میانگین زمان تشخیص",
+      "def_en": "Mean Time To Detect.",
+      "def_fa": "میانگین زمان تا تشخیص."
+    },
+    {
+      "term": "MTTR",
+      "term_fa": "میانگین زمان پاسخ",
+      "def_en": "Mean Time To Respond/Recover.",
+      "def_fa": "میانگین زمان تا پاسخ/بازیابی."
+    },
+    {
+      "term": "False positive",
+      "term_fa": "مثبت کاذب",
+      "def_en": "Alert fired on benign activity.",
+      "def_fa": "هشداری که روی فعالیت سالم صادر شده است."
+    },
+    {
+      "term": "True positive",
+      "term_fa": "مثبت واقعی",
+      "def_en": "Alert fired on real malicious activity.",
+      "def_fa": "هشداری که روی فعالیت مخرب واقعی صادر شده است."
+    },
+    {
+      "term": "Triage",
+      "term_fa": "تریاژ",
+      "def_en": "First sorting and verification of alerts.",
+      "def_fa": "مرتب‌سازی و تایید اولیه‌ی هشدارها."
+    },
+    {
+      "term": "Playbook",
+      "term_fa": "دستورالعمل",
+      "def_en": "Documented step-by-step response for an incident type.",
+      "def_fa": "مراحل مستند پاسخ به یک نوع حادثه."
+    },
+    {
+      "term": "Threat hunting",
+      "term_fa": "شکار تهدید",
+      "def_en": "Proactive search for undetected threats.",
+      "def_fa": "جستجوی فعالانه‌ی تهدیدهای شناسایی‌نشده."
+    },
+    {
+      "term": "CTI",
+      "term_fa": "اطلاعات تهدید سایبری",
+      "def_en": "Cyber Threat Intelligence.",
+      "def_fa": "اطلاعات تهدید سایبری."
+    },
+    {
+      "term": "Kill Chain",
+      "term_fa": "زنجیره‌ی کشتار",
+      "def_en": "Stages of an attack from recon to action.",
+      "def_fa": "مراحل حمله از شناسایی تا اقدام."
+    },
+    {
+      "term": "Diamond Model",
+      "term_fa": "مدل الماس",
+      "def_en": "Adversary, capability, infrastructure, victim.",
+      "def_fa": "مهاجم، قابلیت، زیرساخت و قربانی."
+    },
+    {
+      "term": "DFIR",
+      "term_fa": "فارنزیک دیجیتال",
+      "def_en": "Digital Forensics and Incident Response.",
+      "def_fa": "فارنزیک دیجیتال و پاسخ به حادثه."
+    },
+    {
+      "term": "Sysmon",
+      "term_fa": "سیس‌مان",
+      "def_en": "Windows telemetry tool (Microsoft Sysinternals).",
+      "def_fa": "ابزار تل‌متری ویندوز مایکروسافت."
+    },
+    {
+      "term": "CEF",
+      "term_fa": "سی‌ئی‌اف",
+      "def_en": "Common Event Format for log exchange.",
+      "def_fa": "قالب رایج تبادل رویداد."
+    },
+    {
+      "term": "LEEF",
+      "term_fa": "لیف",
+      "def_en": "Log Event Extended Format (IBM QRadar).",
+      "def_fa": "قالب توسعه‌یافته‌ی رویداد لاگ."
+    },
+    {
+      "term": "ECS",
+      "term_fa": "ئی‌سی‌اس",
+      "def_en": "Elastic Common Schema for log fields.",
+      "def_fa": "اسکیمای مشترک الاستیک برای فیلدهای لاگ."
+    },
+    {
+      "term": "CIM",
+      "term_fa": "سی‌آی‌ام",
+      "def_en": "Splunk Common Information Model.",
+      "def_fa": "مدل اطلاعات مشترک اسپلانک."
+    },
+    {
+      "term": "IDS",
+      "term_fa": "سیستم تشخیص نفوذ",
+      "def_en": "Intrusion Detection System.",
+      "def_fa": "سیستم تشخیص نفوذ."
+    },
+    {
+      "term": "IPS",
+      "term_fa": "سیستم جلوگیری از نفوذ",
+      "def_en": "Intrusion Prevention System.",
+      "def_fa": "سیستم جلوگیری از نفوذ."
+    },
+    {
+      "term": "Firewall",
+      "term_fa": "فایروال",
+      "def_en": "Network traffic filter by policy.",
+      "def_fa": "فیلتر ترافیک شبکه بر اساس سیاست."
+    },
+    {
+      "term": "VPN",
+      "term_fa": "وی‌پی‌ان",
+      "def_en": "Virtual Private Network.",
+      "def_fa": "شبکه‌ی خصوصی مجازی."
+    },
+    {
+      "term": "MFA",
+      "term_fa": "احراز هویت چندعاملی",
+      "def_en": "Multi-Factor Authentication.",
+      "def_fa": "احراز هویت چندعاملی."
+    },
+    {
+      "term": "PAM",
+      "term_fa": "مدیریت دسترسی ممتاز",
+      "def_en": "Privileged Access Management.",
+      "def_fa": "مدیریت دسترسی ممتاز."
+    },
+    {
+      "term": "CVSS",
+      "term_fa": "سی‌وی‌اس‌اس",
+      "def_en": "Common Vulnerability Scoring System.",
+      "def_fa": "سیستم امتیازدهی آسیب‌پذیری."
+    },
+    {
+      "term": "CVE",
+      "term_fa": "سی‌وی‌ئی",
+      "def_en": "Common Vulnerabilities and Exposures ID.",
+      "def_fa": "شناسه‌ی آسیب‌پذیری‌های رایج."
+    },
+    {
+      "term": "Zero Trust",
+      "term_fa": "اعتماد صفر",
+      "def_en": "Never trust, always verify.",
+      "def_fa": "هرگز اعتماد نکن، همیشه بررسی کن."
+    },
+    {
+      "term": "Ransomware",
+      "term_fa": "باج‌افزار",
+      "def_en": "Malware encrypting data for ransom.",
+      "def_fa": "بدافزاری که داده را رمز و باج می‌خواهد."
+    },
+    {
+      "term": "Phishing",
+      "term_fa": "فیشینگ",
+      "def_en": "Fraudulent messages to steal credentials.",
+      "def_fa": "پیام جعلی برای سرقت اطلاعات ورود."
+    },
+    {
+      "term": "BEC",
+      "term_fa": "کلاهبرداری ایمیلی تجاری",
+      "def_en": "Business Email Compromise.",
+      "def_fa": "کلاهبرداری از طریق ایمیل تجاری."
+    },
+    {
+      "term": "Lateral movement",
+      "term_fa": "حرکت جانبی",
+      "def_en": "Attacker moving between hosts in a network.",
+      "def_fa": "حرکت مهاجم بین میزبان‌های شبکه."
+    },
+    {
+      "term": "Persistence",
+      "term_fa": "ماندگاری",
+      "def_en": "Attacker technique to survive reboots.",
+      "def_fa": "تکنیک مهاجم برای ماندن پس از ری‌استارت."
+    },
+    {
+      "term": "C2",
+      "term_fa": "فرمان و کنترل",
+      "def_en": "Command and Control channel.",
+      "def_fa": "کانال فرمان و کنترل."
+    },
+    {
+      "term": "Exfiltration",
+      "term_fa": "خروج داده",
+      "def_en": "Unauthorised data leaving the organisation.",
+      "def_fa": "خروج غیرمجاز داده از سازمان."
+    },
+    {
+      "term": "Sandbox",
+      "term_fa": "سندباکس",
+      "def_en": "Isolated environment to run suspicious files safely.",
+      "def_fa": "محیط ایزوله برای اجرای امن فایل مشکوک."
+    },
+    {
+      "term": "Baseline",
+      "term_fa": "خط مبنا",
+      "def_en": "Normal behaviour profile used to spot anomalies.",
+      "def_fa": "نمایه‌ی رفتار عادی برای تشخیص ناهنجاری."
+    },
+    {
+      "term": "Correlation",
+      "term_fa": "همبستگی",
+      "def_en": "Linking related events into one incident.",
+      "def_fa": "پیوند رویدادهای مرتبط به یک حادثه."
+    },
+    {
+      "term": "Enrichment",
+      "term_fa": "غنی‌سازی",
+      "def_en": "Adding context (geo, reputation) to an event.",
+      "def_fa": "افزودن بافتار مانند موقعیت و اعتبار به رویداد."
+    },
+    {
+      "term": "Retention",
+      "term_fa": "نگهداری",
+      "def_en": "How long logs are kept.",
+      "def_fa": "مدت نگهداری لاگ‌ها."
+    },
+    {
+      "term": "Chain of custody",
+      "term_fa": "زنجیره‌ی نگهداری",
+      "def_en": "Documented handling of evidence.",
+      "def_fa": "مستندسازی نحوه‌ی نگهداری شواهد."
+    },
+    {
+      "term": "Threat actor",
+      "term_fa": "عامل تهدید",
+      "def_en": "Person or group behind an attack.",
+      "def_fa": "شخص یا گروه پشت حمله."
+    },
+    {
+      "term": "Vulnerability",
+      "term_fa": "آسیب‌پذیری",
+      "def_en": "Weakness that can be exploited.",
+      "def_fa": "ضعفی که قابل سوءاستفاده است."
+    },
+    {
+      "term": "SPF",
+      "term_fa": "SPF",
+      "def_en": "Sender Policy Framework: a DNS TXT record listing which mail servers may send for a domain. -all = fail, ~all = softfail, +all = anyone (unsafe).",
+      "def_fa": "چارچوب سیاست فرستنده: رکورد TXT در DNS که مشخص می‌کند کدام سرورها مجاز به ارسال ایمیل از طرف یک دامنه‌اند. ‎-all یعنی رد، ‎~all یعنی رد نرم، ‎+all یعنی همه مجاز (ناامن)."
+    },
+    {
+      "term": "DKIM",
+      "term_fa": "DKIM",
+      "def_en": "DomainKeys Identified Mail: email signing with a private key; the public key sits in DNS under <selector>._domainkey. Verifies the message was not altered.",
+      "def_fa": "امضای ایمیل با کلید خصوصی؛ کلید عمومی در DNS زیر ‎<selector>._domainkey قرار می‌گیرد و ثابت می‌کند پیام دست‌نخورده است."
+    },
+    {
+      "term": "DMARC",
+      "term_fa": "DMARC",
+      "def_en": "Domain-based Message Authentication, Reporting & Conformance: a DNS policy (_dmarc.domain) built on SPF+DKIM — none, quarantine or reject. reject actually blocks spoofed mail.",
+      "def_fa": "سیاست احراز هویت ایمیل در DNS (‎_dmarc.domain) بر پایه‌ی SPF و DKIM؛ none، quarantine یا reject. فقط reject ایمیل جعلی را واقعا رد می‌کند."
+    },
+    {
+      "term": "Kerberos",
+      "term_fa": "کربروس",
+      "def_en": "Windows/AD authentication protocol: the client gets a Ticket-Granting Ticket (TGT), then service tickets (TGS) from the KDC. Attacked by Kerberoasting, Golden/Silver Tickets, DCSync.",
+      "def_fa": "پروتکل احراز هویت ویندوز/اکتیودایرکتوری: کاربر بلیت TGT می‌گیرد، بعد بلیت سرویس TGS. هدف حملاتی مثل Kerberoasting، Golden Ticket و DCSync است."
+    },
+    {
+      "term": "NTLM",
+      "term_fa": "NTLM",
+      "def_en": "Legacy Windows authentication (challenge-response with password hashes). Weaker than Kerberos; enables Pass-the-Hash and relay attacks.",
+      "def_fa": "احراز هویت قدیمی ویندوز با چالش-پاسخ و هش رمز. ضعیف‌تر از کربروس است و Pass-the-Hash و Relay را ممکن می‌کند."
+    },
+    {
+      "term": "Kerberoasting",
+      "term_fa": "کربروستینگ",
+      "def_en": "Requesting service tickets (TGS) for service accounts, then cracking the ticket offline to recover the account password.",
+      "def_fa": "درخواست بلیت سرویس (TGS) برای حساب‌های سرویس و شکستن آفلاین آن برای به‌دست آوردن رمز حساب."
+    },
+    {
+      "term": "AS-REP Roasting",
+      "term_fa": "AS-REP Roasting",
+      "def_en": "Abusing Kerberos accounts without pre-authentication: the attacker takes their AS-REP response and cracks it offline.",
+      "def_fa": "سوءاستفاده از حساب‌هایی که پیش‌احراز هویت کربروس ندارند؛ مهاجم پاسخ AS-REP را می‌گیرد و آفلاین می‌شکند."
+    },
+    {
+      "term": "Golden Ticket",
+      "term_fa": "گلدن تیکت",
+      "def_en": "A forged Kerberos TGT made with the stolen krbtgt account hash — gives attacker domain-admin-level access for years if undetected.",
+      "def_fa": "بلیت TGT جعلی ساخته‌شده با هش حساب krbtgt دزدیده‌شده؛ دسترسی در حد مدیر دامنه می‌دهد و اگر کشف نشود سال‌ها کار می‌کند."
+    },
+    {
+      "term": "DCSync",
+      "term_fa": "DCSync",
+      "def_en": "Mimicking a domain controller to ask AD for password hashes (incl. krbtgt) via replication — a stealthy credential-theft technique.",
+      "def_fa": "تقلید از کنترلر دامنه برای گرفتن هش رمزها (از جمله krbtgt) از طریق همانندسازی اکتیودایرکتوری؛ سرقت اعتبار مخفیانه."
+    },
+    {
+      "term": "Pass-the-Hash",
+      "term_fa": "Pass-the-Hash",
+      "def_en": "Reusing a stolen NTLM hash to authenticate without knowing the password — the hash IS the credential.",
+      "def_fa": "استفاده‌ی دوباره از هش NTLM دزدیده‌شده برای ورود بدون دانستن رمز؛ خود هش، اعتبار است."
+    },
+    {
+      "term": "Pyramid of Pain",
+      "term_fa": "هرم درد",
+      "def_en": "David Bianco's model: indicators get harder for the attacker to change as you go up — hash, IP, domain, host artifact, tool, TTP. Hunt TTPs, not hashes.",
+      "def_fa": "مدل دیوید بیانکو: هرچه بالاتر می‌رویم تغییر نشانگر برای مهاجم سخت‌تر می‌شود — هش، IP، دامنه، اثر میزبان، ابزار، TTP. به‌جای هش، TTP را شکار کنید."
+    },
+    {
+      "term": "AMSI",
+      "term_fa": "AMSI",
+      "def_en": "Antimalware Scan Interface: Windows interface letting Defender/EDR inspect scripts (incl. PowerShell) before they run. Attackers try to bypass it.",
+      "def_fa": "رابط اسکن ضدبدافزار ویندوز که به دیفندر/EDR اجازه می‌دهد اسکریپت‌ها (از جمله پاورشل) را پیش از اجرا بررسی کند؛ مهاجمان سعی در دور زدنش دارند."
+    },
+    {
+      "term": "DNSSEC",
+      "term_fa": "DNSSEC",
+      "def_en": "DNS Security Extensions: DNSKEY, RRSIG, DS and NSEC records that cryptographically sign DNS answers to stop spoofing and hijacking.",
+      "def_fa": "افزونه‌های امنیتی DNS: رکوردهای DNSKEY، RRSIG، DS و NSEC که پاسخ‌های DNS را امضا می‌کنند تا جعل و هایجک DNS متوقف شود."
+    },
+    {
+      "term": "Fast Flux",
+      "term_fa": "فست فلاکس",
+      "def_en": "Rapidly rotating IPs behind one domain (TTL ~60s) to hide a C2 server; rotating NS records too is Double Fast Flux. Blocking one IP is useless — block the domain.",
+      "def_fa": "چرخش سریع IP پشت یک دامنه (TTL حدود ۶۰ ثانیه) برای پنهان کردن سرور C2؛ چرخش رکورد NS هم می‌شود Double Fast Flux. بستن یک IP فایده ندارد — دامنه را ببندید."
+    },
+    {
+      "term": "TGT",
+      "term_fa": "TGT",
+      "def_en": "Ticket-Granting Ticket: the Kerberos ticket a user gets after logging in, used to request service tickets (TGS) without re-entering the password.",
+      "def_fa": "بلیت اعطای بلیت در کربروس: بلیتی که کاربر پس از ورود می‌گیرد و با آن بلیت سرویس (TGS) می‌خواهد بدون وارد کردن دوباره‌ی رمز."
+    },
+    {
+      "term": "LOLBAS",
+      "term_fa": "LOLBAS",
+      "def_en": "Living Off the Land Binaries and Scripts: legitimate Windows tools (PowerShell, certutil, mshta…) abused by attackers so nothing malicious is downloaded.",
+      "def_fa": "ابزارهای قانونی خود ویندوز (پاورشل، certutil، mshta و…) که مهاجم سوءاستفاده می‌کند تا چیزی مخرب دانلود نشود."
+    }
+  ]
+}

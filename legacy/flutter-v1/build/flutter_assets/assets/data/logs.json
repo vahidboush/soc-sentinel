@@ -1,0 +1,47 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "samples": [
+    {
+      "format": "Windows Event 4625",
+      "sample_en": "EventID 4625 | Account: test.user | Source IP: 203.0.113.10 | Logon Type: 3 | Workstation: TEST-PC-01 (sample, anonymised)",
+      "sample_fa": "رویداد 4625 | حساب: test.user | آی‌پی مبدا: 203.0.113.10 | نوع ورود: 3 (نمونه و ناشناس)"
+    },
+    {
+      "format": "syslog",
+      "sample_en": "<134>Jan  1 10:00:00 fw-01 sshd[1234]: Failed password for invalid user admin from 203.0.113.10 port 22 ssh2 (sample)",
+      "sample_fa": "نمونه‌ی syslog: ورود ناموفق SSH برای کاربر admin از 203.0.113.10"
+    },
+    {
+      "format": "JSON (ECS)",
+      "sample_en": "{\"@timestamp\":\"2026-12-04T10:00:00Z\",\"event\":{\"action\":\"user_login_failed\"},\"source\":{\"ip\":\"203.0.113.10\"},\"user\":{\"name\":\"test.user\"}}",
+      "sample_fa": "نمونه‌ی JSON با اسکیمای ECS: ورود ناموفق کاربر test.user"
+    },
+    {
+      "format": "CEF",
+      "sample_en": "CEF:0|Vendor|Product|1.0|100|Failed logon|5|src=203.0.113.10 dst=10.0.0.5 suser=test.user (sample)",
+      "sample_fa": "نمونه‌ی CEF: ورود ناموفق، مبدا 203.0.113.10، مقصد 10.0.0.5"
+    },
+    {
+      "format": "LEEF",
+      "sample_en": "LEEF:2.0|IBM|QRadar|1.0|4625|src=203.0.113.10 usrName=test.user (sample)",
+      "sample_fa": "نمونه‌ی LEEF: رویداد 4625 با کاربر test.user"
+    },
+    {
+      "format": "Suricata EVE JSON",
+      "sample_en": "{\"timestamp\":\"2026-12-04T10:00:00Z\",\"event_type\":\"alert\",\"src_ip\":\"203.0.113.10\",\"alert\":{\"signature\":\"ET MALWARE Suspicious DNS\"}} (sample)",
+      "sample_fa": "نمونه‌ی EVE سوریکاتا: هشدار DNS مشکوک از 203.0.113.10"
+    },
+    {
+      "format": "Zeek conn.log",
+      "sample_en": "#fields ts uid id.orig_h id.resp_h proto service duration\n1700000000.0 C1 10.0.0.5 93.184.216.34 tcp http 1.2 (sample)",
+      "sample_fa": "نمونه‌ی conn.log زیک: اتصال TCP به 93.184.216.34"
+    }
+  ]
+}

@@ -1,0 +1,862 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel Academy by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "certificate_note_en": "The in-app certificate is a completion certificate for this app's academy program, branded SOC Sentinel Academy by VahidBoush. It is NOT an accredited exam certificate and does not replace Security+, CySA+, SC-200 or any vendor certification.",
+  "certificate_note_fa": "گواهی داخل اپ، گواهی اتمام برنامه‌ی آموزشی همین اپ است با برند «آکادمی سنتینل ساک — وحید بوش». این گواهی معتبر آزمونی نیست و جایگزین Security+، CySA+، SC-200 یا هیچ گواهی فروشنده‌ای نمی‌شود.",
+  "faculties": [
+    {
+      "id": "soc-ops",
+      "title_en": "SOC Operations",
+      "title_fa": "عملیات ساک",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "Triage, investigation, shifts, metrics, SOC models (in-house, MSSP, hybrid, SOC-as-a-Service, fusion).",
+      "desc_fa": "تریاژ، تحقیق، شیفت، معیارها و مدل‌های ساک."
+    },
+    {
+      "id": "siem-eng",
+      "title_en": "SIEM Engineering",
+      "title_fa": "مهندسی سایم",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "Splunk, Sentinel, Elastic, Chronicle, Wazuh, QRadar: ingestion, parsing (CIM/ECS/OCSF/UDM), correlation, tuning.",
+      "desc_fa": "اسپلانک، سنتینل، الاستیک، کرونیکل، وازوه و کیورادار: دریافت، پارس، همبستگی و تیونینگ."
+    },
+    {
+      "id": "detection",
+      "title_en": "Detection Engineering",
+      "title_fa": "مهندسی تشخیص",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "Sigma, YARA, Snort/Suricata, Sysmon, Zeek, detection-as-code, Atomic Red Team testing, coverage mapping.",
+      "desc_fa": "سیگما، یارا، اسنورت/سوریکاتا، سیس‌مان، زیک و تشخیص به‌صورت کد."
+    },
+    {
+      "id": "hunting",
+      "title_en": "Threat Hunting",
+      "title_fa": "شکار تهدید",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "Hypothesis hunting, MITRE ATT&CK v19, baselining, CTI, Diamond Model, Kill Chain.",
+      "desc_fa": "شکار فرضیه‌محور، مایتر نسخه‌ی ۱۹، خط مبنا و اطلاعات تهدید."
+    },
+    {
+      "id": "dfir",
+      "title_en": "DFIR",
+      "title_fa": "فارنزیک و پاسخ",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "NIST SP 800-61 Rev 3, PICERL, disk/memory/network forensics, chain of custody, evidence locker.",
+      "desc_fa": "NIST نسخه‌ی ۳، PICERL، فارنزیک دیسک/حافظه/شبکه و زنجیره‌ی نگهداری."
+    },
+    {
+      "id": "red-team",
+      "title_en": "Red Team (for defenders)",
+      "title_fa": "تیم قرمز (برای مدافعان)",
+      "levels": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ],
+      "desc_en": "Recon, enumeration, exploitation concepts, C2, persistence, evasion, purple-team exercises — lab-only, ethics first.",
+      "desc_fa": "شناسایی، اکسپلویت، C2، ماندگاری، گریز و تمرین تیم بنفش — فقط آزمایشگاه و اخلاق اول."
+    },
+    {
+      "id": "leadership",
+      "title_en": "Leadership",
+      "title_fa": "رهبری",
+      "levels": [
+        "Intermediate",
+        "Advanced",
+        "Expert/Lead"
+      ],
+      "desc_en": "SOC management, team building, SLA/MTTD/MTTR, stakeholder reporting, incident command, mentoring, career paths.",
+      "desc_fa": "مدیریت ساک، تیم‌سازی، SLA، گزارش، فرماندهی حادثه و مربی‌گری."
+    }
+  ],
+  "study_plan": [
+    {
+      "week": "Weeks 1–2",
+      "title_en": "Zero to SOC basics",
+      "title_fa": "صفر تا مبانی ساک",
+      "desc_en": "Lessons 1–4, glossary, first quiz. Goal: explain what a SOC does and read a log.",
+      "desc_fa": "جلسات ۱ تا ۴، واژه‌نامه و آزمون اول."
+    },
+    {
+      "week": "Weeks 3–6",
+      "title_en": "SIEM & detection",
+      "title_fa": "سایم و تشخیص",
+      "desc_en": "Lessons 5–8, Sigma lab, Splunk/Elastic labs. Goal: write and test a detection rule.",
+      "desc_fa": "جلسات ۵ تا ۸، آزمایشگاه سیگما و اسپلانک/الاستیک."
+    },
+    {
+      "week": "Weeks 7–10",
+      "title_en": "Threat intel & hunting",
+      "title_fa": "اطلاعات تهدید و شکار",
+      "desc_en": "Lessons 9–12, ATT&CK heatmap, first hunt. Goal: hunt one technique end-to-end.",
+      "desc_fa": "جلسات ۹ تا ۱۲، نقشه‌ی مایتر و نخستین شکار."
+    },
+    {
+      "week": "Weeks 11–14",
+      "title_en": "IR & DFIR",
+      "title_fa": "پاسخ و فارنزیک",
+      "desc_en": "Lessons 13–16, phishing/ransomware playbooks, DFIR lab. Goal: run a tabletop.",
+      "desc_fa": "جلسات ۱۳ تا ۱۶، دستورالعمل‌ها و آزمایشگاه فارنزیک."
+    },
+    {
+      "week": "Weeks 15–18",
+      "title_en": "Endpoint, network, cloud",
+      "title_fa": "نقطه‌ی پایانی، شبکه، ابر",
+      "desc_en": "Lessons 17–20, Sysmon/Zeek/Suricata labs, cloud lab. Goal: detect across all three.",
+      "desc_fa": "جلسات ۱۷ تا ۲۰ و آزمایشگاه‌های مربوط."
+    },
+    {
+      "week": "Weeks 19–24",
+      "title_en": "SOAR, compliance, exams, capstone",
+      "title_fa": "SOAR، انطباق، آزمون و پروژه",
+      "desc_en": "Lessons 21–24, SOAR lab, mock exams, capstone SOC simulation, graduation certificate.",
+      "desc_fa": "جلسات ۲۱ تا ۲۴، آزمون‌های آزمایشی و پروژه‌ی نهایی."
+    }
+  ],
+  "teacher_mode": [
+    {
+      "title_en": "How to run a class from this app",
+      "title_fa": "چگونه با این اپ کلاس برگزار کنیم",
+      "desc_en": "1. Pick a faculty + level. 2. Teach the lesson (objectives first, theory, worked log example). 3. Live lab together. 4. Quiz in class. 5. Homework: one lab + one quiz. 6. Review answers next session.",
+      "desc_fa": "۱. انتخاب دانشکده و سطح. ۲. تدریس درس با مثال لاگ. ۳. آزمایشگاه زنده. ۴. آزمون در کلاس. ۵. تکلیف: یک آزمایشگاه و یک آزمون. ۶. بررسی پاسخ‌ها جلسه‌ی بعد."
+    },
+    {
+      "title_en": "Teaching notes",
+      "title_fa": "نکات تدریس",
+      "desc_en": "Always start with the 'why' (what attack does this stop?). Use the sample logs — students learn faster from a real-style log than from slides. Never run real malware in class; use Atomic Red Team tests in VMs.",
+      "desc_fa": "همیشه با «چرا» شروع کنید. از لاگ‌های نمونه استفاده کنید. هرگز بدافزار واقعی در کلاس اجرا نکنید؛ در ماشین مجازی تست Atomic بزنید."
+    }
+  ],
+  "interview": [
+    {
+      "q_en": "What is a SOC and what does a Tier 1 analyst do all day?",
+      "q_fa": "ساک چیست و تحلیلگر سطح ۱ تمام روز چه می‌کند؟",
+      "a_en": "A SOC monitors an organisation 24/7. Tier 1 triages alerts: verify, prioritise, escalate or close with evidence.",
+      "a_fa": "ساک سازمان را شبانه‌روزی پایش می‌کند. سطح ۱ هشدارها را تریاژ می‌کند: تایید، اولویت‌بندی، تشدید یا بستن با شواهد."
+    },
+    {
+      "q_en": "How do you triage an alert?",
+      "q_fa": "یک هشدار را چگونه تریاژ می‌کنی؟",
+      "a_en": "Check the asset, the user, the log evidence, the reputation of IOCs, and whether the behaviour is normal for that host — then decide: true positive, false positive, or escalate.",
+      "a_fa": "دارایی، کاربر، شواهد لاگ، اعتبار IOC و عادی بودن رفتار را بررسی کن — سپس مثبت واقعی، مثبت کاذب یا تشدید."
+    },
+    {
+      "q_en": "What is the difference between IDS and IPS?",
+      "q_fa": "تفاوت IDS و IPS چیست؟",
+      "a_en": "IDS detects and alerts; IPS detects and blocks. A SIEM correlates IDS events with other logs.",
+      "a_fa": "IDS تشخیص و هشدار می‌دهد؛ IPS تشخیص و بلاک می‌کند. سایم رویدادهای IDS را با لاگ‌های دیگر همبسته می‌کند."
+    },
+    {
+      "q_en": "Explain MITRE ATT&CK in one minute.",
+      "q_fa": "مایتر اتک را در یک دقیقه توضیح بده.",
+      "a_en": "A knowledge base of how attackers behave, organised by tactics (the goal) and techniques (the method), with IDs like T1566 for phishing. Defenders map detections to techniques to find coverage gaps.",
+      "a_fa": "پایگاه دانش رفتار مهاجم بر اساس تاکتیک (هدف) و تکنیک (روش) با شناسه‌هایی مانند T1566."
+    },
+    {
+      "q_en": "A user reports a phishing email they clicked. What do you do?",
+      "q_fa": "کاربر می‌گوید روی ایمیل فیشینگ کلیک کرده. چه می‌کنی؟",
+      "a_en": "Quarantine the mail, check what the link did (EDR/process), reset credentials if needed, block IOCs, notify the team, document it.",
+      "a_fa": "قرنطینه‌ی ایمیل، بررسی اثر لینک، ریست رمز در صورت نیاز، بلاک IOC، اطلاع‌رسانی و مستندسازی."
+    },
+    {
+      "q_en": "What is Sigma and why do SOC teams use it?",
+      "q_fa": "سیگما چیست و چرا تیم‌های ساک از آن استفاده می‌کنند؟",
+      "a_en": "Sigma is a portable YAML format for detection rules — write once, convert to SPL/KQL/Elastic. It makes detections shareable and testable.",
+      "a_fa": "سیگما قالب YAML قابل‌حمل برای قوانین تشخیص است — یک بار بنویس، به SPL/KQL تبدیل کن."
+    },
+    {
+      "q_en": "How would you investigate a possible ransomware infection?",
+      "q_fa": "عفونت احتمالی باج‌افزار را چگونه بررسی می‌کنی؟",
+      "a_en": "Isolate the host, preserve evidence, check for encryption/notes, find the entry vector, scope lateral movement, restore from clean backup, review.",
+      "a_fa": "ایزوله کردن میزبان، حفظ شواهد، بررسی رمزگذاری، یافتن بردار ورود، تعیین دامنه و بازیابی از بکاپ سالم."
+    },
+    {
+      "q_en": "What metrics matter in a SOC?",
+      "q_fa": "کدام معیارها در ساک مهم‌اند؟",
+      "a_en": "MTTD, MTTA, MTTR, dwell time, false-positive rate, ATT&CK coverage, and SLA compliance.",
+      "a_fa": "MTTD، MTTA، MTTR، زمان ماندگاری، نرخ مثبت کاذب، پوشش مایتر و پایبندی به SLA."
+    }
+  ],
+  "cheat_sheets": [
+    {
+      "title_en": "Sigma in 60 seconds",
+      "title_fa": "سیگما در ۶۰ ثانیه",
+      "body_en": "title: Name\nlogsource: product/service\ndetection:\n  selection:\n    EventID: 1\n    CommandLine|contains: '-enc'\n  condition: selection\nlevel: high\nYAML, portable, converts to SPL/KQL.",
+      "body_fa": "سیگما: YAML قابل‌حمل، تبدیل به SPL/KQL."
+    },
+    {
+      "title_en": "KQL essentials",
+      "title_fa": "ضروری‌های KQL",
+      "body_en": "SigninLogs | where ResultType != 0 | summarize count() by UserPrincipalName | order by count_ desc\nDeviceProcessEvents | where FileName == 'powershell.exe'",
+      "body_fa": "KQL: جدول | where | summarize | order by."
+    },
+    {
+      "title_en": "SPL essentials",
+      "title_fa": "ضروری‌های SPL",
+      "body_en": "index=windows EventCode=4625 | stats count by src_ip | where count > 10 | sort -count",
+      "body_fa": "SPL: index | stats | where | sort."
+    },
+    {
+      "title_en": "Sysmon IDs to remember",
+      "title_fa": "شناسه‌های Sysmon",
+      "body_en": "1 process create, 3 network connection, 7 image loaded, 8 CreateRemoteThread, 11 file create, 12/13/14 registry, 22 DNS query.",
+      "body_fa": "۱ ساخت پردازش، ۳ اتصال شبکه، ۷ بارگذاری تصویر، ۱۱ ساخت فایل، ۲۲ پرس‌وجوی DNS."
+    },
+    {
+      "title_en": "ATT&CK v19 tactics",
+      "title_fa": "تاکتیک‌های مایتر نسخه‌ی ۱۹",
+      "body_en": "Recon, Resource Dev, Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, C2, Exfiltration, Impact.",
+      "body_fa": "۱۵ تاکتیک نسخه‌ی ۱۹ — «گریز از دفاع» بازنشسته شد."
+    },
+    {
+      "title_en": "DNS records in 60 seconds",
+      "title_fa": "رکوردهای DNS در ۶۰ ثانیه",
+      "body_en": "A: IPv4 | AAAA: IPv6 | MX: mail server (+priority) | NS: name server | CNAME: alias | TXT: text (SPF) | PTR: IP→name | SOA: zone start | CAA: who may issue certs | SRV: service\nAttacks: DNS hijacking, Fast Flux (TTL ~60s), Double Fast Flux.",
+      "body_fa": "A: آی‌پی ۴ | AAAA: آی‌پی ۶ | MX: سرور ایمیل | NS: سرور نام | CNAME: نام مستعار | TXT: متن (SPF) | PTR: آی‌پی به نام | SOA: شروع ناحیه | CAA: صدور گواهی | SRV: سرویس\nحمله‌ها: هایجک DNS، فست فلاکس (TTL حدود ۶۰ ثانیه)."
+    },
+    {
+      "title_en": "Email: SPF / DKIM / DMARC",
+      "title_fa": "ایمیل: SPF / DKIM / DMARC",
+      "body_en": "SPF: which servers may send. -all=fail, ~all=softfail, ?all=neutral, +all=anyone (UNSAFE).\nDKIM: private-key signature, public key in <selector>._domainkey.\nDMARC: policy at _dmarc.domain — none / quarantine / reject (only reject blocks spoofing).\nBounce: 4xx soft (temporary), 5xx hard (permanent).",
+      "body_fa": "SPF: کدام سرورها مجاز به ارسال‌اند. ‎-all رد، ‎~all رد نرم، ‎+all همه مجاز (ناامن).\nDKIM: امضا با کلید خصوصی، کلید عمومی در ‎<selector>._domainkey.\nDMARC: سیاست در ‎_dmarc.domain — none / quarantine / reject (فقط reject جلوی جعل را می‌گیرد).\nبانس: 4xx موقت، 5xx دائم."
+    },
+    {
+      "title_en": "IDS vs IPS",
+      "title_fa": "IDS در برابر IPS",
+      "body_en": "IDS: beside the path, sees a copy of packets, only alerts, attack reaches the server.\nIPS: inline, inspects live packets, DROPS the attack, server stays safe — but can block legit traffic.\nOrgs run both: IDS for safe visibility, IPS for blocking.",
+      "body_fa": "IDS: کنار مسیر، کپی بسته‌ها را می‌بیند، فقط هشدار می‌دهد، حمله به سرور می‌رسد.\nIPS: وسط مسیر، بسته‌های زنده را بررسی می‌کند، حمله را Drop می‌کند، سرور سالم می‌ماند — ولی ممکن است ترافیک سالم را هم بلاک کند.\nسازمان‌ها هر دو را دارند: IDS برای دید امن، IPS برای مسدودسازی."
+    },
+    {
+      "title_en": "PowerShell abuse — event IDs",
+      "title_fa": "سوءاستفاده از پاورشل — شناسه‌های رویداد",
+      "body_en": "Windows: 4688 process created, 4103 module, 4104 script block logging (GOLD — shows the real script even if Base64).\nSysmon: 1 process, 3 network, 7 image load, 11 file, 13 registry, 19-21 WMI, 22 DNS.\nDefences: AMSI, EDR, WDAC/AppLocker, Constrained Language Mode, JEA, least privilege, SIEM.",
+      "body_fa": "ویندوز: 4688 ساخت فرایند، 4103 ماژول، 4104 لاگ اسکریپت (طلایی — متن واقعی اسکریپت را نشان می‌دهد حتی اگر Base64 باشد).\nSysmon: ۱ فرایند، ۳ شبکه، ۷ بارگذاری تصویر، ۱۱ فایل، ۱۳ رجیستری، ۱۹ تا ۲۱ WMI، ۲۲ DNS.\nدفاع: AMSI، EDR، WDAC/AppLocker، حالت زبان محدود، JEA، کمترین دسترسی، SIEM."
+    },
+    {
+      "title_en": "Kerberos attacks",
+      "title_fa": "حملات کربروس",
+      "body_en": "Kerberoasting: request TGS for a service account, crack offline.\nAS-REP Roasting: accounts without Kerberos pre-auth, take AS-REP, crack offline.\nGolden Ticket: forged TGT with stolen krbtgt hash. Silver Ticket: forged TGS.\nPass-the-Hash / Pass-the-Ticket, DCSync (fake DC replication).\nHunt: bulk ticket requests in Kerberos logs.",
+      "body_fa": "Kerberoasting: درخواست TGS برای حساب سرویس و شکستن آفلاین.\nAS-REP Roasting: حساب‌های بدون پیش‌احراز هویت، گرفتن AS-REP و شکستن آفلاین.\nGolden Ticket: بلیت TGT جعلی با هش krbtgt. Silver Ticket: بلیت TGS جعلی.\nPass-the-Hash / Pass-the-Ticket، DCSync (همانندسازی جعلی DC).\nشکار: درخواست انبوه بلیت در لاگ کربروس."
+    },
+    {
+      "title_en": "Threat hunting — 6 steps",
+      "title_fa": "شکار تهدید — ۶ مرحله",
+      "body_en": "1. Define the goal  2. Form a hypothesis  3. Collect data  4. Hunt  5. Analyse & validate  6. Respond & improve.\nWrite the hypothesis first ('attackers use X'), then pick data sources + queries + expected results.",
+      "body_fa": "۱. تعیین هدف ۲. فرضیه‌سازی ۳. جمع‌آوری داده ۴. شکار ۵. تحلیل و اعتبارسنجی ۶. پاسخ و بهبود.\nاول فرضیه را بنویسید («مهاجمان از X استفاده می‌کنند»)، بعد منبع داده + کوئری + نتیجه‌ی مورد انتظار."
+    },
+    {
+      "title_en": "Crypto essentials",
+      "title_fa": "ضروری‌های رمزنگاری",
+      "body_en": "Hash (one-way, no key): SHA-256 standard; MD5 & SHA-1 weak.\nSymmetric: AES; DES retired. Asymmetric: RSA, Diffie-Hellman key exchange.\nEncoding is NOT encryption: Base64 is reversible with no key — 'encoded' means obfuscated, not secured.\nCIA triad: Confidentiality, Integrity, Availability. AAA: Authentication, Authorization, Accounting.",
+      "body_fa": "هش (یک‌طرفه، بدون کلید): SHA-256 استاندارد؛ MD5 و SHA-1 ضعیف.\nمتقارن: AES؛ DES منسوخ. نامتقارن: RSA، تبادل کلید Diffie-Hellman.\nکدگذاری رمزنگاری نیست: Base64 بدون کلید برگشت‌پذیر است — «کدشده» یعنی مبهم، نه امن.\nسه‌گانه‌ی CIA: محرمانگی، یکپارچگی، دسترس‌پذیری. AAA: احراز هویت، مجوز، حسابرسی."
+    }
+  ],
+  "soc100": [
+    {
+      "n": 1,
+      "title_en": "What a SOC is",
+      "title_fa": "ساک چیست"
+    },
+    {
+      "n": 2,
+      "title_en": "Tier 1 triage",
+      "title_fa": "تریاژ سطح ۱"
+    },
+    {
+      "n": 3,
+      "title_en": "Tier 2 investigation",
+      "title_fa": "تحقیق سطح ۲"
+    },
+    {
+      "n": 4,
+      "title_en": "Tier 3 hunting",
+      "title_fa": "شکار سطح ۳"
+    },
+    {
+      "n": 5,
+      "title_en": "SOC models",
+      "title_fa": "مدل‌های ساک"
+    },
+    {
+      "n": 6,
+      "title_en": "SOC-CMM maturity",
+      "title_fa": "بلوغ SOC-CMM"
+    },
+    {
+      "n": 7,
+      "title_en": "NIST CSF 2.0 six functions",
+      "title_fa": "شش عملکرد NIST CSF 2.0"
+    },
+    {
+      "n": 8,
+      "title_en": "NIST SP 800-61 Rev 3",
+      "title_fa": "NIST SP 800-61 نسخه‌ی ۳"
+    },
+    {
+      "n": 9,
+      "title_en": "SANS PICERL",
+      "title_fa": "PICERL سانس"
+    },
+    {
+      "n": 10,
+      "title_en": "MTTD / MTTA / MTTR",
+      "title_fa": "MTTD / MTTA / MTTR"
+    },
+    {
+      "n": 11,
+      "title_en": "Dwell time",
+      "title_fa": "زمان ماندگاری"
+    },
+    {
+      "n": 12,
+      "title_en": "False positive vs true positive",
+      "title_fa": "مثبت کاذب در برابر واقعی"
+    },
+    {
+      "n": 13,
+      "title_en": "Alert fatigue",
+      "title_fa": "خستگی هشدار"
+    },
+    {
+      "n": 14,
+      "title_en": "What a SIEM does",
+      "title_fa": "سایم چه می‌کند"
+    },
+    {
+      "n": 15,
+      "title_en": "Splunk SPL basics",
+      "title_fa": "مبانی SPL اسپلانک"
+    },
+    {
+      "n": 16,
+      "title_en": "Sentinel KQL basics",
+      "title_fa": "مبانی KQL سنتینل"
+    },
+    {
+      "n": 17,
+      "title_en": "Elastic KQL/EQL",
+      "title_fa": "KQL/EQL الاستیک"
+    },
+    {
+      "n": 18,
+      "title_en": "Chronicle YARA-L + UDM",
+      "title_fa": "YARA-L و UDM کرونیکل"
+    },
+    {
+      "n": 19,
+      "title_en": "QRadar LEEF",
+      "title_fa": "LEEF کیورادار"
+    },
+    {
+      "n": 20,
+      "title_en": "Wazuh basics",
+      "title_fa": "مبانی وازوه"
+    },
+    {
+      "n": 21,
+      "title_en": "Log onboarding",
+      "title_fa": "دریافت لاگ"
+    },
+    {
+      "n": 22,
+      "title_en": "Parsing & normalisation",
+      "title_fa": "پارس و نرمال‌سازی"
+    },
+    {
+      "n": 23,
+      "title_en": "CIM / ECS / OCSF / UDM",
+      "title_fa": "CIM / ECS / OCSF / UDM"
+    },
+    {
+      "n": 24,
+      "title_en": "Correlation rules",
+      "title_fa": "قوانین همبستگی"
+    },
+    {
+      "n": 25,
+      "title_en": "Use cases",
+      "title_fa": "موارد استفاده"
+    },
+    {
+      "n": 26,
+      "title_en": "Windows Event IDs",
+      "title_fa": "شناسه‌های ایونت ویندوز"
+    },
+    {
+      "n": 27,
+      "title_en": "Sysmon Event IDs",
+      "title_fa": "شناسه‌های Sysmon"
+    },
+    {
+      "n": 28,
+      "title_en": "PowerShell logging",
+      "title_fa": "لاگ پاورشل"
+    },
+    {
+      "n": 29,
+      "title_en": "Linux auth.log",
+      "title_fa": "auth.log لینوکس"
+    },
+    {
+      "n": 30,
+      "title_en": "auditd basics",
+      "title_fa": "مبانی auditd"
+    },
+    {
+      "n": 31,
+      "title_en": "journald",
+      "title_fa": "journald"
+    },
+    {
+      "n": 32,
+      "title_en": "syslog / CEF / LEEF",
+      "title_fa": "syslog / CEF / LEEF"
+    },
+    {
+      "n": 33,
+      "title_en": "JSON logs",
+      "title_fa": "لاگ JSON"
+    },
+    {
+      "n": 34,
+      "title_en": "MITRE ATT&CK v19",
+      "title_fa": "مایتر اتک نسخه‌ی ۱۹"
+    },
+    {
+      "n": 35,
+      "title_en": "15 tactics",
+      "title_fa": "۱۵ تاکتیک"
+    },
+    {
+      "n": 36,
+      "title_en": "Phishing T1566",
+      "title_fa": "فیشینگ T1566"
+    },
+    {
+      "n": 37,
+      "title_en": "Exploit public app T1190",
+      "title_fa": "اکسپلویت برنامه‌ی عمومی T1190"
+    },
+    {
+      "n": 38,
+      "title_en": "Valid accounts T1078",
+      "title_fa": "حساب معتبر T1078"
+    },
+    {
+      "n": 39,
+      "title_en": "External remote services T1133",
+      "title_fa": "سرویس راه دور T1133"
+    },
+    {
+      "n": 40,
+      "title_en": "Supply chain T1195",
+      "title_fa": "زنجیره‌ی تامین T1195"
+    },
+    {
+      "n": 41,
+      "title_en": "Drive-by T1189",
+      "title_fa": "درایو-بای T1189"
+    },
+    {
+      "n": 42,
+      "title_en": "Hardware additions T1200",
+      "title_fa": "افزودن سخت‌افزار T1200"
+    },
+    {
+      "n": 43,
+      "title_en": "Removable media T1091",
+      "title_fa": "رسانه‌ی جداشدنی T1091"
+    },
+    {
+      "n": 44,
+      "title_en": "Trusted relationship T1199",
+      "title_fa": "رابطه‌ی اعتماد T1199"
+    },
+    {
+      "n": 45,
+      "title_en": "Execution T1059",
+      "title_fa": "اجرا T1059"
+    },
+    {
+      "n": 46,
+      "title_en": "Persistence T1053",
+      "title_fa": "ماندگاری T1053"
+    },
+    {
+      "n": 47,
+      "title_en": "Privilege escalation",
+      "title_fa": "افزایش دسترسی"
+    },
+    {
+      "n": 48,
+      "title_en": "Defense evasion → Stealth",
+      "title_fa": "گریز از دفاع → پنهان‌کاری"
+    },
+    {
+      "n": 49,
+      "title_en": "Credential access T1003",
+      "title_fa": "دسترسی به اعتبار T1003"
+    },
+    {
+      "n": 50,
+      "title_en": "Discovery",
+      "title_fa": "کشف"
+    },
+    {
+      "n": 51,
+      "title_en": "Lateral movement T1021",
+      "title_fa": "حرکت جانبی T1021"
+    },
+    {
+      "n": 52,
+      "title_en": "Collection",
+      "title_fa": "جمع‌آوری"
+    },
+    {
+      "n": 53,
+      "title_en": "C2 T1071",
+      "title_fa": "C2 T1071"
+    },
+    {
+      "n": 54,
+      "title_en": "Exfiltration",
+      "title_fa": "خروج داده"
+    },
+    {
+      "n": 55,
+      "title_en": "Impact / ransomware",
+      "title_fa": "تاثیر / باج‌افزار"
+    },
+    {
+      "n": 56,
+      "title_en": "Sigma rules",
+      "title_fa": "قوانین سیگما"
+    },
+    {
+      "n": 57,
+      "title_en": "YARA rules",
+      "title_fa": "قوانین یارا"
+    },
+    {
+      "n": 58,
+      "title_en": "Snort rules",
+      "title_fa": "قوانین اسنورت"
+    },
+    {
+      "n": 59,
+      "title_en": "Suricata rules",
+      "title_fa": "قوانین سوریکاتا"
+    },
+    {
+      "n": 60,
+      "title_en": "Zeek logs",
+      "title_fa": "لاگ‌های زیک"
+    },
+    {
+      "n": 61,
+      "title_en": "Wireshark basics",
+      "title_fa": "مبانی وایرشارک"
+    },
+    {
+      "n": 62,
+      "title_en": "Nmap basics",
+      "title_fa": "مبانی ان‌مپ"
+    },
+    {
+      "n": 63,
+      "title_en": "Threat hunting hypothesis",
+      "title_fa": "فرضیه‌ی شکار"
+    },
+    {
+      "n": 64,
+      "title_en": "Diamond Model",
+      "title_fa": "مدل الماس"
+    },
+    {
+      "n": 65,
+      "title_en": "Kill Chain",
+      "title_fa": "زنجیره‌ی کشتار"
+    },
+    {
+      "n": 66,
+      "title_en": "CTI lifecycle",
+      "title_fa": "چرخه‌ی اطلاعات تهدید"
+    },
+    {
+      "n": 67,
+      "title_en": "IOCs vs TTPs",
+      "title_fa": "IOC در برابر TTP"
+    },
+    {
+      "n": 68,
+      "title_en": "MISP",
+      "title_fa": "MISP"
+    },
+    {
+      "n": 69,
+      "title_en": "VirusTotal / AbuseIPDB",
+      "title_fa": "ویروس‌توتال / AbuseIPDB"
+    },
+    {
+      "n": 70,
+      "title_en": "STIX/TAXII",
+      "title_fa": "STIX/TAXII"
+    },
+    {
+      "n": 71,
+      "title_en": "Incident command",
+      "title_fa": "فرماندهی حادثه"
+    },
+    {
+      "n": 72,
+      "title_en": "Containment",
+      "title_fa": "مهار"
+    },
+    {
+      "n": 73,
+      "title_en": "Eradication",
+      "title_fa": "پاک‌سازی"
+    },
+    {
+      "n": 74,
+      "title_en": "Recovery",
+      "title_fa": "بازیابی"
+    },
+    {
+      "n": 75,
+      "title_en": "Lessons learned",
+      "title_fa": "درس‌آموخته"
+    },
+    {
+      "n": 76,
+      "title_en": "Chain of custody",
+      "title_fa": "زنجیره‌ی نگهداری"
+    },
+    {
+      "n": 77,
+      "title_en": "Memory forensics",
+      "title_fa": "فارنزیک حافظه"
+    },
+    {
+      "n": 78,
+      "title_en": "Disk forensics",
+      "title_fa": "فارنزیک دیسک"
+    },
+    {
+      "n": 79,
+      "title_en": "Network forensics",
+      "title_fa": "فارنزیک شبکه"
+    },
+    {
+      "n": 80,
+      "title_en": "Malware triage basics",
+      "title_fa": "تریاژ بدافزار"
+    },
+    {
+      "n": 81,
+      "title_en": "Sandboxing",
+      "title_fa": "سندباکس"
+    },
+    {
+      "n": 82,
+      "title_en": "EDR vs XDR",
+      "title_fa": "EDR در برابر XDR"
+    },
+    {
+      "n": 83,
+      "title_en": "SOAR playbooks",
+      "title_fa": "پلی‌بوک SOAR"
+    },
+    {
+      "n": 84,
+      "title_en": "Python for SOC",
+      "title_fa": "پایتون برای ساک"
+    },
+    {
+      "n": 85,
+      "title_en": "PowerShell for SOC",
+      "title_fa": "پاورشل برای ساک"
+    },
+    {
+      "n": 86,
+      "title_en": "Vulnerability scanning",
+      "title_fa": "اسکن آسیب‌پذیری"
+    },
+    {
+      "n": 87,
+      "title_en": "CVSS scoring",
+      "title_fa": "امتیاز CVSS"
+    },
+    {
+      "n": 88,
+      "title_en": "CISA KEV",
+      "title_fa": "CISA KEV"
+    },
+    {
+      "n": 89,
+      "title_en": "Patching discipline",
+      "title_fa": "نظم وصله"
+    },
+    {
+      "n": 90,
+      "title_en": "CloudTrail / Azure logs",
+      "title_fa": "لاگ‌های CloudTrail / آژور"
+    },
+    {
+      "n": 91,
+      "title_en": "IAM least privilege",
+      "title_fa": "حداقل دسترسی IAM"
+    },
+    {
+      "n": 92,
+      "title_en": "MFA + phishing-resistant MFA",
+      "title_fa": "MFA + MFA مقاوم در برابر فیشینگ"
+    },
+    {
+      "n": 93,
+      "title_en": "Conditional access",
+      "title_fa": "دسترسی شرطی"
+    },
+    {
+      "n": 94,
+      "title_en": "Kerberos attacks",
+      "title_fa": "حملات کربروس"
+    },
+    {
+      "n": 95,
+      "title_en": "Zero Trust",
+      "title_fa": "اعتماد صفر"
+    },
+    {
+      "n": 96,
+      "title_en": "Network segmentation",
+      "title_fa": "سگمنتیشن شبکه"
+    },
+    {
+      "n": 97,
+      "title_en": "Firewalls",
+      "title_fa": "فایروال‌ها"
+    },
+    {
+      "n": 98,
+      "title_en": "IDS vs IPS",
+      "title_fa": "IDS در برابر IPS"
+    },
+    {
+      "n": 99,
+      "title_en": "VPN hardening",
+      "title_fa": "سخت‌افزاری VPN"
+    },
+    {
+      "n": 100,
+      "title_en": "Backups 3-2-1",
+      "title_fa": "بکاپ ۳-۲-۱"
+    }
+  ],
+  "career_map": [
+    {
+      "step_en": "Zero → Tier 1 Analyst",
+      "step_fa": "صفر → تحلیلگر سطح ۱",
+      "desc_en": "SOC basics, networking, logs, triage. Certs: Security+, CC. 0–1 year.",
+      "desc_fa": "مبانی ساک، شبکه، لاگ و تریاژ. گواهی: Security+."
+    },
+    {
+      "step_en": "Tier 1 → Tier 2 Analyst",
+      "step_fa": "سطح ۱ → سطح ۲",
+      "desc_en": "Investigation depth, SIEM queries, IR. Certs: CySA+, SC-200. 1–3 years.",
+      "desc_fa": "عمق تحقیق، کوئری سایم و پاسخ به حادثه. گواهی: CySA+، SC-200."
+    },
+    {
+      "step_en": "Tier 2 → Tier 3 / Hunter / Detection Engineer",
+      "step_fa": "سطح ۲ → سطح ۳ / شکارچی / مهندس تشخیص",
+      "desc_en": "Hunting, detection-as-code, DFIR. Certs: GCIH, GCIA. 3–5 years.",
+      "desc_fa": "شکار، تشخیص به‌صورت کد و فارنزیک. گواهی: GCIH، GCIA."
+    },
+    {
+      "step_en": "Tier 3 → SOC Lead",
+      "step_fa": "سطح ۳ → سرپرست ساک",
+      "desc_en": "Team leadership, metrics, reporting, mentoring. 5+ years.",
+      "desc_fa": "رهبری تیم، معیارها، گزارش و مربی‌گری."
+    },
+    {
+      "step_en": "SOC Lead → SOC Manager → CISO",
+      "step_fa": "سرپرست → مدیر ساک → CISO",
+      "desc_en": "Strategy, budget, risk, governance. Certs: CISSP, CISM. 8+ years.",
+      "desc_fa": "استراتژی، بودجه، ریسک و حکمرانی. گواهی: CISSP، CISM."
+    }
+  ],
+  "extras": {
+    "wellness_en": "Burnout is a SOC risk. Rotate alert duty, protect handover time, take real breaks, and use the 'stop and breathe' pause on long shifts. A tired analyst misses the true positive.",
+    "wellness_fa": "فرسودگی یک ریسک ساک است. وظیفه‌ی هشدار را بچرخانید، زمان تحویل را حفظ کنید و در شیفت‌های طولانی مکث کنید. تحلیلگر خسته مثبت واقعی را از دست می‌دهد.",
+    "ethics_en": "What an analyst may/may not do: only access data your role requires, never read colleagues' private data, preserve evidence properly, report up — never hide an incident. Privacy and evidence law vary by country; follow your organisation's policy and the law.",
+    "ethics_fa": "تحلیلگر چه می‌تواند/نمی‌تواند: فقط به داده‌ی مورد نیاز نقشت دسترسی داشته باش، داده‌ی خصوصی همکاران را نخوان، شواهد را درست حفظ کن و حادثه را پنهان نکن.",
+    "zero_trust_en": "Zero Trust in 5 steps: 1 verify identity (MFA everywhere), 2 secure devices, 3 segment the network, 4 protect apps (least privilege), 5 protect data (encrypt + DLP). Verify every step.",
+    "zero_trust_fa": "اعتماد صفر در ۵ قدم: ۱ تایید هویت، ۲ امن کردن دستگاه، ۳ سگمنتیشن شبکه، ۴ محافظت اپ، ۵ محافظت داده.",
+    "managers_en": "For non-technical bosses: the SOC watches your systems 24/7, finds attacks early and limits damage. 'We are secure' means risk is managed, not zero. Read the SOC report for: incidents, MTTD/MTTR, coverage gaps, top risks.",
+    "managers_fa": "برای مدیران غیرفنی: ساک سیستم‌ها را شبانه‌روزی پایش می‌کند، حمله را زود پیدا و آسیب را محدود می‌کند. «امن هستیم» یعنی ریسک مدیریت شده، نه صفر.",
+    "family_en": "Home/small-business pack: router password changed + firmware updated, MFA on email/banking, automatic updates on, backups of photos/documents, kids' devices with screen-time and safe search.",
+    "family_fa": "بسته‌ی خانه/کسب‌وکار کوچک: رمز روتر عوض و فریمور به‌روز، MFA روی ایمیل/بانک، به‌روزرسانی خودکار، بکاپ عکس/سند و دستگاه کودکان با کنترل.",
+    "english_en": "SOC English you need: 'We detected suspicious activity on host X at 10:00.' 'The alert is a true positive.' 'Containment is complete; eradication is in progress.' 'Please approve the password reset.'",
+    "english_fa": "انگلیسی ساک: گزارش حادثه، تیکت و تماس — جمله‌های آماده در اپ.",
+    "history_en": "SOC History Museum: Morris Worm 1988 → ILOVEYOU 2000 → Stuxnet 2010 → Target 2013 → WannaCry/NotPetya 2017 → SolarWinds 2020 → Colonial 2021 → MOVEit 2023 → Change Healthcare 2024. Each attack taught the industry one lesson.",
+    "history_fa": "موزه‌ی تاریخ ساک: از کرم موریس ۱۹۸۸ تا امروز — هر حمله یک درس به صنعت آموخت.",
+    "salary_en": "Salary & job market (APPROXIMATE, varies widely by country and employer — treat as a rough guide, not a promise): Tier 1 is an entry role; Tier 3 and detection engineers earn significantly more; SOC managers more again. Skills demanded: SIEM queries, triage, IR, cloud. Getting hired with no experience: home lab + Splunk/Sentinel free tiers + a portfolio of labs and rules.",
+    "salary_fa": "حقوق و بازار کار (تقریبی و متغیر — راهنمای تقریبی، نه قول): سطح ۱ ورودی است؛ سطح ۳ و مهندس تشخیص به‌مراتب بیشتر؛ مدیر بیشتر. ورود بدون تجربه: آزمایشگاه خانگی + نمونه‌کار.",
+    "budget_en": "Home lab budgets: FREE — VirtualBox + Wazuh + Sysmon + Splunk Free + Atomic Red Team. $100 — a used mini-PC + more RAM. $500 — a dedicated lab server + managed switch for segmentation practice.",
+    "budget_fa": "بودجه‌ی آزمایشگاه خانگی: رایگان — VirtualBox + وازوه + سیس‌مان + اسپلانک رایگان. ۱۰۰ دلار — مینی‌پی‌سی دست‌دوم. ۵۰۰ دلار — سرور آزمایشگاهی + سوئیچ.",
+    "checklists_en": "Checklist library: Triage (verify → scope → decide), IR (prepare → detect → contain → eradicate → recover → lessons), Handover (open alerts, ongoing incidents, watch items), Patching (inventory → KEV → patch → verify), Backup test (restore → time it → record).",
+    "checklists_fa": "کتابخانه‌ی چک‌لیست: تریاژ، پاسخ به حادثه، تحویل شیفت، وصله و تست بکاپ.",
+    "industries_en": "Threats by industry: banking — fraud, BEC, ATM/branch attacks; health — ransomware on hospitals, patient data; energy — OT/ICS, wipers; retail — POS malware, web skimming (Magecart). Priorities differ; the SOC method is the same.",
+    "industries_fa": "تهدید بر اساس صنعت: بانک — کلاهبرداری؛ سلامت — باج‌افزار بیمارستانی؛ انرژی — OT؛ خرده‌فروشی — بدافزار POS و اسکیمر وب.",
+    "cookbook_en": "SOAR cookbook (5 recipes in v1): 1 enrich an IOC (geo + reputation), 2 isolate a host, 3 disable a user, 4 open a ticket with context, 5 block an IOC at the firewall. Every recipe has a safety check: never auto-isolate a domain controller or a safety system.",
+    "cookbook_fa": "کتاب آشپزی SOAR: غنی‌سازی IOC، ایزوله کردن میزبان، غیرفعال کردن کاربر، باز کردن تیکت و بلاک IOC — با بررسی ایمنی.",
+    "secure_coding_en": "Secure coding for SOC: SQLi — vulnerable: query = 'SELECT * FROM users WHERE id=' + input; fixed: parameterized query. XSS — vulnerable: innerHTML = userInput; fixed: textContent + output encoding. SSRF — vulnerable: fetch(userUrl); fixed: allowlist + block metadata IPs.",
+    "secure_coding_fa": "کدنویسی امن برای ساک: SQLi با کوئری پارامتری، XSS با کدگذاری خروجی و SSRF با لیست مجاز.",
+    "hunting_notes_en": "Hunt field notes template: Hypothesis → Data sources → Queries → Findings → Next hunt. One page per hunt; keep them — they become your personal detection library.",
+    "hunting_notes_fa": "قالب یادداشت شکار: فرضیه → منابع داده → کوئری → یافته → شکار بعد.",
+    "evidence_en": "Evidence locker: hash everything (SHA-256) at collection, store originals read-only, keep a chain-of-custody log (who/when/why), work on copies, and keep timelines in UTC.",
+    "evidence_fa": "گنجه‌ی شواهد: هش SHA-256، ذخیره‌ی فقط‌خواندنی، ثبت زنجیره‌ی نگهداری و کار روی کپی.",
+    "mobile_gap_en": "Mobile SOC gap (honest): Android/iOS give analysts far less telemetry than Windows/Linux — no Sysmon equivalent, limited EDR. Teach the gap: rely on MDM, app logs, network logs and IdP signals instead.",
+    "mobile_gap_fa": "شکاف ساک موبایل (صادقانه): اندروید/iOS تل‌متری بسیار کمتری از ویندوز/لینوکس می‌دهند — به MDM، لاگ اپ، لاگ شبکه و IdP تکیه کنید.",
+    "mentors_en": "Finding a mentor: ask one specific question, not 'teach me everything'. Offer value back (notes, lab write-ups). Meet monthly, keep it short, and thank them by showing progress.",
+    "mentors_fa": "یافتن مربی: یک سوال مشخص بپرس، ارزش برگردان (یادداشت، گزارش آزمایشگاه) و ماهانه کوتاه ملاقات کن.",
+    "api_en": "API security for SOC (OWASP API Top 10): BOLA (one user reading another's data), broken auth, excessive data exposure, rate limits. Watch: API gateway logs per key, unusual record counts, new endpoints.",
+    "api_fa": "امنیت API برای ساک (OWASP API Top 10): BOLA، احراز هویت شکسته و افشای بیش‌ازحد داده.",
+    "forensics_win_en": "Windows forensics: EVTX logs, Prefetch, Shimcache, Amcache, registry (Run keys, USBSTOR), SRUM. Defender's view: what ran, when, by whom.",
+    "forensics_win_fa": "فارنزیک ویندوز: EVTX، Prefetch، Shimcache، Amcache و رجیستری.",
+    "forensics_lin_en": "Linux forensics: bash history, auth.log, systemd journal, cron/at, auditd, deleted-but-open files (/proc). Finding the attacker in a Linux box starts with auth.log.",
+    "forensics_lin_fa": "فارنزیک لینوکس: تاریخچه‌ی bash، auth.log، journal، کرون و auditd."
+  },
+  "exam_planner_en": "Pick an exam (Security+, CySA+, SC-200, Splunk Core) and a date. Work backwards: 12 weeks = 2 lessons/week + 1 lab/week + mock exam in week 11 + review in week 12. The app's study plan (Weeks 1–24) maps to it.",
+  "exam_planner_fa": "یک آزمون و یک تاریخ انتخاب کن و به عقب برنامه‌ریزی کن: ۱۲ هفته = ۲ درس در هفته + ۱ آزمایشگاه + آزمون آزمایشی هفته‌ی ۱۱."
+}

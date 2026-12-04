@@ -3,7 +3,7 @@
 # Verifies local master is pushed and the GitHub release for the current version exists.
 set -e
 cd "$(dirname "$0")/.."
-VERSION=$(grep '^version:' pubspec.yaml | cut -d' ' -f2 | cut -d'+' -f1)
+VERSION=$(node -e "console.log(require('./app/package.json').version)")
 echo "Local version: $VERSION"
 git status --porcelain && echo "Working tree clean" || true
 git fetch origin

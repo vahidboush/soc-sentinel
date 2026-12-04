@@ -1,23 +1,26 @@
 ; SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved.
 ; Inno Setup installer script for the Windows build of SOC Sentinel.
 ; Built on the GitHub Actions windows-latest runner by
-; .github/workflows/release-windows.yml, which passes:
-;   /DAppVersion="1.0.3"  (from the release tag, without the leading v)
-;   /DBuildDir="<absolute path to build\windows\x64\runner\Release>"
+; .github/workflows/release.yml, which passes:
+;   /DAppVersion="2.0.0"  (from the release tag, without the leading v)
+;   /DBuildDir="<absolute path to the react-native-windows Release folder>"
 ;   /DOutDir="<absolute path to the folder for the setup .exe>"
+;   /DAppExe="ComSocsentinelSocsentinel.exe"  (react-native-windows output)
 ; The installer is a SINGLE .exe the user downloads and double-clicks.
 ; The portable version is a zip of the same Release folder (see docs/WINDOWS.md).
 #ifndef AppVersion
-  #define AppVersion "1.0.3"
+  #define AppVersion "2.0.0"
 #endif
 #ifndef BuildDir
-  #define BuildDir "build\\windows\\x64\\runner\\Release"
+  #define BuildDir "app\\windows\\ComSocsentinelSocsentinel\\x64\\Release\\ComSocsentinelSocsentinel"
 #endif
 #ifndef OutDir
   #define OutDir "installer-output"
 #endif
+#ifndef AppExe
+  #define AppExe "ComSocsentinelSocsentinel.exe"
+#endif
 #define AppName "SOC Sentinel by VahidBoush"
-#define AppExe "soc_sentinel.exe"
 
 [Setup]
 AppId={{7C3A9F2E-4B1D-4E8A-9F6C-2D5A8B3E1F04}

@@ -1,0 +1,227 @@
+# SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved.
+# Release — builds Android (React Native), Windows (react-native-windows)
+# and Linux (legacy Flutter) and attaches the artifacts to the GitHub
+# release for the pushed tag.
+#
+# ATTACH RULE (owner, 2026-12-04): artifacts are attached ONLY on round
+# major versions (2.0.0, 3.0.0, ...). Override a single release with
+# workflow_dispatch input force_attach. On non-attaching tags the jobs
+# still build + verify (green checks) and upload nothing to the release.
+# v2.0.0 is the first round major under this rule: Linux zip + first APK +
+# Windows installer/portable together.
+name: Release
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build release assets for (e.g. v2.0.0)'
+        required: true
+        default: 'v2.0.0'
+      force_attach:
+        description: 'Attach assets even if not a round major version'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      attach: ${{ steps.v.outputs.attach }}
+    steps:
+      - name: Derive version and attach decision from tag
+        id: v
+        run: |
+          TAG="${{ github.ref_name }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then TAG="${{ inputs.tag }}"; fi
+          VERSION="${TAG#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          MINOR="${VERSION#*.}"; MINOR="${MINOR%%.*}"; PATCH="${VERSION##*.}"
+          ATTACH=false
+          if [ "$MINOR" = "0" ] && [ "$PATCH" = "0" ]; then ATTACH=true; fi
+          if [ "${{ inputs.force_attach }}" = "true" ]; then ATTACH=true; fi
+          echo "attach=$ATTACH" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG version=$VERSION attach=$ATTACH"
+  android-apk:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Sync shared data into the app
+        working-directory: app
+        run: node scripts/sync-data.js
+      - name: Build Android release APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease
+      - name: Rename APK
+        run: cp app/android/app/build/outputs/apk/release/app-release.apk "soc-sentinel-android-v${{ needs.version.outputs.version }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: soc-sentinel-android-v${{ needs.version.outputs.version }}.apk
+  windows-build:
+    needs: version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Sync shared data into the app
+        working-directory: app
+        run: node scripts/sync-data.js
+      - name: Build Windows (release, no launch)
+        working-directory: app
+        run: npx react-native run-windows --release --no-packager --no-launch
+      - name: Locate Windows output and package installer + portable
+        shell: pwsh
+        run: |
+          $version = "${{ needs.version.outputs.version }}"
+          $exe = Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -Filter "ComSocsentinelSocsentinel.exe" -File | Select-Object -First 1
+          if (-not $exe) { Write-Error "Windows exe not found under x64\Release"; exit 1 }
+          $buildDir = $exe.Directory.FullName
+          Write-Host "Windows build dir: $buildDir"
+          Get-ChildItem $buildDir | Select-Object Name, Length
+          $fonts = Get-ChildItem $buildDir -Filter "Samim*.ttf" -File
+          if ($fonts.Count -lt 3) { Write-Error "Samim fonts missing from Windows build output (found $($fonts.Count), need 3)"; exit 1 }
+          Write-Host "Samim fonts in output: $($fonts.Count)"
+          $outDir = "$env:GITHUB_WORKSPACE\installer-output"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+          # NOTE: do NOT run `iscc /?` — it prints help and exits 1.
+          iscc /DAppVersion="$version" /DBuildDir="$buildDir" /DOutDir="$outDir" /DAppExe="ComSocsentinelSocsentinel.exe" packaging\windows-installer.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Compress-Archive -Path "$buildDir\*" -DestinationPath "$outDir\soc-sentinel-windows-v$version-portable.zip"
+          Get-ChildItem $outDir | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-assets
+          path: installer-output/
+  legacy-linux:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
+      - name: Install Linux build dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build clang libgtk-3-dev
+      - run: flutter pub get
+        working-directory: legacy/flutter-v1
+      - run: flutter analyze
+        working-directory: legacy/flutter-v1
+      - run: flutter test
+        working-directory: legacy/flutter-v1
+      - run: flutter build linux --release
+        working-directory: legacy/flutter-v1
+      - name: Zip Linux bundle (legacy Flutter build)
+        run: |
+          cd legacy/flutter-v1/build/linux/x64/release/bundle
+          zip -r "$GITHUB_WORKSPACE/soc-sentinel-linux-v${{ needs.version.outputs.version }}.zip" . >/dev/null
+          ls -la "$GITHUB_WORKSPACE/soc-sentinel-linux-v${{ needs.version.outputs.version }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-zip
+          path: soc-sentinel-linux-v${{ needs.version.outputs.version }}.zip
+  publish:
+    needs: [version, android-apk, windows-build, legacy-linux]
+    if: needs.version.outputs.attach == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-assets
+          path: installer-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-zip
+      - name: Attach all artifacts to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          name: SOC Sentinel by VahidBoush ${{ needs.version.outputs.tag }}
+          body: |
+            SOC Sentinel by VahidBoush ${{ needs.version.outputs.tag }}
+            Owner & author: VahidBoush — https://github.com/vahidboush/soc-sentinel
+            Build: SOCS-${{ needs.version.outputs.version }}-VahidBoush
+            Bilingual EN/FA SOC & SIEM app for Windows, Linux and Android.
+            Official builds only from this repo. No tracking, no phone-home.
+
+            Rebuilt from scratch in React Native (v2.0.0): a completely new
+            design, new navigation, Samim font for all Persian text, same
+            content and more — every lesson, case study, lab, quiz, exam,
+            detection rule, cheat sheet, simulator and the Academy from v1,
+            plus ATT&CK v19 and NIST SP 800-61 Rev 3. Linux ships as the
+            legacy Flutter build in this release; Android and Windows are
+            the new React Native builds.
+
+            بازسازی کامل با ری‌اکت نیتیو (نسخه ۲٫۰٫۰): طراحی کاملاً جدید،
+            ناوبری جدید، فونت صمیم برای همه‌ی متن‌های فارسی، با همان محتوا
+            و بیشتر — همه‌ی درس‌ها، مطالعات موردی، آزمایشگاه‌ها، آزمون‌ها،
+            قوانین تشخیص، برگه‌های تقلب، شبیه‌ساز و آکادمی نسخه‌ی ۱، به‌علاوه‌ی
+            ATT&CK نسخه‌ی ۱۹ و NIST SP 800-61 Rev 3. نسخه‌ی لینوکس در این
+            انتشار همان ساخت قدیمی فلاتر است؛ اندروید و ویندوز ساخت‌های
+            جدید ری‌اکت نیتیو هستند.
+
+            Android — one file:
+            • soc-sentinel-android-v${{ needs.version.outputs.version }}.apk — install on your phone (allow install from this file once).
+
+            اندروید — یک فایل:
+            • فایل apk — روی گوشی نصب کنید (یک بار اجازه‌ی نصب از این فایل را بدهید).
+
+            Windows — two files, pick one:
+            • soc-sentinel-windows-v${{ needs.version.outputs.version }}-setup.exe — installer (single .exe): run it, it installs SOC Sentinel and adds a Start menu + desktop shortcut.
+            • soc-sentinel-windows-v${{ needs.version.outputs.version }}-portable.zip — portable: extract anywhere and run ComSocsentinelSocsentinel.exe, no install needed.
+
+            ویندوز — دو فایل، یکی را انتخاب کنید:
+            • فایل setup.exe — نصب‌کننده‌ی تک‌فایلی: اجرا کنید، برنامه نصب می‌شود و میانبر می‌سازد.
+            • فایل portable.zip — پرتابل: هرجا باز کنید و ComSocsentinelSocsentinel.exe را اجرا کنید، بدون نصب.
+
+            Linux — one file (legacy Flutter build):
+            • soc-sentinel-linux-v${{ needs.version.outputs.version }}.zip — extract and run the `soc_sentinel` binary inside.
+
+            لینوکس — یک فایل (ساخت قدیمی فلاتر):
+            • فایل zip — باز کنید و فایل اجرایی `soc_sentinel` داخل آن را اجرا کنید.
+          files: |
+            soc-sentinel-android-v${{ needs.version.outputs.version }}.apk
+            installer-output/soc-sentinel-windows-v${{ needs.version.outputs.version }}-setup.exe
+            installer-output/soc-sentinel-windows-v${{ needs.version.outputs.version }}-portable.zip
+            soc-sentinel-linux-v${{ needs.version.outputs.version }}.zip
+          draft: false
+          prerelease: false

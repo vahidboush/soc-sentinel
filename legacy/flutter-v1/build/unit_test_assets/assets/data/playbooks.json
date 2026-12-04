@@ -1,0 +1,48 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "note": "Sample/anonymised logs only. No real customer data. No secrets.",
+  "playbooks": [
+    {
+      "title_en": "Phishing",
+      "title_fa": "فیشینگ",
+      "steps_en": "1 Verify headers and URLs. 2 Quarantine the message. 3 Reset credentials if clicked. 4 Block IOCs. 5 Notify users. 6 Lessons learned.",
+      "steps_fa": "۱ بررسی هدر و URL. ۲ قرنطینه‌ی پیام. ۳ ریست رمز در صورت کلیک. ۴ بلاک IOCها. ۵ اطلاع به کاربران. ۶ درس‌آموخته."
+    },
+    {
+      "title_en": "Ransomware",
+      "title_fa": "باج‌افزار",
+      "steps_en": "1 Isolate affected hosts. 2 Preserve evidence. 3 Identify strain and scope. 4 Restore from clean backup. 5 Do not pay without legal review. 6 Post-incident review.",
+      "steps_fa": "۱ ایزوله کردن میزبان‌ها. ۲ حفظ شواهد. ۳ شناسایی نوع و دامنه. ۴ بازیابی از بکاپ سالم. ۵ پرداخت فقط با بررسی حقوقی. ۶ بازبینی پس از حادثه."
+    },
+    {
+      "title_en": "Business Email Compromise",
+      "title_fa": "کلاهبرداری ایمیلی تجاری",
+      "steps_en": "1 Confirm with the sender out-of-band. 2 Freeze transfers. 3 Review mailbox rules. 4 Reset and enforce MFA. 5 Report to bank and legal.",
+      "steps_fa": "۱ تایید با فرستنده از کانال دیگر. ۲ توقف انتقال‌ها. ۳ بررسی قوانین صندوق. ۴ ریست و اجبار MFA. ۵ گزارش به بانک و حقوقی."
+    },
+    {
+      "title_en": "Insider Threat",
+      "title_fa": "تهدید داخلی",
+      "steps_en": "1 Verify with HR/legal. 2 Preserve logs quietly. 3 Limit access. 4 Investigate scope. 5 Follow HR process.",
+      "steps_fa": "۱ تایید با منابع انسانی/حقوقی. ۲ حفظ بی‌سروصدای لاگ‌ها. ۳ محدود کردن دسترسی. ۴ بررسی دامنه. ۵ دنبال کردن روند منابع انسانی."
+    },
+    {
+      "title_en": "DDoS",
+      "title_fa": "حمله‌ی منع سرویس",
+      "steps_en": "1 Confirm with ISP/CDN. 2 Enable mitigation. 3 Monitor upstream. 4 Communicate status. 5 Review afterwards.",
+      "steps_fa": "۱ تایید با ISP/CDN. ۲ فعال کردن کاهش اثر. ۳ پایش بالادست. ۴ اطلاع‌رسانی وضعیت. ۵ بازبینی پس از آن."
+    },
+    {
+      "title_en": "Data Breach",
+      "title_fa": "نشت داده",
+      "steps_en": "1 Contain and preserve evidence. 2 Scope what data left. 3 Legal and regulator notification. 4 Notify affected people. 5 Remediate and review.",
+      "steps_fa": "۱ مهار و حفظ شواهد. ۲ تعیین داده‌ی خارج‌شده. ۳ اطلاع به حقوقی و رگولاتور. ۴ اطلاع به افراد آسیب‌دیده. ۵ اصلاح و بازبینی."
+    }
+  ]
+}

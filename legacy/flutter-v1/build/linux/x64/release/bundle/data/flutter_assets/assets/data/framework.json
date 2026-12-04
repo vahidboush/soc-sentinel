@@ -1,0 +1,116 @@
+{
+  "owner": "VahidBoush",
+  "build_id": "SOCS-2.0.0-VahidBoush",
+  "app": "SOC Sentinel by VahidBoush",
+  "version": "2.0.0",
+  "repo": "https://github.com/vahidboush/soc-sentinel",
+  "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
+  "sources_checked": "2026-12-04",
+  "nist_csf_2_functions": [
+    {
+      "id": "Govern",
+      "title_fa": "حکمرانی",
+      "desc_en": "Strategy, policy, roles, risk management and oversight.",
+      "desc_fa": "استراتژی، سیاست، نقش‌ها، مدیریت ریسک و نظارت."
+    },
+    {
+      "id": "Identify",
+      "title_fa": "شناسایی",
+      "desc_en": "Assets, risks, vulnerabilities and dependencies.",
+      "desc_fa": "دارایی‌ها، ریسک‌ها، آسیب‌پذیری‌ها و وابستگی‌ها."
+    },
+    {
+      "id": "Protect",
+      "title_fa": "محافظت",
+      "desc_en": "Safeguards: identity, training, data and platform security.",
+      "desc_fa": "محافظت‌ها: هویت، آموزش، امنیت داده و پلتفرم."
+    },
+    {
+      "id": "Detect",
+      "title_fa": "تشخیص",
+      "desc_en": "Continuous monitoring, anomaly and event detection.",
+      "desc_fa": "پایش پیوسته، ناهنجاری و تشخیص رویداد."
+    },
+    {
+      "id": "Respond",
+      "title_fa": "پاسخ",
+      "desc_en": "Incident response, analysis, mitigation and communication.",
+      "desc_fa": "پاسخ به حادثه، تحلیل، کاهش اثر و ارتباطات."
+    },
+    {
+      "id": "Recover",
+      "title_fa": "بازیابی",
+      "desc_en": "Restore services, learn lessons, improve.",
+      "desc_fa": "بازگردانی خدمات، درس‌آموخته و بهبود."
+    }
+  ],
+  "soc_cmm_levels": [
+    "Initial",
+    "Managed",
+    "Defined",
+    "Quantitatively Managed",
+    "Optimising"
+  ],
+  "breach_stats": [
+    {
+      "stat_en": "Vulnerability exploitation is the #1 initial access in DBIR 2026 (~31%)",
+      "stat_fa": "سوءاستفاده از آسیب‌پذیری برترین دسترسی اولیه در DBIR 2026 (~۳۱٪)",
+      "source": "Verizon DBIR 2026"
+    },
+    {
+      "stat_en": "Stolen credentials 13% and phishing 16% of initial access (DBIR 2026)",
+      "stat_fa": "اعتبار سرقتی ۱۳٪ و فیشینگ ۱۶٪ از دسترسی اولیه (DBIR 2026)",
+      "source": "Verizon DBIR 2026"
+    },
+    {
+      "stat_en": "Human element in 62% of breaches (DBIR 2026)",
+      "stat_fa": "عامل انسانی در ۶۲٪ نشت‌ها (DBIR 2026)",
+      "source": "Verizon DBIR 2026"
+    },
+    {
+      "stat_en": "Ransomware in 48% of breaches; third-party involvement 48% (DBIR 2026)",
+      "stat_fa": "باج‌افزار در ۴۸٪ نشت‌ها؛ دخالت طرف ثالث ۴۸٪ (DBIR 2026)",
+      "source": "Verizon DBIR 2026"
+    },
+    {
+      "stat_en": "DBIR 2025: credentials 22%, vuln 20%, ransomware 44%, median payout $115k",
+      "stat_fa": "DBIR 2025: اعتبار ۲۲٪، آسیب‌پذیری ۲۰٪، باج‌افزار ۴۴٪، میانه‌ی پرداخت ۱۱۵ هزار دلار",
+      "source": "Verizon DBIR 2025"
+    },
+    {
+      "stat_en": "IBM Cost of a Data Breach 2025: global average $4.44m, US record $10.22m",
+      "stat_fa": "IBM 2025: میانگین جهانی ۴٫۴۴ میلیون دلار، آمریکا ۱۰٫۲۲ میلیون دلار",
+      "source": "IBM Cost of a Data Breach 2025"
+    },
+    {
+      "stat_en": "CISA KEV: 1,811 entries as of 4 Dec 2026, ~20% ransomware-linked",
+      "stat_fa": "CISA KEV: ۱۸۱۱ مورد تا ۴ دسامبر ۲۰۲۶، حدود ۲۰٪ مرتبط با باج‌افزار",
+      "source": "CISA KEV"
+    },
+    {
+      "stat_en": "Enterprise SIEMs detect on average only ~24% of ATT&CK techniques",
+      "stat_fa": "سایم‌های سازمانی به‌طور میانگین فقط ~۲۴٪ تکنیک‌های مایتر را تشخیص می‌دهند",
+      "source": "Detection-coverage research"
+    }
+  ],
+  "attck_chain": [
+    "Reconnaissance",
+    "Resource Development",
+    "Initial Access",
+    "Execution",
+    "Persistence",
+    "Privilege Escalation",
+    "Defense Evasion",
+    "Credential Access",
+    "Discovery",
+    "Lateral Movement",
+    "Collection",
+    "Command and Control",
+    "Exfiltration",
+    "Impact"
+  ],
+  "incident_response_en": "NIST SP 800-61 Rev 3 (Apr 2025, CSF-2.0-aligned). Rev 2 was withdrawn 3 Apr 2025. Operational playbook: SANS PICERL (6 steps). Also ISO/IEC 27035-1:2023.",
+  "incident_response_fa": "NIST SP 800-61 نسخه‌ی ۳ (آوریل ۲۰۲۵). نسخه‌ی ۲ در ۳ آوریل ۲۰۲۵ پس گرفته شد. دستور کار عملیاتی: SANS PICERL و ISO/IEC 27035-1:2023.",
+  "nist_csf_2_en": "NIST CSF 2.0 (26 Feb 2024): 6 functions, 22 categories, 106 subcategories.",
+  "nist_csf_2_fa": "چارچوب NIST نسخه‌ی ۲٫۰ (۲۶ فوریه‌ی ۲۰۲۴): ۶ عملکرد، ۲۲ دسته، ۱۰۶ زیرشاخه."
+}

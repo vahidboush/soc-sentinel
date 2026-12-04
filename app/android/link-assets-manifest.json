@@ -1,0 +1,25 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/OFL.txt",
+      "sha1": "41308704844c6718d5284ea78d7493a1566917ff"
+    },
+    {
+      "path": "assets/fonts/README.md",
+      "sha1": "c7f798a47e6beaa61b977d6503a1ceefa940cf9d"
+    },
+    {
+      "path": "assets/fonts/Samim-Bold.ttf",
+      "sha1": "2df69a7ec1e2c129ba1386083057bc271eb884b9"
+    },
+    {
+      "path": "assets/fonts/Samim-Medium.ttf",
+      "sha1": "9b9ad26b618bf8827d24abe4e269a2136b5450a6"
+    },
+    {
+      "path": "assets/fonts/Samim.ttf",
+      "sha1": "842a764f4884d9db38a499f4ad68ecd1b4ebc27c"
+    }
+  ]
+}

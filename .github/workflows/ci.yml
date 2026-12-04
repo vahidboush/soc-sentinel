@@ -1,4 +1,6 @@
 # SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved.
+# CI for the React Native rebuild (v2.0.0+). Flutter now lives only in
+# legacy/flutter-v1/ (Linux build, verified by the legacy-linux job).
 name: CI
 on:
   push:
@@ -8,27 +10,118 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/setup-node@v4
         with:
-          flutter-version: '3.50.1'
-          channel: 'stable'
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Sync shared data into the app
+        working-directory: app
+        run: node scripts/sync-data.js
+      - name: Verify Samim font files (SHA-256, all three locations)
+        run: ./scripts/verify-fonts.sh
+      - run: npx tsc --noEmit
+        working-directory: app
+      - run: npx eslint src __tests__ --max-warnings 25
+        working-directory: app
+      - run: npx jest
+        working-directory: app
+      - name: Metro bundle (Android, release)
+        working-directory: app
+        run: |
+          npx react-native bundle --platform android --dev false \
+            --entry-file index.js \
+            --bundle-output /tmp/soc-sentinel-android.bundle \
+            --assets-dest /tmp/soc-sentinel-android-assets
+          ls -la /tmp/soc-sentinel-android.bundle
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Sync shared data into the app
+        working-directory: app
+        run: node scripts/sync-data.js
+      - name: Build Android release APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease
+      - name: Verify APK
+        run: |
+          ls -la app/android/app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging app/android/app/build/outputs/apk/release/app-release.apk | grep -E "package:|application-label"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: app/android/app/build/outputs/apk/release/app-release.apk
   windows:
-    # Windows build verification on every push — the app must build on
-    # windows-latest (Visual Studio 2022 + Desktop C++ workload is
-    # preinstalled on the runner). This job only verifies; release
-    # artifacts are attached by .github/workflows/release-windows.yml,
-    # only on round major versions (or a one-off owner exception).
+    # React Native Windows build verification on every push — the app must
+    # build on windows-latest (Visual Studio 2022 + Desktop C++ workload
+    # is preinstalled on the runner). This job only verifies; release
+    # artifacts are attached by .github/workflows/release.yml, only on
+    # round major versions (or a one-off owner exception).
     runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Sync shared data into the app
+        working-directory: app
+        run: node scripts/sync-data.js
+      - run: npx tsc --noEmit
+        working-directory: app
+      - run: npx jest
+        working-directory: app
+      - name: Build Windows (release, no launch)
+        working-directory: app
+        run: npx react-native run-windows --release --no-packager --no-launch
+      - name: Show Windows output
+        shell: pwsh
+        run: |
+          Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize
+      - name: Verify Samim fonts are in the built output
+        shell: pwsh
+        run: |
+          $fonts = Get-ChildItem app\windows\ComSocsentinelSocsentinel\x64\Release -Recurse -Filter "Samim*.ttf" -File
+          if ($fonts.Count -lt 3) { Write-Error "Samim fonts missing from Windows build output (found $($fonts.Count), need 3)"; exit 1 }
+          $fonts | Select-Object FullName, Length
+  legacy-linux:
+    # The Flutter app is legacy since v2.0.0, but its Linux build still
+    # ships as the Linux artifact on round major versions, so it must keep
+    # building on every push.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
           channel: 'stable'
+      - name: Install Linux build dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build clang libgtk-3-dev
       - run: flutter pub get
+        working-directory: legacy/flutter-v1
       - run: flutter analyze
+        working-directory: legacy/flutter-v1
       - run: flutter test
-      - run: flutter build windows --release
+        working-directory: legacy/flutter-v1
+      - run: flutter build linux --release
+        working-directory: legacy/flutter-v1
