@@ -74,7 +74,11 @@ jobs:
     # windows-2022 with VS 2022 does NOT work). NOTE: windows-latest
     # ships only Windows SDK 10.0.26100.0 while RNW 0.85 pins 10.0.22621.0
     # — the SDK version is overridden to 10.0.26100.0 in
-    # app/Directory.Build.props (see the comment there). This job only
+    # app/Directory.Build.props (see the comment there). NOTE 2: the
+    # runner has no v143 (VS 2022) C++ toolset, but RNW 0.85 native
+    # modules (e.g. AsyncStorage) hardcode PlatformToolset v143, so the
+    # job installs it into the VS 2026 instance with vs_installer first
+    # (MSB8020 otherwise). This job only
     # verifies; release artifacts are attached by
     # .github/workflows/release.yml, only on round major versions (or a
     # one-off owner exception).
@@ -96,6 +100,19 @@ jobs:
         working-directory: app
       - run: npx jest
         working-directory: app
+      - name: Install MSVC v143 build tools (native deps target v143)
+        shell: pwsh
+        run: |
+          # windows-latest ships VS 2026 (v18, v145 toolset) only, but
+          # react-native-windows 0.85 native modules (e.g. AsyncStorage)
+          # hardcode PlatformToolset v143 (VS 2022) — without it MSBuild
+          # fails with MSB8020. VS 2026 can host the v143 toolset side by
+          # side, so install it into the VS 2026 instance via the Visual
+          # Studio Installer (component id from Microsoft's VS 18.x
+          # component directory: MSVC v143 - VS 2022 C++ x64/x86, v14.44).
+          $installer = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe'
+          & $installer modify --installPath 'C:\Program Files\Microsoft Visual Studio\18\Enterprise' --add Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64 --quiet --norestart --wait
+          if ($LASTEXITCODE -ne 0) { Write-Error "vs_installer modify failed with exit code $LASTEXITCODE"; exit 1 }
       - name: Build Windows (release, no launch)
         working-directory: app
         run: npx react-native run-windows --release --no-packager --no-launch
