@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Windows App SDK 1.8 added a build check (WindowsAppSDKVerifyTransitiveDependencies)
+    that reads each project's packages.config and errors if any WinAppSDK sub-package
+    from the nuspec is missing from it. It is a FALSE POSITIVE for
+    @react-native-async-storage/async-storage (2.x/3.x): its Windows project (authored
+    for RNW 0.74) still ships a packages.config listing only Microsoft.Windows.CppWinRT,
+    while its WinAppSDK reference comes via PackageReference through the
+    react-native-windows property sheets (Uwp.CppLib.targets) — i.e. the reference
+    EXISTS, just not in packages.config. The check then fails the Release build with:
+      "No references were found for these Windows App SDK transitive dependencies ...
+       [ReactNativeAsyncStorage.vcxproj]"
+    Microsoft documents this exact suppression in the targets file itself
+    ("...or suppress this error by setting WindowsAppSDKVerifyTransitiveDependencies
+    = false in your project"). This file applies it to every project under app/
+    (MSBuild auto-imports the nearest Directory.Build.props walking up from each
+    project directory — this is the nearest one for the autolinked libraries in
+    node_modules). The app project itself has no packages.config, so the check
+    was already skipped there; only the library projects need the suppression.
+    See docs/HANDOVER.md ("Windows — AsyncStorage / WinAppSDK check").
+  -->
+  <PropertyGroup>
+    <WindowsAppSDKVerifyTransitiveDependencies>false</WindowsAppSDKVerifyTransitiveDependencies>
+  </PropertyGroup>
+</Project>
