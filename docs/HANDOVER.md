@@ -7,6 +7,10 @@
 - After the fix: `flutter analyze` exits 0, "No issues found!", `flutter test` 6/6. v1.0.1 also adds +2 rules (VEC-SSRF-001, VEC-API-001) +4 quiz questions; rules 18, coverage 18, quiz 34.
 - release.sh version bump must NEVER clobber non-semver version strings: it now only overwrites `version` when it matches `^\d+\.\d+\.\d+$` (mitre.json keeps `attck_version: "ATT&CK v19 (2026-04-28)"` as its own key; the data test checks it).
 
+## Release policy — Linux build every 5th version (owner, 2026-12-04)
+- Linux is BUILT + verified locally on EVERY version, but ATTACHED to the GitHub release only every 5th version (patch % 5 == 0 → 1.0.0, 1.0.5, 1.0.10, …; x.y.0 milestones included). See `scripts/release.sh` (header comment) — override once with `FORCE_LINUX=1`. Android APK (when it builds) is still attached whenever it exists. Every version still gets pushed + tagged + a release with notes.
+- v1.0.0 keeps its Linux zip. v1.0.1's Linux asset was REMOVED from the release after the rule landed, and its notes now say the Linux build ships with v1.0.5.
+
 ## State as of 2026-12-04 (v1.0.0 — built, release in progress)
 - Academy + cases + solutions shipped in-app (see docs/ACADEMY.md, docs/CASE-STUDIES.md, docs/SOLUTIONS.md). 20 data files. IDEAS.md holds 100 ideas (owner: Muse, parent agent).
 

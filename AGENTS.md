@@ -32,6 +32,7 @@ flutter pub get && flutter analyze && flutter test
 
 - `flutter analyze`: exits 1 on ANY info-level issue — always verify the REAL exit code (run without a pipe). Fix deprecations for real; never delete CI and never suppress a lint repo-wide to get green. (v1.0.0 CI was red on 12 info-only deprecations; fixed in v1.0.1 by migrating to `material_ui`, `RadioGroup`, `onReorderItem` — see docs/HANDOVER.md.)
 - Do not mark any branch complete while any part is untested or unfinished.
+- Release policy (owner, 2026-12-04): the Linux bundle is BUILT and verified locally on EVERY version (`./scripts/build-linux.sh` must pass), but ATTACHED to the GitHub release only every 5th version (patch % 5 == 0: 1.0.0, 1.0.5, 1.0.10, …; milestones x.y.0 are covered since patch is 0). Override once with `FORCE_LINUX=1 ./scripts/release.sh <v>`. Every version still gets pushed + tagged + a GitHub release with notes. v1.0.0 keeps its Linux zip; v1.0.1 has none (per this rule).
 - Versioning: small +0.01, medium +0.05/+0.10, milestones to round numbers, strictly increasing, never repeat. Update `lib/branding.dart` (version/buildId), `pubspec.yaml`, and every data file's `version`/`build_id` together — `scripts/release.sh` does this; verify with `flutter test`.
 
 ## The Infinite Law (قانون بی‌نهایت) — outranks any "done" state
