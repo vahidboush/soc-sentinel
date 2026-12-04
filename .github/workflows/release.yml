@@ -115,16 +115,32 @@ jobs:
           # (silent failure, CI run 47412205735). --quiet already blocks
           # until the install completes; Start-Process -Wait holds the
           # step open too and gives a reliable exit code (3010 = success
-          # + reboot pending).
+          # + reboot pending). Keep the flags minimal: run 47415063853
+          # failed with exit code 87 (invalid parameter) using
+          # --quiet --norestart --nocache --log, so --nocache/--log are
+          # dropped too (unproven which flag was rejected — do not
+          # re-add them without evidence).
           $installer = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe'
           if (-not (Test-Path $installer)) { Write-Error "VS Installer not found at $installer"; exit 1 }
-          $vsArgs = @('modify', '--installPath', 'C:\Program Files\Microsoft Visual Studio\18\Enterprise', '--add', 'Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64', '--quiet', '--norestart', '--nocache', '--log', "$env:TEMP\vs_installer_v143.log")
-          $p = Start-Process -FilePath $installer -ArgumentList $vsArgs -Wait -PassThru
-          Write-Host "vs_installer exit code: $($p.ExitCode)"
-          if ($p.ExitCode -notin @(0, 3010)) {
-            Get-Content "$env:TEMP\vs_installer_v143.log" -Tail 60 -ErrorAction SilentlyContinue
-            Write-Error "vs_installer modify failed with exit code $($p.ExitCode)"; exit 1
+          $installPath = 'C:\Program Files\Microsoft Visual Studio\18\Enterprise'
+          function Install-VSComponent($id, $required) {
+            Write-Host "Installing $id ..."
+            $p = Start-Process -FilePath $installer -ArgumentList @('modify', '--installPath', $installPath, '--add', $id, '--quiet', '--norestart') -Wait -PassThru
+            Write-Host "vs_installer exit code for $id : $($p.ExitCode)"
+            if ($p.ExitCode -notin @(0, 3010)) {
+              Get-ChildItem "$env:TEMP\dd_setup_*.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | ForEach-Object { Get-Content $_.FullName -Tail 40 -ErrorAction SilentlyContinue }
+              if ($required) { Write-Error "vs_installer modify failed for $id with exit code $($p.ExitCode)"; exit 1 }
+              Write-Host "WARNING: optional component $id failed to install (exit $($p.ExitCode)); continuing — the build will show whether it was needed"
+            }
           }
+          # The v143 C++ compiler tools (MSB8020 without them). The UWP
+          # v143 tools are a separate component group and the MSB8020 was
+          # specifically for application Type UWP, so install that too —
+          # best-effort: if its id is wrong for VS 2026 the build below
+          # will fail with MSB8020 again and say so, instead of this step
+          # blocking a build that might work with the compiler tools only.
+          Install-VSComponent 'Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.x86.x64' $true
+          Install-VSComponent 'Microsoft.VisualStudio.ComponentGroup.UWP.VC' $false
       - name: Build Windows (release, no launch)
         working-directory: app
         run: npx react-native run-windows --release --no-packager --no-launch
