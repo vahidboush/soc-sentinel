@@ -7,18 +7,19 @@
 - After the fix: `flutter analyze` exits 0, "No issues found!", `flutter test` 6/6. v1.0.1 also adds +2 rules (VEC-SSRF-001, VEC-API-001) +4 quiz questions; rules 18, coverage 18, quiz 34.
 - release.sh version bump must NEVER clobber non-semver version strings: it now only overwrites `version` when it matches `^\d+\.\d+\.\d+$` (mitre.json keeps `attck_version: "ATT&CK v19 (2026-04-28)"` as its own key; the data test checks it).
 
-## Release policy — Linux build only on round majors (owner, 2026-12-04, refined same day)
-- Linux is BUILT + verified locally on EVERY version, but ATTACHED to the GitHub release ONLY on round major versions (2.0.0, 3.0.0, 4.0.0, …). Supersedes the earlier "every 5th version" rule from the same day. See `scripts/release.sh` (header comment) — override once with `FORCE_LINUX=1`. Android APK (when it builds) is still attached whenever it exists. Every version still gets pushed + tagged + a release with notes.
-- v1.0.0 keeps its Linux zip as the first-release exception. v1.0.1 has no Linux asset; its notes now say the next Linux build ships with v2.0.0.
+## Release policy — Linux AND Android attach only on round majors (owner, 2026-12-04, refined same day)
+- Linux AND the Android APK are BUILT + verified locally on EVERY version, but ATTACHED to the GitHub release ONLY on round major versions (2.0.0, 3.0.0, 4.0.0, …). Supersedes the earlier "Linux-only-on-round-majors, APK whenever it exists" rule. See `scripts/release.sh` (header comment) — override once with `FORCE_LINUX=1` / `FORCE_APK=1`. An Android build failure aborts `release.sh`. Every version still gets pushed + tagged + a release with notes.
+- v1.0.0 keeps its Linux zip as the first-release exception. v1.0.1 has no Linux asset; its notes now say the next Linux build ships with v2.0.0. The first APK ships with v2.0.0 (v1.0.2 verifies the fixed build but attaches no APK).
 - Versioning (owner rule, enforced): steps scale with update size — small fix +0.01, medium +0.05/+0.10, big milestone jumps to the next round number (2.0, 3.0, …). Strictly increasing, never repeat. Jump + reason for every version is recorded in the version log in docs/ROADMAP.md.
 
 ## State as of 2026-12-04 (v1.0.0 — built, release in progress)
 - Academy + cases + solutions shipped in-app (see docs/ACADEMY.md, docs/CASE-STUDIES.md, docs/SOLUTIONS.md). 20 data files. IDEAS.md holds 100 ideas (owner: Muse, parent agent).
 
-## Android — BLOCKED for v1.0.0 (Linux verified, Android not built)
-- Symptom: `flutter build apk` fails in ~10s: `Plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.5.7'] was not found` — Gradle cannot resolve the plugin artifact from the Gradle Central Plugin Repository.
-- Ruled out: network (curl to plugins.gradle.org returns 200; Java + proxy + Hatch CA fetches the POM, HTTP 200); stale daemon (stopped, --no-daemon retried); cached miss (deleted the kotlin-dsl descriptor/files cache, retried — same failure); Gradle distribution (wrapper points at local file:///home/hatch/workspace/tmp/gradle-9.5.0-all.zip, which works).
-- Next fix to try (v1.0.1): download the plugin marker + kotlin-dsl artifacts via curl into the Gradle module cache, or pin the flutter_tools Gradle plugin differently, or build Android on a machine with direct internet. Do NOT claim an APK exists until `build/app/outputs/flutter-apk/app-release.apk` is on disk.
+## Android — BLOCKED for v1.0.0, FIXED in v1.0.2 (2026-12-04)
+- Symptom: `flutter build apk` failed in ~10s: `Plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.5.7'] was not found` — Gradle could not resolve the plugin artifact from the Gradle Central Plugin Repository.
+- Ruled out (all wrong turns): network (curl to plugins.gradle.org returns 200; Java + proxy + Hatch CA fetches the POM, HTTP 200); stale daemon (stopped, --no-daemon retried); cached miss (deleted the kotlin-dsl descriptor/files cache, retried — same failure); Gradle distribution (wrapper points at local file:///home/hatch/workspace/tmp/gradle-9.5.0-all.zip, which works).
+- **Root cause (found 2026-12-04): Gradle ran with the WRONG user home.** Agents run as root, but Java's `user.home` is `/root`, so Gradle used `/root/.gradle` — which had NO `gradle.properties` (no proxy config) and an empty module cache. The proxy config + warm cache live in `/home/hatch/.gradle` (`~/.bashrc` sets `GRADLE_USER_HOME="$HOME/.gradle"`, but exec shells do not source `~/.bashrc`). Every earlier "fix" inspected the wrong cache (`/home/hatch/.gradle`) while Gradle read `/root/.gradle`. Proof: the Gradle log said `Initialized native services in: /root/.gradle/native`; `/root/.gradle/gradle.properties` did not exist; the marker POM for kotlin-dsl 6.5.7 (which depends on `org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.5.7`, already cached under `/home/hatch/.gradle`) curls HTTP 200.
+- **Fix:** `scripts/build-android.sh` now exports `GRADLE_USER_HOME="$HOME/.gradle"` before invoking Flutter (durable, in-repo — survives VM replacement); `~/.gradle/gradle.properties` was also copied to `/root/.gradle/gradle.properties` as belt-and-braces (system-level, will NOT survive a VM replacement). Stale daemons stopped first. After the fix `flutter build apk --release --obfuscate --split-debug-info` produced `build/app/outputs/flutter-apk/app-release.apk` — verified valid APK (aapt2: package `com.socsentinel.soc_sentinel`, 48,009,584 bytes / 48.0 MB). Do NOT claim an APK exists until that file is on disk.
 - Windows build: not attempted on this Linux VM (needs a Windows machine with Flutter); `scripts/build-windows.sh` is ready. Release notes must say so.
 
 ## State as of 2026-12-04 (v1.0.0 — built, release in progress)
@@ -38,9 +39,9 @@
 - Goal: goal_582c5ad08917.
 
 ## What is next (in order)
-1. **v1.0.1 (+0.01):** incorporate the deep-research pack when it lands — `~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` (report.md + notes/01–04 were still skeletons on 2026-12-04; check them first). Targets: Chronicle, LogRhythm, ESQL, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Then +4 rules, +2 labs, +10 quiz questions.
-2. **v1.0.2+:** keep expanding one verified piece at a time (more ATT&CK techniques, rules, labs, questions, vectors).
-3. **v1.1.0 / v2.0.0 / v3.0.0:** see `docs/ROADMAP.md`.
+1. **v1.0.3 (+0.01):** more simulator scenarios, more heatmap techniques, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground. Incorporate the deep-research pack when it lands — `~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` (report.md + notes/01–04 were still skeletons on 2026-12-04; check them first). Targets: Chronicle, LogRhythm, ESQL, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC.
+2. **v1.0.4+:** keep expanding one verified piece at a time (more ATT&CK techniques, rules, labs, questions, vectors).
+3. **v1.1.0 / v2.0.0 / v3.0.0:** see `docs/ROADMAP.md`. v2.0.0 is the first round major under the new rule — it ships BOTH the Linux zip and the first APK.
 
 ## How to pick up work
 1. Read `AGENTS.md` (rules, branding, anti-theft, versioning) and this file.

@@ -4,14 +4,15 @@
 # Bumps version everywhere (branding, pubspec, all data build_ids), tests,
 # builds Linux (+ Android if possible), commits, tags, pushes, creates a GitHub release.
 #
-# LINUX ATTACH RULE (owner, 2026-12-04, refined same day):
-# The Linux bundle is BUILT and verified locally on EVERY version
-# (./scripts/build-linux.sh must pass), but it is ATTACHED to the GitHub
-# release ONLY on round major versions: 2.0.0, 3.0.0, 4.0.0, ...
-# (v1.0.0 keeps its zip as the first-release exception.)
-# Override for a one-off attach with FORCE_LINUX=1. Android APK (when it
-# builds) is still attached whenever it exists. Every version still gets
-# pushed + tagged + a GitHub release with notes.
+# LINUX + ANDROID ATTACH RULE (owner, 2026-12-04, refined same day):
+# The Linux bundle AND the Android APK are BUILT and verified locally on
+# EVERY version (./scripts/build-linux.sh and ./scripts/build-android.sh
+# must both pass — an Android build failure aborts the release), but they
+# are ATTACHED to the GitHub release ONLY on round major versions: 2.0.0,
+# 3.0.0, 4.0.0, ... (v1.0.0 keeps its Linux zip as the first-release
+# exception; the first APK ships with v2.0.0.)
+# Override for a one-off attach with FORCE_LINUX=1 / FORCE_APK=1.
+# Every version still gets pushed + tagged + a GitHub release with notes.
 #
 # VERSIONING (owner rule, enforced): version steps scale with the size of
 # the update — small fix +0.01, medium +0.05/+0.10, big milestone jumps to
@@ -48,7 +49,8 @@ print("version bumped everywhere to", version)
 PY
 ./scripts/test.sh
 ./scripts/build-linux.sh
-if ./scripts/build-android.sh; then APK=1; else echo "Android build failed - releasing Linux only"; APK=0; fi
+./scripts/build-android.sh
+APK=1
 git add -A
 git commit -m "SOC Sentinel by VahidBoush v$VERSION" || echo "nothing new to commit"
 git tag -a "v$VERSION" -m "SOC Sentinel by VahidBoush v$VERSION" || echo "tag exists"
@@ -63,15 +65,23 @@ else
   ATTACH_LINUX=0
   LINUX_NOTE="No Linux binary attached to this version — Linux ships only on round major versions (next: v$((MAJOR + 1)).0.0); the app is still built and tested on Linux every version."
 fi
+if [ "${FORCE_APK:-0}" = "1" ] || { [ "$MINOR" = "0" ] && [ "$PATCH" = "0" ]; }; then
+  ATTACH_APK=1
+  APK_NOTE="Android APK attached (round major version)."
+else
+  ATTACH_APK=0
+  APK_NOTE="No Android APK attached to this version — the APK is built and verified locally on every version, and ships only on round major versions (first APK: v2.0.0)."
+fi
 NOTES="SOC Sentinel by VahidBoush v$VERSION
 Owner & author: VahidBoush — https://github.com/vahidboush/soc-sentinel
 Build: $BUILD_ID
 Bilingual EN/FA SOC & SIEM app for Windows, Linux and Android.
 Official builds only from this repo. No tracking, no phone-home.
-$LINUX_NOTE"
+$LINUX_NOTE
+$APK_NOTE"
 ASSETS=()
 [ "$ATTACH_LINUX" = 1 ] && ASSETS+=("/tmp/soc-sentinel-linux-v$VERSION.zip")
-[ "$APK" = 1 ] && ASSETS+=(build/app/outputs/flutter-apk/app-release.apk)
+[ "$ATTACH_APK" = 1 ] && ASSETS+=(build/app/outputs/flutter-apk/app-release.apk)
 if [ ${#ASSETS[@]} -gt 0 ]; then
   gh release create "v$VERSION" --title "SOC Sentinel by VahidBoush v$VERSION" --notes "$NOTES" "${ASSETS[@]}" || gh release view "v$VERSION"
 else
