@@ -69,6 +69,13 @@ try {
   if ($proc.HasExited) { Write-Error "Exe exited during smoke test with code $($proc.ExitCode)"; exit 1 }
   Write-Host "Exe alive after launch. PID=$($proc.Id) MainWindowTitle='$title' MainWindowHandle=$($proc.MainWindowHandle)"
   if (-not $title) { Write-Warning "No main window title captured within 45s (process is alive; runner desktop may not expose it)." }
+  # Let the JS bundle load and first screen render before screenshot /
+  # final alive check (a screenshot ~2s after launch is just a blank
+  # window even for a healthy app).
+  Start-Sleep -Seconds 20
+  $proc.Refresh()
+  if ($proc.HasExited) { Write-Error "Exe exited while rendering first screen with code $($proc.ExitCode)"; exit 1 }
+  Write-Host "Exe still alive after 20s render wait. MainWindowTitle='$($proc.MainWindowTitle)'"
 
   if ($ScreenshotPath) {
     try {
