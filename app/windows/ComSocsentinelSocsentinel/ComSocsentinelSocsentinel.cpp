@@ -50,11 +50,15 @@ _Use_decl_annotations_ int CALLBACK WinMain(HINSTANCE instance, HINSTANCE, PSTR 
   // JS Entry file to use when loading from Metro:
   settings.DebugBundlePath(L"index");
 
-#if BUNDLE
+#if defined(BUNDLE) || !defined(_DEBUG)
   // Disable hot reload - bundle will be loaded from prebuilt bundle file.
+  // RNW's Bundle.Cpp.targets defines BUNDLE when UseBundle=true
+  // (Release default), but do not rely on that alone: a shipped
+  // (non-debug) build must NEVER try to load JS from Metro / the
+  // network. The app is fully offline.
   settings.UseFastRefresh(false);
 #else
-  // Enable hot reload - load the JS bundle from Metro
+  // Enable hot reload - load the JS bundle from Metro (Debug only)
   settings.UseFastRefresh(true);
 #endif
 #if _DEBUG

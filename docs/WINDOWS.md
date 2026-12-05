@@ -22,6 +22,17 @@ Two files, pick one:
 Both contain the exact same app (bilingual EN/FA, offline-first).
 Official builds come only from the repo above.
 
+**Self-contained since v2.0.1:** the Windows build carries the
+Windows App SDK runtime DLLs app-locally
+(`WindowsAppSDKSelfContained=true` + `WindowsPackageType=None` in the
+app `.vcxproj`), so the installer and the portable zip run on a clean
+Windows 11 machine with no runtime download and no network/TLS
+dependency. v2.0.0 was framework-dependent (bootstrapper only, no
+runtime DLLs in the zip) and gave a TLS error on open on machines
+without that runtime — fixed in v2.0.1, which ships Windows files
+only. CI verifies the runtime DLLs are in the portable zip and that
+the exe launches (`scripts/verify-windows-output.ps1`).
+
 ## Build it from source (Windows 11)
 
 Requirements: Windows 10/11 64-bit, about 10 GB free disk.
@@ -95,7 +106,10 @@ verified on every push via CI. One-off override: run the
 - SmartScreen warns on the installer: the builds are unsigned (no
   code-signing certificate yet) — click "More info" → "Run anyway".
   Only download from the official repo releases page.
-- The app needs no internet: all content is bundled (offline-first).
+- The app needs no internet: all content is bundled (offline-first),
+  and since v2.0.1 the Windows App SDK runtime is bundled too
+  (self-contained). If an older portable build (v2.0.0) shows a TLS
+  error on open, download v2.0.1 or later instead.
 - Persian text shows a fallback font: the Samim TTFs are missing from
   the Windows `Assets\` folder — see the Fonts section above.
 

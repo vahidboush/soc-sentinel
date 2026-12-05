@@ -7,6 +7,12 @@
     <EntryPointProjectUniqueName>..\ComSocsentinelSocsentinel\ComSocsentinelSocsentinel.vcxproj</EntryPointProjectUniqueName>
     <DebuggerType>NativeOnly</DebuggerType>
     <BackgroundTaskDebugEngines>NativeOnly</BackgroundTaskDebugEngines>
+    <!-- Self-contained Windows App SDK deployment (v2.0.1 portable/TLS
+         fix) — Microsoft's guidance: when a Windows Application
+         Packaging Project exists, set this here as well as in the app
+         project. The shipped artifacts are the unpackaged installer +
+         portable zip; see the app .vcxproj for the full rationale. -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <PropertyGroup Label="ReactNativeWindowsProps">
     <ReactNativeWindowsDir Condition="'$(ReactNativeWindowsDir)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), 'node_modules\react-native-windows\package.json'))\node_modules\react-native-windows\</ReactNativeWindowsDir>

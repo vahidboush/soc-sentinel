@@ -130,12 +130,20 @@ jobs:
           Get-ChildItem $outDir -Recurse -File | Where-Object { $_.Extension -in '.exe', '.bundle' -or $_.Name -like 'Samim*' } | Select-Object FullName, Length | Format-Table -AutoSize | Out-String | Write-Host
           Write-Host "--- project Bundle dir (JS bundle source) ---"
           Get-ChildItem 'app\windows\ComSocsentinelSocsentinel\Bundle' -Recurse -File -ErrorAction SilentlyContinue | Select-Object FullName, Length | Format-Table -AutoSize | Out-String | Write-Host
-      - name: Verify Samim fonts are in the built output
+      - name: Verify self-contained runtime + fonts + bundle, launch smoke test
         shell: pwsh
         run: |
-          $fonts = Get-ChildItem app\windows\x64\Release -Recurse -Filter "Samim*.ttf" -File
-          if ($fonts.Count -lt 3) { Write-Error "Samim fonts missing from Windows build output (found $($fonts.Count), need 3)"; exit 1 }
-          $fonts | Select-Object FullName, Length
+          # v2.0.0 shipped framework-dependent (Bootstrap DLL only, no
+          # WinAppSDK runtime) and the owner got a TLS error opening the
+          # portable build. This proves the runtime DLLs are app-local
+          # and the exe actually launches and stays alive.
+          ./scripts/verify-windows-output.ps1 -BuildDir app\windows\x64\Release -Launch -ScreenshotPath "$env:RUNNER_TEMP\soc-sentinel-windows.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-launch-screenshot
+          path: ${{ runner.temp }}/soc-sentinel-windows.png
+          if-no-files-found: ignore
   legacy-linux:
     # The Flutter app is legacy since v2.0.0, but its Linux build still
     # ships as the Linux artifact on round major versions, so it must keep

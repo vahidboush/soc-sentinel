@@ -15,6 +15,43 @@
     <DefaultLanguage>en-US</DefaultLanguage>
     <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
     <AppxPackage>false</AppxPackage>
+    <!--
+      Truly portable / offline Windows deployment (v2.0.1 fix).
+
+      v2.0.0 shipped framework-dependent: the portable zip contained
+      Microsoft.WindowsAppRuntime.Bootstrap.dll but NO Windows App SDK
+      runtime DLLs (no Microsoft.UI.Xaml.dll, no
+      Microsoft.WindowsAppRuntime.dll), so on a machine without the
+      runtime installed the bootstrapper / Deployment Manager tried to
+      obtain it at first launch and the owner got a TLS error instead
+      of the app. The app itself makes no network calls.
+
+      Fix, per Microsoft's self-contained deployment guidance:
+      - WindowsPackageType=None: this is an unpackaged Win32 app
+        (shipped as Inno Setup installer + portable zip, not MSIX).
+      - WindowsAppSDKSelfContained=true: the Windows App SDK Framework
+        binaries are copied app-locally into the build output, so the
+        portable folder / installer runs on a clean Windows 11 machine
+        with no runtime download and no network/TLS dependency.
+      - WindowsAppSdkBootstrapInitialize=false: self-contained apps
+        carry the Framework binaries app-locally and do not need
+        Bootstrapper initialization.
+      - WindowsAppSdkDeploymentManagerInitialize=false: the app does
+        not use Main/Singleton functionality (no push notifications);
+        Microsoft advises opting out of the Deployment Manager
+        auto-initializer (default-on since WinAppSDK 1.8) in that case,
+        so nothing tries to deploy packages at startup.
+      - WindowsAppSdkUndockedRegFreeWinRTInitialize=true: explicit,
+        because the default only applies when OutputType is Exe/WinExe
+        and this C++ project sets ConfigurationType instead.
+      CI verifies the runtime DLLs are present in the output and in
+      the portable zip, and that the exe launches.
+    -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+    <WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
+    <WindowsAppSdkUndockedRegFreeWinRTInitialize>true</WindowsAppSdkUndockedRegFreeWinRTInitialize>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="ReactNativeWindowsProps">
