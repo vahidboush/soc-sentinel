@@ -9,10 +9,12 @@
 # still build + verify (green checks) and upload nothing to the release.
 # v2.0.0 is the first round major under this rule: Linux zip + first APK +
 # Windows installer/portable together.
-# One-off exception v2.0.1 (owner feedback 2026-12-05): Windows portable
-# gave a TLS error on open (framework-dependent WinAppSDK deployment);
-# the fix release attaches Windows setup.exe + portable.zip ONLY
-# (no Linux/APK). Pause again after v2.0.1 for the owner's re-check.
+# One-off exception v2.0.1 was planned (Windows TLS fix) but superseded
+# before release by v2.1.0 (owner feedback 2026-12-05): Windows TLS fix +
+# blank-white first-screen fix + Android UI overhaul. v2.1.0 attaches
+# Windows setup.exe + portable.zip AND the Android APK (owner-review
+# exception so he can check the Android UI), no Linux. Pause again after
+# v2.1.0 for the owner's re-check.
 name: Release
 on:
   push:
@@ -38,6 +40,7 @@ jobs:
       tag: ${{ steps.v.outputs.tag }}
       attach: ${{ steps.v.outputs.attach }}
       attach_windows: ${{ steps.v.outputs.attach_windows }}
+      attach_apk: ${{ steps.v.outputs.attach_apk }}
     steps:
       - name: Derive version and attach decision from tag
         id: v
@@ -52,11 +55,13 @@ jobs:
           if [ "$MINOR" = "0" ] && [ "$PATCH" = "0" ]; then ATTACH=true; fi
           if [ "${{ inputs.force_attach }}" = "true" ]; then ATTACH=true; fi
           ATTACH_WINDOWS=$ATTACH
-          # One-off v2.0.1 Windows TLS/portable fix: Windows assets only.
-          if [ "$VERSION" = "2.0.1" ]; then ATTACH_WINDOWS=true; fi
+          ATTACH_APK=$ATTACH
+          # v2.1.0 owner-review exception: Windows + APK, no Linux.
+          if [ "$VERSION" = "2.1.0" ]; then ATTACH_WINDOWS=true; ATTACH_APK=true; fi
           echo "attach=$ATTACH" >> "$GITHUB_OUTPUT"
           echo "attach_windows=$ATTACH_WINDOWS" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG version=$VERSION attach=$ATTACH attach_windows=$ATTACH_WINDOWS"
+          echo "attach_apk=$ATTACH_APK" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG version=$VERSION attach=$ATTACH attach_windows=$ATTACH_WINDOWS attach_apk=$ATTACH_APK"
   android-apk:
     needs: version
     runs-on: ubuntu-latest
@@ -241,50 +246,67 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           TAG: ${{ needs.version.outputs.tag }}
           ATTACH: ${{ needs.version.outputs.attach }}
+          ATTACH_APK: ${{ needs.version.outputs.attach_apk }}
         run: |
           mkdir -p publish-assets
           cp "installer-output/soc-sentinel-windows-v${VERSION}-setup.exe" publish-assets/
           cp "installer-output/soc-sentinel-windows-v${VERSION}-portable.zip" publish-assets/
-          if [ "$ATTACH" = "true" ]; then
+          if [ "$ATTACH_APK" = "true" ]; then
             cp "soc-sentinel-android-v${VERSION}.apk" publish-assets/
+          fi
+          if [ "$ATTACH" = "true" ]; then
             cp "soc-sentinel-linux-v${VERSION}.zip" publish-assets/
           fi
           ls -la publish-assets/
-          if [ "$VERSION" = "2.0.1" ] && [ "$ATTACH" != "true" ]; then
+          if [ "$VERSION" = "2.1.0" ] && [ "$ATTACH" != "true" ]; then
             cat > release-notes.md <<EOF
           SOC Sentinel by VahidBoush ${TAG}
           Owner & author: VahidBoush — https://github.com/vahidboush/soc-sentinel
           Build: SOCS-${VERSION}-VahidBoush
 
-          Windows bugfix (patch +0.01): the v2.0.0 Windows portable build
-          gave a TLS error on open and did not start. Root cause: it was
-          framework-dependent — the zip contained the Windows App SDK
-          bootstrapper but no Windows App SDK runtime DLLs, so on a
-          machine without that runtime installed it tried to obtain it
-          at first launch. The app itself makes no network calls.
-          v2.0.1 is self-contained (WindowsAppSDKSelfContained +
-          WindowsPackageType=None, Deployment Manager / Bootstrapper
-          auto-initializers off): the runtime DLLs ship app-locally, so
-          both the installer and the portable zip run offline on a clean
-          Windows 11 machine with no download. CI verifies the runtime
-          DLLs are in the portable zip and that the exe launches.
-          Windows files only in this release (no Linux/APK — round-major rule).
+          Medium update (+0.10) from owner review of v2.0.0:
+          1) Windows TLS fix: the v2.0.0 portable build gave a TLS error on
+             open. Root cause: framework-dependent Windows App SDK
+             deployment (bootstrapper in the zip, no runtime DLLs), so a
+             machine without that runtime tried to obtain it at launch.
+             The app itself makes no network calls. v2.1.0 is
+             self-contained: runtime DLLs ship app-locally, installer and
+             portable run offline on clean Windows 11, no download.
+          2) Windows blank-screen fix: the window launched but rendered
+             blank white because react-native-gesture-handler /
+             safe-area-context have no Windows native implementation here.
+             Windows now uses App.windows.tsx + a self-contained
+             navigation (plain Views), and CI fails if the launch
+             screenshot is blank (white-pixel check).
+          3) Android UI overhaul: coherent design system, polished home /
+             learn / academy / practice / quiz / simulator screens,
+             Samim + RTL, accessibility and touch targets.
+          Windows + Android APK in this release (owner-review exception);
+          no Linux (round-major rule). Paused after this release for the
+          owner's re-check.
 
-          Windows — two files, pick one:
+          Android — one file:
+          • soc-sentinel-android-v${VERSION}.apk — install on your phone.
+
+          Windows — two files, pick one (self-contained, offline):
           • soc-sentinel-windows-v${VERSION}-setup.exe — installer (single .exe).
           • soc-sentinel-windows-v${VERSION}-portable.zip — portable: extract anywhere and run ComSocsentinelSocsentinel.exe, no install needed.
 
-          رفع اشکال ویندوز (نسخه ۲٫۰٫۱): نسخه پرتابل ۲٫۰٫۰ هنگام باز شدن
-          خطای TLS می‌داد و اجرا نمی‌شد. علت: وابسته به ران‌تایم Windows App SDK
-          بود ولی فایل‌های ران‌تایم داخل زیپ نبود و هنگام اجرا تلاش می‌کرد
-          آن را دریافت کند؛ خود برنامه هیچ اتصال شبکه‌ای ندارد. در نسخه
-          ۲٫۰٫۱ ران‌تایم به‌صورت خودکفا داخل خود برنامه قرار گرفته است تا
-          نصب‌کننده و نسخه پرتابل بدون اینترنت روی ویندوز ۱۱ اجرا شوند.
-          در این انتشار فقط فایل‌های ویندوز هستند (بدون لینوکس/APK).
+          به‌روزرسانی متوسط (۲٫۱٫۰) بر اساس بررسی مالک از نسخه ۲٫۰٫۰:
+          ۱) رفع خطای TLS ویندوز: نسخه پرتابل ۲٫۰٫۰ هنگام باز شدن خطای TLS
+          می‌داد؛ علت وابستگی به ران‌تایم Windows App SDK بدون فایل‌های آن
+          بود. در ۲٫۱٫۰ ران‌تایم به‌صورت خودکفا داخل برنامه است و نصب‌کننده
+          و پرتابل بدون اینترنت روی ویندوز ۱۱ اجرا می‌شوند.
+          ۲) رفع صفحه سفید ویندوز: پنجره باز می‌شد ولی سفید بود؛ حالا ویندوز
+          ناوبری مستقل بدون ماژول‌های ناسازگار دارد و CI سفیدی صفحه را چک می‌کند.
+          ۳) بازطراحی رابط کاربری اندروید: سیستم طراحی یکدست، صفحه‌های polished،
+          فونت صمیم و راست‌چین.
+          در این انتشار ویندوز + APK اندروید هستند (استثنای بررسی مالک)؛
+          بدون لینوکس. بعد از این انتشار برای بررسی دوباره مالک پاوز است.
 
-          ویندوز — دو فایل، یکی را انتخاب کنید:
-          • فایل setup.exe — نصب‌کننده‌ی تک‌فایلی.
-          • فایل portable.zip — پرتابل: هرجا باز کنید و ComSocsentinelSocsentinel.exe را اجرا کنید، بدون نصب.
+          اندروید — یک فایل APK.
+          ویندوز — دو فایل، یکی را انتخاب کنید: setup.exe نصب‌کننده تک‌فایلی،
+          یا portable.zip پرتابل بدون نصب.
           EOF
           else
             cat > release-notes.md <<EOF

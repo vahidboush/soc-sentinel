@@ -8,7 +8,11 @@
 # got a TLS error. v2.0.1 sets WindowsAppSDKSelfContained=true +
 # WindowsPackageType=None in the app .vcxproj; this script proves the
 # runtime binaries are actually in the output (next to the exe) and
-# that the exe starts and stays alive. Used by ci.yml + release.yml.
+# that the exe starts, stays alive AND renders a non-blank first screen
+# (screenshot white-pixel check — v2.0.0 launched to a blank white window
+# because gesture-handler/safe-area-context have no Windows native impl;
+# fixed in v2.1.0 with App.windows.tsx + navigation.windows.tsx).
+# Used by ci.yml + release.yml.
 param(
   [Parameter(Mandatory = $true)][string]$BuildDir,
   [switch]$Launch,
@@ -78,6 +82,26 @@ try {
   Write-Host "Exe still alive after 20s render wait. MainWindowTitle='$($proc.MainWindowTitle)'"
 
   if ($ScreenshotPath) {
+    # Bring the app window to the foreground so the screenshot shows it,
+    # not whatever the runner desktop had on top.
+    try {
+      Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class Win32Foreground {
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+}
+"@
+      $proc.Refresh()
+      if ($proc.MainWindowHandle -ne 0) {
+        [Win32Foreground]::ShowWindow($proc.MainWindowHandle, 9) | Out-Null
+        [Win32Foreground]::SetForegroundWindow($proc.MainWindowHandle) | Out-Null
+        Start-Sleep -Seconds 3
+      }
+    } catch {
+      Write-Warning "Foreground activation failed (continuing): $($_.Exception.Message)"
+    }
     try {
       Add-Type -AssemblyName System.Drawing
       Add-Type -AssemblyName System.Windows.Forms
@@ -86,9 +110,29 @@ try {
       $gfx = [System.Drawing.Graphics]::FromImage($bmp)
       $gfx.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
       $bmp.Save($ScreenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
-      $gfx.Dispose(); $bmp.Dispose()
       Write-Host "Screenshot saved: $ScreenshotPath"
+      # Non-blank proof (v2.1.0): the v2.0.0/v2.0.1 window launched but
+      # rendered blank white (gesture-handler/safe-area have no Windows
+      # native impl). Sample pixels; a healthy dark SOC UI is mostly
+      # non-white. Fail loudly if the screen is still ~all white.
+      $total = 0; $white = 0
+      for ($y = 0; $y -lt $bmp.Height; $y += 4) {
+        for ($x = 0; $x -lt $bmp.Width; $x += 4) {
+          $px = $bmp.GetPixel($x, $y)
+          $total++
+          if ($px.R -gt 240 -and $px.G -gt 240 -and $px.B -gt 240) { $white++ }
+        }
+      }
+      $whitePct = [math]::Round(100.0 * $white / $total, 1)
+      Write-Host "Screenshot white-pixel share: $whitePct% ($white/$total sampled)"
+      $gfx.Dispose(); $bmp.Dispose()
+      if ($whitePct -gt 65) {
+        Write-Error "Windows first screen appears BLANK (white-pixel share $whitePct% > 65%). JS tree is not rendering."
+        exit 1
+      }
+      Write-Host "Non-blank first-screen check PASSED (white-pixel share $whitePct%)."
     } catch {
+      if ($_.Exception.Message -like "*BLANK*") { throw }
       Write-Warning "Screenshot capture failed (non-fatal): $($_.Exception.Message)"
     }
   }
