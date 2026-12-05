@@ -6,8 +6,8 @@ import {BRAND} from '../branding';
 import {counts} from '../data';
 import {t} from '../i18n';
 import {useProgress, levelFor} from '../store';
-import {palette, radius, spacing} from '../theme';
-import {Dir, Card, SectionTitle, Txt} from '../components/ui';
+import {layout, palette, radius, spacing} from '../theme';
+import {shared, Dir, Card, Hero, PrimaryButton, ScreenHeader, SectionTitle, Txt} from '../components/ui';
 
 export default function SettingsScreen() {
   const {lang, setLang, xp, resetAll} = useProgress();
@@ -28,11 +28,9 @@ export default function SettingsScreen() {
   };
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content}>
       <Dir>
-        <Txt variant="h1" weight="bold">
-          {t('settings', lang)}
-        </Txt>
+        <ScreenHeader title={t('settings', lang)} />
 
         <SectionTitle title={t('language', lang)} />
         <View style={styles.langRow}>
@@ -42,7 +40,15 @@ export default function SettingsScreen() {
               <Pressable
                 key={l}
                 onPress={() => setLang(l)}
-                style={[styles.langBtn, {backgroundColor: active ? palette.accentDim : palette.surface, borderColor: active ? palette.accent : palette.borderSoft}]}>
+                accessibilityRole="button"
+                accessibilityLabel={l === 'fa' ? 'فارسی' : 'English'}
+                accessibilityState={{selected: active}}
+                android_ripple={{color: palette.accentSoft}}
+                style={({pressed}) => [
+                  styles.langBtn,
+                  active ? styles.langBtnActive : styles.langBtnIdle,
+                  pressed ? styles.pressed : null,
+                ]}>
                 <Txt variant="body" weight="bold" color={active ? palette.accent : palette.text} align="center">
                   {l === 'fa' ? 'فارسی' : 'English'}
                 </Txt>
@@ -57,7 +63,7 @@ export default function SettingsScreen() {
         </Txt>
 
         <SectionTitle title={t('about', lang)} />
-        <Card>
+        <Hero>
           <Txt variant="h2" weight="bold">
             {BRAND.appName} by {BRAND.owner}
           </Txt>
@@ -77,7 +83,7 @@ export default function SettingsScreen() {
             {counts.branches} {t('branches', lang)} · {counts.vectors} {t('vectors', lang)} · {counts.rules}{' '}
             {t('rules', lang)} · {counts.cases} {t('cases', lang)} · {counts.questions} {t('quiz', lang)}
           </Txt>
-        </Card>
+        </Hero>
 
         <SectionTitle title={t('dataSources', lang)} />
         <Card>
@@ -93,11 +99,7 @@ export default function SettingsScreen() {
         </Card>
 
         <SectionTitle title={t('resetProgress', lang)} />
-        <Pressable onPress={confirmReset} style={styles.resetBtn}>
-          <Txt variant="body" weight="bold" color={palette.red} align="center">
-            {t('resetProgress', lang)}
-          </Txt>
-        </Pressable>
+        <PrimaryButton label={t('resetProgress', lang)} onPress={confirmReset} variant="danger" />
         {resetDone ? (
           <Txt variant="small" color={palette.green} align="center" mt="sm">
             {t('done', lang)}
@@ -109,14 +111,17 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
   langRow: {flexDirection: 'row', gap: spacing.md},
-  langBtn: {flex: 1, borderWidth: 1, borderRadius: radius.lg, paddingVertical: spacing.md},
-  resetBtn: {
-    borderColor: palette.red,
+  langBtn: {
+    flex: 1,
     borderWidth: 1,
     borderRadius: radius.lg,
+    minHeight: layout.buttonHeight,
     paddingVertical: spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+  langBtnActive: {backgroundColor: palette.accentSoft, borderColor: palette.accent},
+  langBtnIdle: {backgroundColor: palette.surface, borderColor: palette.borderSoft},
+  pressed: {opacity: 0.75},
 });

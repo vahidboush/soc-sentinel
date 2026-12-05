@@ -36,8 +36,8 @@ describe('bundled data', () => {
   });
 
   it('matches the branding version', () => {
-    expect(BRAND.version).toBe('2.0.0');
-    expect(BRAND.buildId).toBe('SOCS-2.0.0-VahidBoush');
+    expect(BRAND.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(BRAND.buildId).toBe(`SOCS-${BRAND.version}-VahidBoush`);
     expect(BRAND.owner).toBe('VahidBoush');
   });
 

@@ -7,7 +7,7 @@ import {ScrollView, StyleSheet, View} from 'react-native';
 import {t} from '../i18n';
 import {useProgress} from '../store';
 import {palette, spacing} from '../theme';
-import {shared, Dir, Card, PrimaryButton, ProgressBar, Txt} from '../components/ui';
+import {shared, Dir, Badge, Card, Hero, ListRow, PrimaryButton, ProgressBar, ScreenHeader, Txt} from '../components/ui';
 
 type Option = {en: string; fa: string; correct: boolean; whyEn: string; whyFa: string};
 type Step = {alertEn: string; alertFa: string; options: Option[]};
@@ -116,37 +116,31 @@ export default function SimulatorScreen() {
 
   if (!scenario) {
     return (
-      <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+      <ScrollView style={shared.root} contentContainerStyle={shared.content}>
         <Dir>
-          <Txt variant="h1" weight="bold">
-            {t('simulator', lang)}
-          </Txt>
-          <Txt variant="small" color={palette.muted} mt="xs">
-            {lang === 'fa'
-              ? 'حادثه می‌رسد، تو تصمیم می‌گیری. هر انتخاب نمره دارد و دلیلش توضیح داده می‌شود.'
-              : 'Incidents arrive, you decide. Every choice is scored and debriefed.'}
-          </Txt>
+          <ScreenHeader
+            title={t('simulator', lang)}
+            subtitle={
+              lang === 'fa'
+                ? 'حادثه می‌رسد، تو تصمیم می‌گیری. هر انتخاب نمره دارد و دلیلش توضیح داده می‌شود.'
+                : 'Incidents arrive, you decide. Every choice is scored and debriefed.'
+            }
+          />
           {SCENARIOS.map(s => (
-            <Card
+            <ListRow
               key={s.id}
-              style={{marginTop: spacing.md}}
+              meta={`${s.steps.length} ${lang === 'fa' ? 'قدم' : 'steps'}`}
+              title={lang === 'fa' ? s.titleFa : s.titleEn}
+              subtitle={lang === 'fa' ? s.introFa : s.introEn}
+              subtitleLines={3}
               onPress={() => {
                 setScenario(s);
                 setStep(0);
                 setPicked(null);
                 setScore(0);
                 setDone(false);
-              }}>
-              <Txt variant="h3" weight="bold">
-                {lang === 'fa' ? s.titleFa : s.titleEn}
-              </Txt>
-              <Txt variant="small" color={palette.muted} mt="xs">
-                {lang === 'fa' ? s.introFa : s.introEn}
-              </Txt>
-              <Txt variant="caption" color={palette.accent} mt="sm">
-                {s.steps.length} {lang === 'fa' ? 'قدم' : 'steps'}
-              </Txt>
-            </Card>
+              }}
+            />
           ))}
         </Dir>
       </ScrollView>
@@ -158,12 +152,14 @@ export default function SimulatorScreen() {
   if (done) {
     const pct = Math.round((score / scenario.steps.length) * 100);
     return (
-      <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-        <View style={styles.centered}>
+      <ScrollView style={shared.root} contentContainerStyle={shared.content}>
+        <Dir>
+        <Hero accentColor={pct === 100 ? palette.green : palette.amber}>
           <Txt variant="display" weight="bold" color={palette.accent} align="center">
             {pct}%
           </Txt>
-          <Txt variant="h2" weight="bold" mt="md">
+          <ProgressBar value={pct} color={pct === 100 ? palette.green : palette.amber} accessibilityLabel={`${t('score', lang)} ${pct}%`} />
+          <Txt variant="h2" weight="bold" mt="md" align="center">
             {t('score', lang)}: {score} / {scenario.steps.length}
           </Txt>
           <Txt variant="small" color={palette.muted} mt="sm" align="center">
@@ -175,6 +171,7 @@ export default function SimulatorScreen() {
                 ? 'دبریف را مرور کن و دوباره امتحان کن.'
                 : 'Review the debrief and run it again.'}
           </Txt>
+        </Hero>
           <View style={shared.ctaWrap}>
             <PrimaryButton
               label={t('tryAgain', lang)}
@@ -184,7 +181,7 @@ export default function SimulatorScreen() {
               }}
             />
           </View>
-        </View>
+        </Dir>
       </ScrollView>
     );
   }
@@ -210,15 +207,15 @@ export default function SimulatorScreen() {
   };
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content}>
       <Dir>
         <Txt variant="caption" color={palette.muted}>
           {lang === 'fa' ? scenario.titleFa : scenario.titleEn} · {t('question', lang)} {step + 1} {t('of', lang)}{' '}
           {scenario.steps.length}
         </Txt>
-        <ProgressBar value={((step + (picked !== null ? 1 : 0)) / scenario.steps.length) * 100} />
-        <Card style={{marginTop: spacing.lg, borderColor: palette.red}}>
-          <Txt variant="caption" weight="bold" color={palette.red}>
+        <ProgressBar value={((step + (picked !== null ? 1 : 0)) / scenario.steps.length) * 100} accessibilityLabel={`${t('question', lang)} ${step + 1} ${t('of', lang)} ${scenario.steps.length}`} />
+        <Card style={styles.alertCard}>
+          <Txt variant="overline" weight="bold" color={palette.red}>
             ALERT
           </Txt>
           <Txt variant="body" weight="bold" mt="xs">
@@ -228,23 +225,37 @@ export default function SimulatorScreen() {
         {current.options.map((o, i) => {
           const isAnswer = o.correct;
           const isPicked = i === picked;
-          const bg = picked === null ? palette.surface : isAnswer ? '#0E2E1F' : isPicked ? '#3A1620' : palette.surface;
-          const border = picked === null ? palette.borderSoft : isAnswer ? palette.green : isPicked ? palette.red : palette.borderSoft;
+          const revealed = picked !== null;
           return (
-            <Card key={i} style={{marginTop: spacing.sm, backgroundColor: bg, borderColor: border}} onPress={() => choose(i)}>
-              <Txt variant="body" weight={isPicked || isAnswer ? 'bold' : 'regular'}>
-                {lang === 'fa' ? o.fa : o.en}
-              </Txt>
-              {picked !== null && (isPicked || isAnswer) ? (
-                <Txt variant="small" color={palette.textSoft} mt="xs">
-                  {lang === 'fa' ? o.whyFa : o.whyEn}
+            <Card
+              key={i}
+              style={{
+                ...styles.option,
+                ...(revealed && isAnswer ? styles.optionCorrect : revealed && isPicked ? styles.optionWrong : styles.optionIdle),
+              }}
+              accessibilityLabel={lang === 'fa' ? o.fa : o.en}
+              selected={isPicked}
+              disabled={revealed}
+              onPress={() => choose(i)}>
+              <Badge
+                label={revealed && isAnswer ? '✓' : revealed && isPicked ? '✕' : String.fromCharCode(65 + i)}
+                color={revealed && isAnswer ? palette.green : revealed && isPicked ? palette.red : palette.accent}
+              />
+              <View style={shared.flex1}>
+                <Txt variant="body" weight={isPicked || (revealed && isAnswer) ? 'bold' : 'regular'}>
+                  {lang === 'fa' ? o.fa : o.en}
                 </Txt>
-              ) : null}
+                {revealed && (isPicked || isAnswer) ? (
+                  <Txt variant="small" color={palette.textSoft} mt="xs">
+                    {lang === 'fa' ? o.whyFa : o.whyEn}
+                  </Txt>
+                ) : null}
+              </View>
             </Card>
           );
         })}
         {picked !== null ? (
-          <View style={{marginTop: spacing.lg}}>
+          <View style={styles.nextWrap}>
             <PrimaryButton label={t('next', lang)} onPress={next} />
           </View>
         ) : null}
@@ -254,7 +265,10 @@ export default function SimulatorScreen() {
 }
 
 const styles = StyleSheet.create({
-  centered: {flex: 1, alignItems: 'center'},
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
+  alertCard: {marginTop: spacing.lg, backgroundColor: palette.dangerBg, borderColor: palette.dangerBorder},
+  option: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm, minHeight: 60},
+  optionIdle: {backgroundColor: palette.surface, borderColor: palette.borderSoft},
+  optionCorrect: {backgroundColor: palette.successBg, borderColor: palette.successBorder},
+  optionWrong: {backgroundColor: palette.dangerBg, borderColor: palette.dangerBorder},
+  nextWrap: {marginTop: spacing.lg},
 });

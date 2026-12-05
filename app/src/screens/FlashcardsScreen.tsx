@@ -7,7 +7,7 @@ import {data} from '../data';
 import {pick, t} from '../i18n';
 import {useProgress} from '../store';
 import {palette, spacing} from '../theme';
-import {shared, Dir, Card, EmptyState, PrimaryButton, Txt} from '../components/ui';
+import {shared, Dir, Badge, Card, EmptyState, Hero, PrimaryButton, ProgressBar, Txt} from '../components/ui';
 
 type Flash = {front: string; back: string; tag: string};
 
@@ -41,7 +41,15 @@ export default function FlashcardsScreen() {
   const [idx, setIdx] = useState(0);
   const card = deck[idx];
 
-  if (!card) return <EmptyState title={t('errorLoading', lang)} />;
+  if (!card) {
+    return (
+      <Dir>
+        <View style={shared.content}>
+          <EmptyState title={t('errorLoading', lang)} />
+        </View>
+      </Dir>
+    );
+  }
 
   const next = (knewIt: boolean) => {
     if (knewIt) {
@@ -54,14 +62,17 @@ export default function FlashcardsScreen() {
 
   if (idx >= deck.length) {
     return (
-      <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-        <View style={styles.centered}>
+      <ScrollView style={shared.root} contentContainerStyle={shared.content}>
+        <Dir>
+        <Hero accentColor={palette.green}>
           <Txt variant="display" weight="bold" color={palette.accent} align="center">
             {known} / {deck.length}
           </Txt>
+          <ProgressBar value={(known / Math.max(1, deck.length)) * 100} color={palette.green} />
           <Txt variant="body" color={palette.muted} mt="md" align="center">
             {t('flashcards', lang)} · {t('done', lang)}
           </Txt>
+        </Hero>
           <View style={shared.ctaWrap}>
             <PrimaryButton
               label={t('tryAgain', lang)}
@@ -73,21 +84,22 @@ export default function FlashcardsScreen() {
               }}
             />
           </View>
-        </View>
+        </Dir>
       </ScrollView>
     );
   }
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content}>
       <Dir>
         <Txt variant="caption" color={palette.muted}>
           {idx + 1} {t('of', lang)} {deck.length} · {known} {t('known', lang)}
         </Txt>
-        <Card style={styles.flash} onPress={() => setFlipped(f => !f)}>
-          <Txt variant="caption" weight="bold" color={palette.accent} align="center">
-            {card.tag === 'att&ck' ? 'MITRE ATT&CK' : t('glossary', lang)}
-          </Txt>
+        <ProgressBar value={(idx / Math.max(1, deck.length)) * 100} accessibilityLabel={`${idx + 1} ${t('of', lang)} ${deck.length}`} />
+        <Card style={styles.flash} accessibilityLabel={flipped ? card.back : card.front} onPress={() => setFlipped(f => !f)}>
+          <View style={styles.tagRow}>
+            <Badge label={card.tag === 'att&ck' ? 'MITRE ATT&CK' : t('glossary', lang)} color={card.tag === 'att&ck' ? palette.violet : palette.accent} />
+          </View>
           <Txt variant="h1" weight="bold" align="center" mt="lg">
             {flipped ? card.back : card.front}
           </Txt>
@@ -100,7 +112,7 @@ export default function FlashcardsScreen() {
         {flipped ? (
           <View style={styles.row}>
             <View style={shared.flex1}>
-              <PrimaryButton label={t('stillLearning', lang)} onPress={() => next(false)} />
+              <PrimaryButton label={t('stillLearning', lang)} onPress={() => next(false)} variant="secondary" />
             </View>
             <View style={shared.flex1}>
               <PrimaryButton label={t('known', lang)} onPress={() => next(true)} />
@@ -113,9 +125,14 @@ export default function FlashcardsScreen() {
 }
 
 const styles = StyleSheet.create({
-  centered: {flex: 1, alignItems: 'center'},
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  flash: {marginTop: spacing.lg, minHeight: 280, justifyContent: 'center', padding: spacing.xl},
+  flash: {
+    marginTop: spacing.lg,
+    minHeight: 300,
+    justifyContent: 'center',
+    padding: spacing.xl,
+    backgroundColor: palette.cardElevated,
+    borderColor: palette.border,
+  },
+  tagRow: {alignItems: 'center'},
   row: {flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg},
 });

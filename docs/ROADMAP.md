@@ -20,7 +20,7 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 | v1.0.2 | +0.01 — small fix | Android build unblocked (GRADLE_USER_HOME fix, APK verified on disk) + attach rule: Linux AND APK only on round majors (first APK v2.0.0). |
 | v1.0.3 | +0.01 — small fix | Windows released immediately at the owner's order (one-off exception to the round-major rule): GitHub Actions Windows job + release workflow, single-file Inno Setup installer + portable zip attached. |
 | v2.0.0 | **+1.0.0 — milestone (round major)** | **Complete rebuild in React Native** (user: Flutter Android "افتضاحه", Windows "اصلا خوب نیست"; chose React Native, one code Android + Windows). All-new design system, new navigation, Samim font for all FA text, same content + everything from v1 (18 branches, 20 vectors, ATT&CK v19, 24 lessons, 20 cases, 10 solutions, 66 glossary, 40 quizzes, 18 rules, 16 labs, 12 exams, 12 cheat sheets, Academy/SOC 100, simulator, heatmap, flashcards, health score). Flutter moved to `legacy/flutter-v1/` (still ships the Linux artifact). **First release with Linux zip + first APK + Windows installer/portable together.** |
-| v2.0.1 | +0.01 — small fix | Windows portable TLS fix (owner feedback 2026-12-05): self-contained Windows App SDK deployment so installer + portable run offline on clean Windows 11; Windows assets only, no Linux/APK. Pause again after for owner re-check. (Planned content moved to v2.0.2.) |
+| v2.1.0 | +0.10 — medium | Owner review of v2.0.0 (2026-12-05): Windows TLS fix (self-contained WinAppSDK) + Windows blank-white first-screen fix (App.windows.tsx + navigation.windows.tsx, non-blank screenshot check) + Android UI overhaul. Windows + APK attached (owner-review exception), no Linux. Pause again after for owner re-check. (v2.0.1 was planned but superseded before release; never released.) |
 
 ## v1.0.2 — DONE (2026-12-04)
 **Android build UNBLOCKED** (see docs/HANDOVER.md): root cause was Gradle running with the wrong user home (`/root/.gradle`, no proxy config) — `scripts/build-android.sh` now exports `GRADLE_USER_HOME="$HOME/.gradle"`. `flutter build apk --release --obfuscate --split-debug-info` verified, APK on disk. **Release policy (owner, refined same day):** Linux AND Android artifacts attach ONLY on round major versions (2.0.0, 3.0.0, …) — v1.0.2 attaches neither; first APK ships with v2.0.0. Both are still built + verified locally every version; `FORCE_LINUX=1` / `FORCE_APK=1` override once.
@@ -33,17 +33,17 @@ Versioning (binding): small +0.01, medium +0.05/+0.10, milestones to round numbe
 
 **PAUSED after v2.0.0 (owner, 2026-12-04): build no further versions until the owner checks v2.0.0 himself and gives his word. The Infinite Law loop resumes only when he says so.**
 
-## v2.0.1 — Windows TLS/portable fix (small, +0.01 — owner feedback 2026-12-05)
-Owner checked v2.0.0: opening the Windows portable build gave a TLS error. Root cause: framework-dependent WinAppSDK deployment (bootstrapper in the zip, no runtime DLLs). Fix: self-contained deployment (`WindowsAppSDKSelfContained` + `WindowsPackageType=None`, Deployment Manager/Bootstrapper auto-initializers off), CI contents + launch verification, Windows setup.exe + portable.zip only. **PAUSED again after v2.0.1 for the owner's re-check.**
+## v2.1.0 — Windows TLS + blank-screen fix + Android UI overhaul (medium, +0.10 — owner feedback 2026-12-05)
+Owner checked v2.0.0: (1) opening the Windows portable build gave a TLS error — root cause framework-dependent WinAppSDK deployment (bootstrapper in the zip, no runtime DLLs); fix self-contained deployment (`WindowsAppSDKSelfContained` + `WindowsPackageType=None`, Deployment Manager/Bootstrapper auto-initializers off). (2) Windows window then launched blank white — `react-native-gesture-handler` / `react-native-safe-area-context` have no Windows native implementation in this project, so the JS tree never rendered; fix `app/App.windows.tsx` + `app/src/navigation.windows.tsx` (plain Views, self-contained tab+stack navigator) and a CI non-blank screenshot check (white-pixel share) in `scripts/verify-windows-output.ps1`. (3) Android appearance/UI was bad — shared RN UI overhaul (design system in `theme.ts`, no hardcoded hex outside it, polished screens, Samim/RTL, accessibility, virtualised long lists). Windows setup.exe + portable.zip AND Android APK attached (owner-review exception to the round-major rule so he can check the Android UI), no Linux. **PAUSED again after v2.1.0 for the owner's re-check.** (v2.0.1 was planned for the TLS fix alone but superseded before release and never released.)
 
-## v2.0.2 — PAUSED (small, +0.01 — starts only after the owner re-checks and says so)
+## Next small release — PAUSED (starts only after the owner re-checks v2.1.0 and says so)
 More simulator scenarios (ransomware, BEC, insider), more heatmap techniques per tactic, +4 rules, +2 labs, +10 quiz questions, Detection Rule Playground (see docs/IDEAS.md #5).
 Incorporate the pending deep-research pack (`~/workspace/research_notes/soc-sentinel-security-world-research-20261204-1515/` — report.md + notes/01–04 are still skeletons as of 2026-12-04; when the researcher finishes, fold in sections 1–10): Google Chronicle, LogRhythm, ESQL examples, vishing/smishing, infostealers, API abuse, SSRF, LOLBins, CISA KEV, DetectionLab, Security Onion, Network+, SSCP, CEH, GSEC. Plus: more ATT&CK techniques per tactic, +4 rules, +2 labs, +10 quiz questions.
 
-## v2.0.1+ — continuous
+## Continuous (after the pause lifts)
 One verified piece at a time: more techniques, rules, labs, exam questions, vectors. Grow `data/` first, UI second.
 
-## v2.1.0 — medium (+0.10)
+## Later medium releases
 Cloud deep-dive (AWS/Azure/GCP logging), identity attacks (Kerberos, BloodHound labs), SOAR workflows shipped as code, offline progress tracking in-app (heatmap + simulator scores saved), Log Detective (docs/IDEAS.md #6).
 
 ## v3.0.0 — milestone

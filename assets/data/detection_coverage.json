@@ -1,8 +1,8 @@
 {
   "owner": "VahidBoush",
-  "build_id": "SOCS-2.0.0-VahidBoush",
+  "build_id": "SOCS-2.1.0-VahidBoush",
   "app": "SOC Sentinel by VahidBoush",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "repo": "https://github.com/vahidboush/soc-sentinel",
   "copyright": "Copyright (c) 2026 VahidBoush. All rights reserved.",
   "sources_checked": "2026-12-04",

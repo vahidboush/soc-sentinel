@@ -5,8 +5,8 @@ import React, {useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {t} from '../i18n';
 import {useProgress} from '../store';
-import {palette, radius, spacing} from '../theme';
-import {Dir, Card, PrimaryButton, ProgressBar, Txt} from '../components/ui';
+import {layout, palette, radius, spacing} from '../theme';
+import {shared, Dir, Badge, Card, Hero, PrimaryButton, ProgressBar, ScreenHeader, Txt} from '../components/ui';
 
 const QUESTIONS: {en: string; fa: string; weight: number; fixEn: string; fixFa: string}[] = [
   {en: 'MFA enforced for all users, including admins?', fa: 'MFA برای همه کاربران، از جمله ادمین‌ها، اجباری است؟', weight: 15, fixEn: 'Enforce MFA everywhere; phishing-resistant MFA for admins.', fixFa: 'MFA را همه‌جا اجباری کن؛ برای ادمین‌ها MFA مقاوم در برابر فیشینگ.'},
@@ -50,21 +50,25 @@ export default function HealthScreen() {
             ? 'وضعیت شکننده — از سه مورد اول شروع کن.'
             : 'Fragile posture — start with the first three.';
     return (
-      <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-        <View style={styles.centered}>
+      <ScrollView style={shared.root} contentContainerStyle={shared.content}>
+        <Dir>
+        <Hero accentColor={score >= 80 ? palette.green : score >= 50 ? palette.amber : palette.red}>
           <Txt variant="display" weight="bold" color={score >= 80 ? palette.green : score >= 50 ? palette.amber : palette.red} align="center">
             {score}%
           </Txt>
+          <ProgressBar value={score} color={score >= 80 ? palette.green : score >= 50 ? palette.amber : palette.red} accessibilityLabel={`${score}%`} />
           <Txt variant="body" color={palette.muted} mt="sm" align="center">
             {verdict}
           </Txt>
-        </View>
-        <Dir>
+        </Hero>
           {gaps.map((g, i) => (
-            <Card key={i} style={{marginTop: spacing.sm}}>
-              <Txt variant="body" weight="bold">
-                {i + 1}. {lang === 'fa' ? g.fixFa : g.fixEn}
-              </Txt>
+            <Card key={i} style={styles.gapRow}>
+              <Badge label={String(i + 1)} color={palette.amber} />
+              <View style={shared.flex1}>
+                <Txt variant="body" weight="bold">
+                  {lang === 'fa' ? g.fixFa : g.fixEn}
+                </Txt>
+              </View>
             </Card>
           ))}
           {gaps.length === 0 ? (
@@ -72,7 +76,7 @@ export default function HealthScreen() {
               {lang === 'fa' ? 'همه‌ی موارد رعایت شده‌اند.' : 'All controls are in place.'}
             </Txt>
           ) : null}
-          <View style={{marginTop: spacing.xl}}>
+          <View style={styles.cta}>
             <PrimaryButton
               label={t('tryAgain', lang)}
               onPress={() => {
@@ -87,17 +91,15 @@ export default function HealthScreen() {
   }
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content}>
       <Dir>
-        <Txt variant="h1" weight="bold">
-          {t('health', lang)}
-        </Txt>
-        <Txt variant="small" color={palette.muted} mt="xs">
-          {answered} / {QUESTIONS.length} · {lang === 'fa' ? 'ارزیابی شخصی — جایگزین ممیزی رسمی نیست.' : 'Self-assessment — not a formal audit.'}
-        </Txt>
-        <ProgressBar value={(answered / QUESTIONS.length) * 100} />
+        <ScreenHeader
+          title={t('health', lang)}
+          subtitle={`${answered} / ${QUESTIONS.length} · ${lang === 'fa' ? 'ارزیابی شخصی — جایگزین ممیزی رسمی نیست.' : 'Self-assessment — not a formal audit.'}`}
+        />
+        <ProgressBar value={(answered / QUESTIONS.length) * 100} accessibilityLabel={`${answered} / ${QUESTIONS.length}`} />
         {QUESTIONS.map((q, i) => (
-          <Card key={i} style={{marginTop: spacing.sm}}>
+          <Card key={i} style={styles.questionCard}>
             <Txt variant="body" weight="bold">
               {lang === 'fa' ? q.fa : q.en}
             </Txt>
@@ -108,7 +110,15 @@ export default function HealthScreen() {
                   <Pressable
                     key={String(v)}
                     onPress={() => setAnswers(a => a.map((x, j) => (j === i ? v : x)))}
-                    style={[styles.yesNoBtn, {backgroundColor: active ? (v ? '#0E2E1F' : '#3A1620') : palette.surface, borderColor: active ? (v ? palette.green : palette.red) : palette.borderSoft}]}>
+                    accessibilityRole="button"
+                    accessibilityLabel={v ? (lang === 'fa' ? 'بله' : 'Yes') : lang === 'fa' ? 'خیر' : 'No'}
+                    accessibilityState={{selected: active}}
+                    android_ripple={{color: palette.accentSoft}}
+                    style={({pressed}) => [
+                      styles.yesNoBtn,
+                      active ? (v ? styles.yesActive : styles.noActive) : styles.yesNoIdle,
+                      pressed ? styles.pressed : null,
+                    ]}>
                     <Txt variant="body" weight="bold" color={active ? (v ? palette.green : palette.red) : palette.text} align="center">
                       {v ? (lang === 'fa' ? 'بله' : 'Yes') : lang === 'fa' ? 'خیر' : 'No'}
                     </Txt>
@@ -118,7 +128,7 @@ export default function HealthScreen() {
             </View>
           </Card>
         ))}
-        <View style={{marginTop: spacing.lg}}>
+        <View style={styles.nextWrap}>
           <PrimaryButton label={t('viewResults', lang)} onPress={finish} disabled={answered < QUESTIONS.length} />
         </View>
       </Dir>
@@ -127,9 +137,22 @@ export default function HealthScreen() {
 }
 
 const styles = StyleSheet.create({
-  centered: {flex: 1, alignItems: 'center'},
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
+  gapRow: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm, minHeight: 60},
+  cta: {marginTop: spacing.xl},
+  questionCard: {marginTop: spacing.sm},
   yesNo: {flexDirection: 'row', gap: spacing.md, marginTop: spacing.md},
-  yesNoBtn: {flex: 1, borderWidth: 1, borderRadius: radius.md, paddingVertical: spacing.md},
+  yesNoBtn: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: radius.md,
+    minHeight: layout.buttonHeight,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  yesNoIdle: {backgroundColor: palette.surface, borderColor: palette.borderSoft},
+  yesActive: {backgroundColor: palette.successBg, borderColor: palette.successBorder},
+  noActive: {backgroundColor: palette.dangerBg, borderColor: palette.dangerBorder},
+  pressed: {opacity: 0.75},
+  nextWrap: {marginTop: spacing.lg},
 });

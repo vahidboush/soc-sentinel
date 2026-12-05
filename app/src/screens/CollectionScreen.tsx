@@ -7,8 +7,8 @@ import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS} from '../collections';
 import {t} from '../i18n';
 import {useProgress} from '../store';
-import {palette, spacing} from '../theme';
-import {shared, Card, Chip, EmptyState, SearchBar, Txt} from '../components/ui';
+import {layout, palette, spacing} from '../theme';
+import {shared, Card, Chevron, Chip, EmptyState, SearchBar, Txt} from '../components/ui';
 import {severityColor} from '../theme';
 import type {RootStackParamList} from '../navigation';
 
@@ -37,11 +37,14 @@ export default function CollectionScreen({route, navigation}: Props) {
     <View style={[styles.root, {direction: dir}]}>
       <View style={styles.searchWrap}>
         <SearchBar value={q} onChange={setQ} placeholder={t('search', lang)} />
+        <Txt variant="caption" color={palette.muted} mt="sm">
+          {items.length} / {collection.items.length}
+        </Txt>
       </View>
       <FlatList
         data={items}
         keyExtractor={({index}) => String(index)}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={shared.listContent}
         initialNumToRender={20}
         maxToRenderPerBatch={20}
         windowSize={10}
@@ -51,7 +54,10 @@ export default function CollectionScreen({route, navigation}: Props) {
           const id = collection.itemId(item, index);
           const badge = collection.badge?.(item);
           return (
-            <Card style={styles.row} onPress={() => navigation.navigate('Detail', {collectionId, index})}>
+            <Card
+              style={styles.row}
+              accessibilityLabel={collection.title(item, lang)}
+              onPress={() => navigation.navigate('Detail', {collectionId, index})}>
               <View style={shared.flex1}>
                 <Txt variant="body" weight="bold" numberOfLines={2}>
                   {collection.title(item, lang)}
@@ -59,6 +65,7 @@ export default function CollectionScreen({route, navigation}: Props) {
                 <Txt variant="small" color={palette.muted} numberOfLines={2} mt="xs">
                   {collection.subtitle(item, lang)}
                 </Txt>
+                {badge || bookmarks.includes(`${collectionId}:${id}`) ? (
                 <View style={styles.chipRow}>
                   {badge ? (
                     <Chip
@@ -70,7 +77,9 @@ export default function CollectionScreen({route, navigation}: Props) {
                     <Chip label={t('bookmarked', lang)} color={palette.amber} />
                   ) : null}
                 </View>
+                ) : null}
               </View>
+              <Chevron />
             </Card>
           );
         }}
@@ -81,8 +90,14 @@ export default function CollectionScreen({route, navigation}: Props) {
 
 const styles = StyleSheet.create({
   root: {flex: 1, backgroundColor: palette.bg},
-  searchWrap: {padding: spacing.lg, paddingBottom: spacing.sm},
-  list: {paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl},
-  row: {marginBottom: spacing.sm},
+  searchWrap: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.sm,
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+  },
+  row: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm, minHeight: 72},
   chipRow: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.sm},
 });

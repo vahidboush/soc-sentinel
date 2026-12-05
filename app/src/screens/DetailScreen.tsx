@@ -9,7 +9,7 @@ import {COLLECTIONS, HIDDEN_DETAIL_KEYS, labelFor} from '../collections';
 import {pick, t} from '../i18n';
 import {useProgress} from '../store';
 import {fontFor, palette, radius, spacing} from '../theme';
-import {shared, Dir, Card, Chip, EmptyState, PrimaryButton, Txt} from '../components/ui';
+import {shared, Dir, Card, Chip, EmptyState, Hero, PrimaryButton, Txt} from '../components/ui';
 import type {RootStackParamList} from '../navigation';
 
 type Props = StackScreenProps<RootStackParamList, 'Detail'>;
@@ -35,7 +35,13 @@ export default function DetailScreen({route, navigation}: Props) {
   }, [navigation, collection, item, lang]);
 
   if (!item) {
-    return <EmptyState title={t('errorLoading', lang)} />;
+    return (
+      <Dir>
+        <View style={shared.content}>
+          <EmptyState title={t('errorLoading', lang)} />
+        </View>
+      </Dir>
+    );
   }
 
   // Visible fields: current-language variant only for _en/_fa pairs.
@@ -48,34 +54,37 @@ export default function DetailScreen({route, navigation}: Props) {
   });
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content} keyboardShouldPersistTaps="handled">
       <Dir>
-        <Txt variant="h1" weight="bold">
-          {collection.title(item, lang)}
-        </Txt>
-        <Txt variant="body" color={palette.textSoft} mt="sm">
-          {collection.subtitle(item, lang)}
-        </Txt>
-        <View style={styles.chipRow}>
+        <Hero>
+          <Txt variant="h1" weight="bold">
+            {collection.title(item, lang)}
+          </Txt>
+          <Txt variant="body" color={palette.textSoft} mt="sm">
+            {collection.subtitle(item, lang)}
+          </Txt>
+          <View style={shared.chipRow}>
           {collection.badge?.(item) ? <Chip label={collection.badge(item)!} color={palette.accent} /> : null}
           <Chip
             label={isBookmarked ? t('bookmarked', lang) : t('bookmark', lang)}
             color={palette.amber}
+            selected={isBookmarked}
             onPress={() => toggleBookmark(id)}
           />
-        </View>
+          </View>
+        </Hero>
 
         {fields.map(([key, value]) => (
-          <View key={key} style={{marginTop: spacing.lg}}>
-            <Txt variant="caption" weight="bold" color={palette.muted}>
+          <Card key={key} style={styles.fieldCard}>
+            <Txt variant="overline" weight="bold" color={palette.accent}>
               {labelFor(key)}
             </Txt>
             <FieldValue fieldKey={key} value={value} />
-          </View>
+          </Card>
         ))}
 
         {/* Personal note */}
-        <Card style={{marginTop: spacing.xl}}>
+        <Card style={styles.noteCard}>
           <Txt variant="h3" weight="bold">
             {t('myNotes', lang)}
           </Txt>
@@ -91,8 +100,9 @@ export default function DetailScreen({route, navigation}: Props) {
                 onChangeText={setNoteDraft}
                 placeholder={t('addNote', lang)}
                 placeholderTextColor={palette.faint}
+                accessibilityLabel={t('addNote', lang)}
                 multiline
-                style={[styles.noteInput, fontFor(lang, 'regular'), {textAlign: lang === 'fa' ? 'right' : 'left'}]}
+                style={[styles.noteInput, fontFor(lang, 'regular'), lang === 'fa' ? styles.inputRtl : styles.inputLtr]}
               />
               <PrimaryButton
                 label={t('save', lang)}
@@ -149,7 +159,7 @@ function FieldValue({fieldKey, value}: {fieldKey: string; value: unknown}) {
     const strs = value.map(v => (typeof v === 'object' ? JSON.stringify(v) : String(v)));
     if (strs.length === 0) return null;
     return (
-      <View style={{marginTop: spacing.xs}}>
+      <View style={styles.fieldBody}>
         {strs.map((s, i) => (
           <View key={i} style={styles.bulletRow}>
             <Txt variant="body" color={palette.accent}>
@@ -165,7 +175,7 @@ function FieldValue({fieldKey, value}: {fieldKey: string; value: unknown}) {
   }
   if (value && typeof value === 'object') {
     return (
-      <View style={{marginTop: spacing.xs}}>
+      <View style={styles.fieldBody}>
         {Object.entries(value as Record<string, unknown>).map(([k, v]) => (
           <Txt key={k} variant="small" color={palette.textSoft}>
             {labelFor(k)}: {typeof v === 'string' ? v : JSON.stringify(v)}
@@ -178,28 +188,30 @@ function FieldValue({fieldKey, value}: {fieldKey: string; value: unknown}) {
 }
 
 const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  chipRow: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md},
+  fieldCard: {marginTop: spacing.sm},
+  fieldBody: {marginTop: spacing.xs},
+  noteCard: {marginTop: spacing.xl, borderColor: palette.border},
   code: {
-    backgroundColor: palette.bgSoft,
+    backgroundColor: palette.codeBg,
     borderColor: palette.borderSoft,
     borderWidth: 1,
     borderRadius: radius.md,
     padding: spacing.md,
-    marginTop: spacing.xs,
+    marginTop: spacing.sm,
   },
-  bulletRow: {flexDirection: 'row', marginBottom: spacing.xs},
+  bulletRow: {flexDirection: 'row', marginBottom: spacing.sm},
   noteInput: {
-    backgroundColor: palette.bgSoft,
-    borderColor: palette.borderSoft,
+    backgroundColor: palette.codeBg,
+    borderColor: palette.border,
     borderWidth: 1,
     borderRadius: radius.md,
     padding: spacing.md,
     color: palette.text,
     fontSize: 15,
-    minHeight: 80,
+    minHeight: 96,
     marginVertical: spacing.md,
     textAlignVertical: 'top',
   },
+  inputRtl: {textAlign: 'right', writingDirection: 'rtl'},
+  inputLtr: {textAlign: 'left', writingDirection: 'ltr'},
 });

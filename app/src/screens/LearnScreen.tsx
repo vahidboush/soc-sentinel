@@ -2,7 +2,7 @@
 // Learn tab: the library directory — every collection in one place, each
 // with its item count. Tapping opens the searchable collection list.
 import React from 'react';
-import {ScrollView, StyleSheet, View} from 'react-native';
+import {FlatList, StyleSheet} from 'react-native';
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
 import {StackScreenProps} from '@react-navigation/stack';
@@ -10,7 +10,7 @@ import {counts} from '../data';
 import {t} from '../i18n';
 import {useProgress} from '../store';
 import {palette, spacing} from '../theme';
-import {shared, Dir, Card, SectionTitle, Txt} from '../components/ui';
+import {shared, Badge, Dir, ListRow, ScreenHeader, SectionTitle} from '../components/ui';
 import {COLLECTIONS, CollectionId} from '../collections';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
@@ -37,54 +37,55 @@ const ORDER: {id: CollectionId; count: number}[] = [
 export default function LearnScreen({navigation}: Props) {
   const {lang} = useProgress();
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Dir>
-        <Txt variant="h1" weight="bold">
-          {t('learn', lang)}
-        </Txt>
-        <Txt variant="small" color={palette.muted} mt="xs">
-          {lang === 'fa'
-            ? 'همه‌ی محتوای آموزشی — هر بخش را باز کن و جستجو کن.'
-            : 'The whole library — open any section and search inside it.'}
-        </Txt>
-        <SectionTitle title={t('overview', lang)} />
-        {ORDER.map(({id, count}) => {
+    <Dir>
+      <FlatList
+        style={shared.root}
+        data={ORDER}
+        keyExtractor={({id}) => id}
+        contentContainerStyle={shared.content}
+        initialNumToRender={12}
+        maxToRenderPerBatch={12}
+        windowSize={8}
+        removeClippedSubviews
+        ListHeaderComponent={
+          <>
+            <ScreenHeader
+              title={t('learn', lang)}
+              subtitle={
+                lang === 'fa'
+                  ? 'همه‌ی محتوای آموزشی — هر بخش را باز کن و جستجو کن.'
+                  : 'The whole library — open any section and search inside it.'
+              }
+            />
+            <SectionTitle title={t('overview', lang)} />
+          </>
+        }
+        renderItem={({item: {id, count}}) => {
           const c = COLLECTIONS[id];
           const first = c.items[0];
           return (
-            <Card key={id} style={styles.row} onPress={() => navigation.navigate('Collection', {collectionId: id})}>
-              <View style={shared.flex1}>
-                <Txt variant="body" weight="bold">
-                  {t(c.titleKey, lang)}
-                </Txt>
-                {first ? (
-                  <Txt variant="small" color={palette.muted} numberOfLines={1}>
-                    {c.subtitle(first, lang)}
-                  </Txt>
-                ) : null}
-              </View>
-              <Txt variant="h2" weight="bold" color={palette.accent}>
-                {count}
-              </Txt>
-            </Card>
+            <ListRow
+              title={t(c.titleKey, lang)}
+              subtitle={first ? c.subtitle(first, lang) : undefined}
+              subtitleLines={1}
+              trailing={<Badge label={String(count)} />}
+              onPress={() => navigation.navigate('Collection', {collectionId: id})}
+            />
           );
-        })}
-        <Card style={styles.mitreRow} onPress={() => navigation.navigate('Mitre')}>
-          <Txt variant="body" weight="bold">
-            {t('mitre', lang)}
-          </Txt>
-          <Txt variant="small" color={palette.muted}>
-            {lang === 'fa' ? '۱۵ تاکتیک نسخه ۱۹ — نقشه حرارتی پوشش' : '15 v19 tactics — coverage heatmap'}
-          </Txt>
-        </Card>
-      </Dir>
-    </ScrollView>
+        }}
+        ListFooterComponent={
+          <ListRow
+            title={t('mitre', lang)}
+            subtitle={lang === 'fa' ? '۱۵ تاکتیک نسخه ۱۹ — نقشه حرارتی پوشش' : '15 v19 tactics — coverage heatmap'}
+            style={styles.mitreRow}
+            onPress={() => navigation.navigate('Mitre')}
+          />
+        }
+      />
+    </Dir>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  row: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm},
-  mitreRow: {marginTop: spacing.sm, borderColor: palette.accentDim},
+  mitreRow: {marginTop: spacing.sm, borderColor: palette.accentDim, backgroundColor: palette.accentSoft},
 });

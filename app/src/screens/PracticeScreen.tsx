@@ -1,15 +1,14 @@
 // SOC Sentinel by VahidBoush — Copyright (c) 2026 VahidBoush. All rights reserved.
 // Practice hub: the interactive trainers + the user's bookmarks.
 import React from 'react';
-import {ScrollView, StyleSheet, View} from 'react-native';
+import {SectionList} from 'react-native';
 import {CompositeScreenProps} from '@react-navigation/native';
 import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
 import {StackScreenProps} from '@react-navigation/stack';
 import {COLLECTIONS} from '../collections';
 import {t} from '../i18n';
 import {useProgress} from '../store';
-import {palette, spacing} from '../theme';
-import {shared, Dir, Card, EmptyState, SectionTitle, Txt} from '../components/ui';
+import {shared, Badge, Dir, EmptyState, ListRow, ScreenHeader, SectionTitle} from '../components/ui';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
 type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Practice'>, StackScreenProps<RootStackParamList>>;
@@ -25,67 +24,64 @@ export default function PracticeScreen({navigation}: Props) {
     {screen: 'Health', key: 'health', descEn: 'Score an organisation’s security posture.', descFa: 'وضعیت امنیتی یک سازمان را امتیاز بده.', result: healthScore !== null ? `${healthScore}%` : undefined},
   ];
 
+  type Trainer = (typeof trainers)[number];
+  const sections: {key: string; title: string; data: (Trainer | string)[]}[] = [
+    {key: 'trainers', title: lang === 'fa' ? 'مربی‌ها' : 'Trainers', data: trainers},
+    {key: 'bookmarks', title: t('myBookmarks', lang), data: bookmarks.slice(0, 20)},
+  ];
+
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Dir>
-        <Txt variant="h1" weight="bold">
-          {t('practice', lang)}
-        </Txt>
-        <Txt variant="small" color={palette.muted} mt="xs">
-          {xp} {t('xp', lang)} · {lang === 'fa' ? 'تمرین یعنی یادگیری واقعی.' : 'Practice is real learning.'}
-        </Txt>
-
-        <SectionTitle title={lang === 'fa' ? 'مربی‌ها' : 'Trainers'} />
-        {trainers.map(tr => (
-          <Card key={tr.screen} style={styles.row} onPress={() => navigation.navigate(tr.screen)}>
-            <View style={shared.flex1}>
-              <Txt variant="body" weight="bold">
-                {t(tr.key, lang)}
-              </Txt>
-              <Txt variant="small" color={palette.muted} mt="xs">
-                {lang === 'fa' ? tr.descFa : tr.descEn}
-              </Txt>
-            </View>
-            {tr.result ? (
-              <Txt variant="h2" weight="bold" color={palette.accent}>
-                {tr.result}
-              </Txt>
-            ) : null}
-          </Card>
-        ))}
-
-        <SectionTitle title={t('myBookmarks', lang)} />
-        {bookmarks.length === 0 ? (
-          <EmptyState title={t('emptyBookmarks', lang)} />
-        ) : (
-          bookmarks.slice(0, 20).map(b => {
-            const [cid, rawId] = b.split(':');
-            const c = (COLLECTIONS as Record<string, (typeof COLLECTIONS)['branches']>)[cid];
-            if (!c) return null;
-            const idx = c.items.findIndex((it, i) => String(c.itemId(it, i)) === rawId);
-            if (idx < 0) return null;
+    <Dir>
+      <SectionList
+        style={shared.root}
+        sections={sections}
+        keyExtractor={(item, index) => (typeof item === 'string' ? item : item.screen) + index}
+        contentContainerStyle={shared.content}
+        stickySectionHeadersEnabled={false}
+        initialNumToRender={12}
+        maxToRenderPerBatch={12}
+        windowSize={8}
+        removeClippedSubviews
+        ListHeaderComponent={
+          <ScreenHeader
+            title={t('practice', lang)}
+            subtitle={`${xp} ${t('xp', lang)} · ${lang === 'fa' ? 'تمرین یعنی یادگیری واقعی.' : 'Practice is real learning.'}`}
+          />
+        }
+        renderSectionHeader={({section}) => <SectionTitle title={section.title} />}
+        renderItem={({item, section}) => {
+          if (section.key === 'trainers') {
+            const tr = item as Trainer;
             return (
-              <Card
-                key={b}
-                style={styles.row}
-                onPress={() => navigation.navigate('Detail', {collectionId: cid as never, index: idx})}>
-                <Txt variant="body" weight="bold" numberOfLines={2}>
-                  {c.title(c.items[idx], lang)}
-                </Txt>
-                <Txt variant="caption" color={palette.muted}>
-                  {t(c.titleKey, lang)}
-                </Txt>
-              </Card>
+              <ListRow
+                title={t(tr.key, lang)}
+                subtitle={lang === 'fa' ? tr.descFa : tr.descEn}
+                trailing={tr.result ? <Badge label={tr.result} /> : undefined}
+                onPress={() => navigation.navigate(tr.screen)}
+              />
             );
-          })
-        )}
-      </Dir>
-    </ScrollView>
+          }
+          const b = item as string;
+          const [cid, rawId] = b.split(':');
+          const c = (COLLECTIONS as Record<string, (typeof COLLECTIONS)['branches']>)[cid];
+          if (!c) return null;
+          const idx = c.items.findIndex((it, i) => String(c.itemId(it, i)) === rawId);
+          if (idx < 0) return null;
+          return (
+            <ListRow
+              title={c.title(c.items[idx], lang)}
+              subtitle={t(c.titleKey, lang)}
+              subtitleLines={1}
+              onPress={() => navigation.navigate('Detail', {collectionId: cid as never, index: idx})}
+            />
+          );
+        }}
+        renderSectionFooter={({section}) =>
+          section.key === 'bookmarks' && bookmarks.length === 0 ? (
+            <EmptyState title={t('emptyBookmarks', lang)} />
+          ) : null
+        }
+      />
+    </Dir>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  row: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm},
-});

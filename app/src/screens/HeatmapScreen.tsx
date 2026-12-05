@@ -3,12 +3,12 @@
 // technique to mark it learned; coverage per tactic + total shows the gaps.
 // v18 (14 tactics, Defense Evasion) is shown only as labelled history.
 import React, {useMemo, useState} from 'react';
-import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
+import {FlatList, Pressable, StyleSheet, View} from 'react-native';
 import {data} from '../data';
 import {pick, t} from '../i18n';
 import {useProgress} from '../store';
-import {palette, radius, spacing} from '../theme';
-import {shared, Dir, Card, ProgressBar, SectionTitle, Txt} from '../components/ui';
+import {layout, palette, radius, spacing} from '../theme';
+import {shared, Chevron, Dir, Card, ProgressBar, ScreenHeader, SectionTitle, Txt} from '../components/ui';
 
 type Tactic = Record<string, unknown>;
 
@@ -18,52 +18,78 @@ export default function HeatmapScreen() {
   const tactics = data.mitre.tactics as Tactic[];
 
   const total = useMemo(
-    () => tactics.reduce((n, t) => n + ((t.techniques as string[])?.length ?? 0), 0),
+    () => tactics.reduce((n, tactic) => n + ((tactic.techniques as string[])?.length ?? 0), 0),
     [tactics],
   );
   const learnedCount = heatmapLearned.length;
+  const coverage = Math.round((learnedCount / Math.max(1, total)) * 100);
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Dir>
-        <Txt variant="h1" weight="bold">
-          {t('heatmap', lang)}
-        </Txt>
-        <Txt variant="small" color={palette.muted} mt="xs">
-          MITRE ATT&CK v19 · {learnedCount} / {total} {t('learned', lang)} · {t('coverage', lang)}{' '}
-          {Math.round((learnedCount / Math.max(1, total)) * 100)}%
-        </Txt>
-        <ProgressBar value={(learnedCount / Math.max(1, total)) * 100} color={palette.green} />
-
-        {tactics.map(tactic => {
+    <Dir>
+      <FlatList
+        style={shared.root}
+        data={tactics}
+        keyExtractor={tactic => pick(tactic, 'name', lang)}
+        contentContainerStyle={shared.content}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={8}
+        removeClippedSubviews
+        ListHeaderComponent={
+          <>
+            <ScreenHeader
+              title={t('heatmap', lang)}
+              subtitle={`MITRE ATT&CK v19 · ${learnedCount} / ${total} ${t('learned', lang)} · ${t('coverage', lang)} ${coverage}%`}
+            />
+            <ProgressBar value={coverage} color={palette.green} accessibilityLabel={`${t('coverage', lang)} ${coverage}%`} />
+          </>
+        }
+        ListFooterComponent={
+          <>
+            <SectionTitle title={lang === 'fa' ? 'چطور بخوانیم' : 'How to read this'} />
+            <Txt variant="small" color={palette.muted}>
+              {lang === 'fa'
+                ? 'هر تکنیک را که یاد گرفتی یا رول تشخیصش را نوشتی، علامت بزن. تاکتیک‌های کم‌پوشش، اولویت بعدی مطالعه تو هستند. نسخه ۱۸ فقط برای تاریخچه است — نسخه ۱۹، ۱۵ تاکتیک دارد.'
+                : 'Mark every technique you have learned or written a detection for. Low-coverage tactics are your next study priority. v18 is history only — v19 has 15 tactics.'}
+            </Txt>
+          </>
+        }
+        renderItem={({item: tactic}) => {
           const techniques = (tactic.techniques as string[]) ?? [];
           const learnedHere = techniques.filter(tech => heatmapLearned.includes(tech)).length;
           const pct = techniques.length ? Math.round((learnedHere / techniques.length) * 100) : 0;
           const name = pick(tactic, 'name', lang);
           const isOpen = open === name;
           const isHistory = String(tactic.status ?? '').includes('v18');
+          const label = name + (isHistory ? ` · ${lang === 'fa' ? 'تاریخچه v18' : 'v18 history'}` : '');
+          const pctColor = pct === 100 ? palette.green : pct > 0 ? palette.amber : palette.muted;
           return (
-            <Card key={name} style={{marginTop: spacing.sm}}>
-              <Pressable onPress={() => setOpen(isOpen ? null : name)}>
-                <View style={styles.tacticRow}>
-                  <View style={shared.flex1}>
-                    <Txt variant="body" weight="bold">
-                      {name}
-                      {isHistory ? ` · ${lang === 'fa' ? 'تاریخچه v18' : 'v18 history'}` : ''}
-                    </Txt>
-                    <Txt variant="small" color={palette.muted} mt="xs">
-                      {pick(tactic, 'desc', lang)}
-                    </Txt>
-                  </View>
-                  <Txt variant="body" weight="bold" color={pct === 100 ? palette.green : pct > 0 ? palette.amber : palette.muted}>
-                    {pct}%
+            <Card style={styles.row}>
+              <Pressable
+                onPress={() => setOpen(isOpen ? null : name)}
+                accessibilityRole="button"
+                accessibilityLabel={`${label}. ${pct}%`}
+                accessibilityState={{expanded: isOpen}}
+                android_ripple={{color: palette.accentSoft}}
+                style={({pressed}) => [styles.head, pressed ? styles.pressed : null]}>
+                <View style={shared.flex1}>
+                  <Txt variant="body" weight="bold">
+                    {label}
+                  </Txt>
+                  <Txt variant="small" color={palette.muted} mt="xs">
+                    {pick(tactic, 'desc', lang)}
                   </Txt>
                 </View>
-                <ProgressBar
-                  value={pct}
-                  color={pct === 100 ? palette.green : pct > 0 ? palette.amber : palette.faint}
-                />
+                <Txt variant="body" weight="bold" color={pctColor}>
+                  {pct}%
+                </Txt>
+                <Chevron color={isOpen ? palette.accent : palette.faint} />
               </Pressable>
+              <ProgressBar
+                value={pct}
+                color={pct === 100 ? palette.green : pct > 0 ? palette.amber : palette.faint}
+                accessibilityLabel={`${label} ${pct}%`}
+              />
               {isOpen ? (
                 <View style={styles.techGrid}>
                   {techniques.map(tech => {
@@ -75,8 +101,16 @@ export default function HeatmapScreen() {
                           toggleHeatmap(tech);
                           if (!learned) addXp(3);
                         }}
-                        style={[styles.techChip, {backgroundColor: learned ? '#0E2E1F' : palette.surface, borderColor: learned ? palette.green : palette.borderSoft}]}>
-                        <Txt variant="caption" color={learned ? palette.green : palette.textSoft}>
+                        accessibilityRole="button"
+                        accessibilityLabel={tech}
+                        accessibilityState={{selected: learned}}
+                        android_ripple={{color: palette.accentSoft}}
+                        style={({pressed}) => [
+                          styles.techChip,
+                          learned ? styles.techLearned : styles.techIdle,
+                          pressed ? styles.pressed : null,
+                        ]}>
+                        <Txt variant="caption" weight={learned ? 'bold' : 'regular'} color={learned ? palette.green : palette.textSoft}>
                           {learned ? '✓ ' : ''}
                           {tech}
                         </Txt>
@@ -87,22 +121,25 @@ export default function HeatmapScreen() {
               ) : null}
             </Card>
           );
-        })}
-        <SectionTitle title={lang === 'fa' ? 'چطور بخوانیم' : 'How to read this'} />
-        <Txt variant="small" color={palette.muted}>
-          {lang === 'fa'
-            ? 'هر تکنیک را که یاد گرفتی یا رول تشخیصش را نوشتی، علامت بزن. تاکتیک‌های کم‌پوشش، اولویت بعدی مطالعه تو هستند. نسخه ۱۸ فقط برای تاریخچه است — نسخه ۱۹، ۱۵ تاکتیک دارد.'
-            : 'Mark every technique you have learned or written a detection for. Low-coverage tactics are your next study priority. v18 is history only — v19 has 15 tactics.'}
-        </Txt>
-      </Dir>
-    </ScrollView>
+        }}
+      />
+    </Dir>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  tacticRow: {flexDirection: 'row', gap: spacing.md, marginBottom: spacing.sm},
+  row: {marginBottom: spacing.sm},
+  head: {flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: layout.touchMin},
+  pressed: {opacity: 0.7},
   techGrid: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md, gap: spacing.sm},
-  techChip: {borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm},
+  techChip: {
+    borderWidth: 1,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    minHeight: layout.touchMin,
+    justifyContent: 'center',
+  },
+  techLearned: {backgroundColor: palette.successBg, borderColor: palette.successBorder},
+  techIdle: {backgroundColor: palette.surface, borderColor: palette.borderSoft},
 });

@@ -12,7 +12,7 @@ import {counts, data} from '../data';
 import {pick, t} from '../i18n';
 import {useProgress, levelFor} from '../store';
 import {palette, radius, spacing} from '../theme';
-import {Dir, Card, Chip, PrimaryButton, ProgressBar, SearchBar, SectionTitle, Txt} from '../components/ui';
+import {shared, Dir, Card, Chip, Hero, ListRow, PrimaryButton, ProgressBar, SearchBar, SectionTitle, StatTile, Txt} from '../components/ui';
 import type {RootStackParamList, TabParamList} from '../navigation';
 
 type Props = CompositeScreenProps<BottomTabScreenProps<TabParamList, 'Home'>, StackScreenProps<RootStackParamList>>;
@@ -42,12 +42,15 @@ export default function HomeScreen({navigation}: Props) {
   ];
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView style={shared.root} contentContainerStyle={shared.content} keyboardShouldPersistTaps="handled">
       <Dir>
         {/* Brand header */}
         <View style={styles.brandRow}>
-          <View>
-            <Txt variant="display" weight="bold">
+          <View style={shared.flex1}>
+            <Txt variant="overline" weight="bold" color={palette.accent}>
+              {BRAND.owner}
+            </Txt>
+            <Txt variant="display" weight="bold" mt="xs">
               {lang === 'fa' ? BRAND.appNameFa : BRAND.appName}
             </Txt>
             <Txt variant="small" color={palette.muted}>
@@ -70,13 +73,15 @@ export default function HomeScreen({navigation}: Props) {
           placeholder={t('searchPlaceholder', lang)}
         />
         {q.trim().length > 0 ? (
-          <PrimaryButton label={t('search', lang)} onPress={() => navigation.navigate('Search', {query: q.trim()})} />
+          <View style={styles.searchCta}>
+            <PrimaryButton label={t('search', lang)} onPress={() => navigation.navigate('Search', {query: q.trim()})} />
+          </View>
         ) : null}
 
         {/* Daily briefing */}
         <SectionTitle title={t('dailyBrief', lang)} />
-        <Card style={styles.hero}>
-          <Txt variant="caption" weight="bold" color={palette.accent}>
+        <Hero>
+          <Txt variant="overline" weight="bold" color={palette.accent}>
             MITRE ATT&CK v19 · NIST SP 800-61 Rev 3
           </Txt>
           <Txt variant="h2" weight="bold" mt="sm">
@@ -92,24 +97,17 @@ export default function HomeScreen({navigation}: Props) {
             <Chip label={`DBIR 2026: ${lang === 'fa' ? 'اکسپلویت ۳۱٪' : 'exploit 31%'}`} color={palette.red} />
             <Chip label={t('offlineNote', lang)} color={palette.green} />
           </View>
-        </Card>
+        </Hero>
 
         {/* Library stats */}
         <SectionTitle title={t('overview', lang)} />
         <View style={styles.statGrid}>
           {stats.map(([label, n]) => (
-            <View key={label} style={styles.statCell}>
-              <Txt variant="h1" weight="bold" color={palette.accent} align="center">
-                {n}
-              </Txt>
-              <Txt variant="caption" color={palette.muted} align="center">
-                {label}
-              </Txt>
-            </View>
+            <StatTile key={label} value={n} label={label} style={styles.statCell} />
           ))}
         </View>
         {quizBest > 0 ? (
-          <View style={{marginTop: spacing.md}}>
+          <View style={styles.quizBest}>
             <Txt variant="small" color={palette.muted}>
               {t('quiz', lang)} · {t('score', lang)}: {quizBest}%
             </Txt>
@@ -134,7 +132,8 @@ export default function HomeScreen({navigation}: Props) {
               key={screen}
               style={styles.actionCell}
               onPress={() => navigation.navigate(screen as never)}>
-              <Txt variant="body" weight="bold" align="center">
+              <View style={styles.actionDot} />
+              <Txt variant="body" weight="bold" align="center" mt="sm">
                 {t(key, lang)}
               </Txt>
             </Card>
@@ -145,39 +144,30 @@ export default function HomeScreen({navigation}: Props) {
         {nextLesson ? (
           <>
             <SectionTitle title={t('continueLearning', lang)} />
-            <Card onPress={() => navigation.navigate('Collection', {collectionId: 'branches'})}>
-              <Txt variant="caption" weight="bold" color={palette.violet}>
-                {lang === 'fa' ? `فاز ${completedLessons.length + 1}` : `Phase ${completedLessons.length + 1}`}
-              </Txt>
-              <Txt variant="h3" weight="bold" mt="xs">
-                {lang === 'fa' ? nextLesson.title_fa : nextLesson.title_en}
-              </Txt>
-              <Txt variant="small" color={palette.muted} mt="xs">
-                {lang === 'fa' ? nextLesson.desc_fa : nextLesson.desc_en}
-              </Txt>
-            </Card>
+            <ListRow
+              meta={lang === 'fa' ? `فاز ${completedLessons.length + 1}` : `Phase ${completedLessons.length + 1}`}
+              title={lang === 'fa' ? nextLesson.title_fa : nextLesson.title_en}
+              subtitle={lang === 'fa' ? nextLesson.desc_fa : nextLesson.desc_en}
+              subtitleLines={3}
+              onPress={() => navigation.navigate('Collection', {collectionId: 'branches'})}
+            />
           </>
         ) : null}
 
         {/* Today's case */}
         <SectionTitle title={t('todaysCase', lang)} />
-        <Card
+        <ListRow
+          meta={`${String(todaysCase.year)} · ${String(todaysCase.attck)}`}
+          title={pick(todaysCase, 'title', lang)}
+          subtitle={pick(todaysCase, 'impact', lang)}
+          subtitleLines={3}
           onPress={() =>
             navigation.navigate('Detail', {
               collectionId: 'cases',
               index: data.cases.indexOf(todaysCase),
             })
-          }>
-          <Txt variant="caption" weight="bold" color={palette.amber}>
-            {String(todaysCase.year)} · {String(todaysCase.attck)}
-          </Txt>
-          <Txt variant="h3" weight="bold" mt="xs">
-            {pick(todaysCase, 'title', lang)}
-          </Txt>
-          <Txt variant="small" color={palette.muted} mt="xs" numberOfLines={3}>
-            {pick(todaysCase, 'impact', lang)}
-          </Txt>
-        </Card>
+          }
+        />
 
         <Txt variant="caption" color={palette.faint} align="center" mt="xxl">
           {BRAND.appName} by {BRAND.owner} · {BRAND.buildId}
@@ -188,30 +178,24 @@ export default function HomeScreen({navigation}: Props) {
 }
 
 const styles = StyleSheet.create({
-  root: {flex: 1, backgroundColor: palette.bg},
-  content: {padding: spacing.lg, paddingBottom: spacing.xxl},
-  brandRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: spacing.lg},
+  brandRow: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: spacing.md, marginBottom: spacing.lg},
   xpBadge: {
-    backgroundColor: palette.surface,
-    borderColor: palette.borderSoft,
+    backgroundColor: palette.accentSoft,
+    borderColor: palette.accentDim,
     borderWidth: 1,
     borderRadius: radius.lg,
     padding: spacing.md,
     alignItems: 'center',
-    minWidth: 84,
+    minWidth: 92,
+    minHeight: 64,
+    justifyContent: 'center',
   },
-  hero: {backgroundColor: palette.cardElevated},
+  searchCta: {marginTop: spacing.md},
   chipRow: {flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md},
   statGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm},
-  statCell: {
-    width: '31%',
-    backgroundColor: palette.surface,
-    borderColor: palette.borderSoft,
-    borderWidth: 1,
-    borderRadius: radius.md,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.sm,
-  },
+  statCell: {width: '31.5%', flexGrow: 1},
+  quizBest: {marginTop: spacing.md},
   actionGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm},
-  actionCell: {width: '48%', alignItems: 'center', paddingVertical: spacing.xl},
+  actionCell: {width: '48.5%', flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.xl, minHeight: 96},
+  actionDot: {width: 10, height: 10, borderRadius: radius.pill, backgroundColor: palette.accent},
 });
